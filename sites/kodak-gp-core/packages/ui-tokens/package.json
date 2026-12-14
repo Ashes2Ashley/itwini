@@ -1,0 +1,7 @@
+{
+  "name": "@kodak-aio/ui-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Visual tokens (colours, spacing, type) synced from packages/design-tokens/tokens.json, which stays the one source of truth. This package holds the synced bridge (for example CSS/Tailwind values) and a note of where each value came from and when it was last synced. Never edit the synced copy by hand and never let the two drift. See docs/architecture/LAYOUT-MAP.md.",
+  "type": "module"
+}

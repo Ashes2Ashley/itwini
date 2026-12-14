@@ -1,0 +1,1 @@
+{"description":"Versioned JSON Schemas and a dependency-free validator for Kodak inter-service contracts.","name":"@kodak/contracts","private":true,"scripts":{"test":"node --test src"},"type":"module","version":"1.0.0"}

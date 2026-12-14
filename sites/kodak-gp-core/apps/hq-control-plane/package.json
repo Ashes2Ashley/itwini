@@ -1,0 +1,1 @@
+{"description":"Kodak HQ release/control plane. Manifests, health, approvals, rollback plans — never balances, auth, or settlement.","name":"@kodak/hq-control-plane","private":true,"scripts":{"test":"node --test src"},"type":"module","version":"1.0.0"}

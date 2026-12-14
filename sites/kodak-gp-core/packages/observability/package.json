@@ -1,0 +1,7 @@
+{
+  "name": "@kodak-aio/observability",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Logging helpers every service shares: redaction (removing secrets and private details from logs before they are written), correlation IDs (one ID per story so a request can be traced across services), and metrics helpers. Use this package \u2014 do not write your own redaction in each service. See docs/architecture/ADR-004-redaction-secrets.md.",
+  "type": "module"
+}

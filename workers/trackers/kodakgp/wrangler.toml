@@ -1,0 +1,15 @@
+name = "kodakgp-tracker"
+main = "worker.js"
+compatibility_date = "2026-12-02"
+workers_dev = false
+
+routes = [
+  { pattern = "kodakgp.com/*", zone_name = "kodakgp.com" },
+  { pattern = "www.kodakgp.com/*", zone_name = "kodakgp.com" },
+  { pattern = "play.kodakgp.com/*", zone_name = "kodakgp.com" },
+  { pattern = "promptforge.kodakgp.com/*", zone_name = "kodakgp.com" },
+]
+
+[[kv_namespaces]]
+binding = "LOGS"
+id = "6f6ed3de7ecf4da0a641d99e90d802c5"

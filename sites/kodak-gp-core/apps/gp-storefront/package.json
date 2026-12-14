@@ -1,0 +1,7 @@
+{
+  "name": "@kodak-aio/gp-storefront",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The customer storefront and cashier for kodakgp.com. It shows products, runs checkout pages, takes payment intents, and shows customers their order status. It never owns a wallet, a balance, a game result, or a payout \u2014 when money needs to move it asks the play runtime through a versioned contract and waits for the answer. See docs/architecture/ADR-001-authority-boundaries.md.",
+  "type": "module"
+}

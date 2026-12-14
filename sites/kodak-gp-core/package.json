@@ -1,0 +1,16 @@
+{
+  "name": "kodak-aio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kodak AIO \u2014 governed monorepo skeleton. Storefront, play runtime, and control plane are separate apps with one wallet/ledger/fairness authority (kodak-play). See docs/architecture/ADR-001-authority-boundaries.md.",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "check": "python3 scripts/prohibited-patterns.py",
+    "test": "node --test \"packages/*/src/**/*.test.ts\" \"apps/*/src/**/*.test.ts\" \"services/*/src/**/*.test.ts\""
+  }
+}

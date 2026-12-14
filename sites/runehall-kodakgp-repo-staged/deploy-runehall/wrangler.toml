@@ -1,0 +1,7 @@
+name = "runehall"
+main = "worker.js"
+compatibility_date = "2026-12-02"
+
+[[kv_namespaces]]
+binding = "PAGES"
+id = "33f57500fb134150a31ff1ae0c038fd6"

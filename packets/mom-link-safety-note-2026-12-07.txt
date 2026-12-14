@@ -1,0 +1,7 @@
+Clicking a link doesn't always do damage by itself. The danger is what the link talks you into next.
+
+A bad link can open a fake bank or Snapchat login page that steals the password you type. It can start a download. Or it can get you to install an app from outside the Play Store.
+
+That "This app might be dangerous — install anyway?" warning is the phone trying to stop you. If you tap "install anyway" and then give the app permissions — especially Accessibility, texts, photos, or notifications — a bad app can read your verification codes, watch what you type, show fake login screens over real apps, and get into accounts tied to that phone.
+
+Simple rule: don't tap links in texts. Open the real app yourself. Never install an app from a link, and never tap "install anyway." If a code text shows up that you didn't ask for, don't share the code with anybody — that's somebody trying to get in.

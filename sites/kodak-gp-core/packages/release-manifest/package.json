@@ -1,0 +1,1 @@
+{"description":"Build and validate Kodak release manifests. A zero-SHA manifest is never deployable.","name":"@kodak/release-manifest","private":true,"scripts":{"test":"node --test src"},"type":"module","version":"1.0.0"}

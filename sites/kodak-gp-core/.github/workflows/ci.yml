@@ -1,0 +1,52 @@
+# CI for the Kodak AIO monorepo.
+# Plain English: on every push and pull request, check the code still works,
+# still types correctly, and contains no secrets or forbidden patterns.
+# Nothing here deploys anything. Deployment only ever happens from a signed
+# release manifest, with human approval, outside CI.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Run the unit tests
+        # Every package/app with a src directory. Add new packages here.
+        # NOTE: the directory form (node --test packages/*/src) does NOT work
+        # on Node v24.22.1 on the build host — it tries to execute the
+        # directory as a file and fails, even for plain .mjs tests. The glob
+        # form below was verified on this host (26 tests, all passing).
+        run: |
+          node --test "packages/*/src/*.test.ts" "apps/*/src/*.test.ts"
+
+      - name: Run the repo checks (JSON files valid, no secrets)
+        run: make check
+
+      - name: Run the prohibited-patterns scanner
+        run: python3 scripts/prohibited-patterns.py
+
+      - name: Typecheck every package that has a tsconfig
+        # Only runs where a tsconfig.json exists, so a package without one
+        # does not fail the build. The root tsconfig.base.json is required.
+        run: |
+          for dir in packages/money packages/ledger-events packages/fairness-core packages/release-manifest packages/contracts packages/observability apps/play-runtime apps/hq-control-plane apps/discord-gateway; do
+            if [ -f "$dir/tsconfig.json" ]; then
+              echo "Typechecking $dir"
+              npx -y typescript@5 --noEmit -p "$dir/tsconfig.json"
+            else
+              echo "Skipping $dir (no tsconfig.json)"
+            fi
+          done

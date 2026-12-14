@@ -1,0 +1,7 @@
+{
+  "name": "@kodak-aio/play-settlement",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Play-owned settlement modules: closing bets and rounds, deciding results, and paying out \u2014 exactly once, with an audit event for every move. These modules live under the play runtime's authority and never run outside it. See docs/architecture/ADR-002-financial-event-vocabulary.md.",
+  "type": "module"
+}

@@ -1,0 +1,1 @@
+{"dependencies":{},"description":"Integer-unit money for Kodak Play. Whole units only, bigint inside, no float math ever.","exports":{".":"./src/index.ts"},"name":"@kodak/money","private":true,"scripts":{"test":"node --test src/"},"type":"module","version":"0.1.0"}

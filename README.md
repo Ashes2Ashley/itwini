@@ -1,11 +1,25 @@
-<div align="center">
+# Brandon — All Sites (Private)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Private archive of Brandon's sites, Workers, docs, inventories and packets, curated 2026-12-09.
+Treat like keys: endpoint/estate inventories inside are internal only. Keep this repo private.
 
-  <h1>Built with AI Studio</h2>
+## Contents
+- `sites/runehall.kodakgp.com/` — current gated RuneHall build (player view + admin view in one page), tests, README
+- `sites/whales-club/` — Whales Club / Agents Kodak GP page and deploy files
+- `sites/kodak-gp-core/` — Kodak GP core build
+- `sites/runehall-aio-premium.html`, `sites/runehall-games-preview.html` — earlier RuneHall site builds
+- `sites/runehall-kodakgp-repo-staged/` — previously staged runehall-kodakgp repo files
+- `sites/runehall-public-frontend-extract/` — public RuneHall frontend extract (root HTML, main CSS, login/cashier/account/transactions/vault chunks)
+- `workers/` — gate Worker v3, api relay + hardened relay, whales gate, trackers, defense checker, deploy script
+- `docs/` — security reports, goal notes, deploy manifest
+- `inventories/` — consolidated estate/endpoint/TXT inventories (usernames removed versions)
+- `packets/` — developer packet, isolated staging spec, developer warning cover
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Excluded on purpose
+Secrets/passphrases/webhook/admin passwords/tokens/cookies/.env, player data and username dumps,
+personal vetting dossiers, phone logs, memory/profile/photos, offensive pasted tooling/evidence,
+binary files (images/PDFs/zips), and files over the snapshot limit. Secret scan run before push:
+no webhook/JWT/AWS/GitHub/OpenAI/private-key/cookie hits; password-pattern hits were test fixtures only.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Size
+181 files including this README and MANIFEST.json, about 3.8 MiB before README/manifest.

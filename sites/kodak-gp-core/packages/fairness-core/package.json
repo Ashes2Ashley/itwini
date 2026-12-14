@@ -1,0 +1,15 @@
+{
+    "dependencies": {},
+    "description": "Server-authoritative provably-fair primitives for kodak-play: commit/reveal seeds, outcome derivation, verification proofs, and stale-round refunds. Proves fairness; never settles money.",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "main": "./src/index.ts",
+    "name": "@kodak/fairness-core",
+    "private": true,
+    "scripts": {
+        "test": "node --test"
+    },
+    "type": "module",
+    "version": "0.1.0"
+}

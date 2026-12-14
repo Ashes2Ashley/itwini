@@ -1,0 +1,238 @@
+Status: 200
+Content-Type: text/html; charset=utf-8
+Last-Modified: Sun, 06 Dec 2026 18:51:02 GMT
+Bytes (original): 8128
+SHA-256 (original): 04b01c2a7cd7d8cf45c5e62a32a3cfc467ff0858517e5088c43b9d0b302a4709
+----- BEGIN CONTENT -----
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link
+      href="https://unpkg.com/nprogress@0.2.0/nprogress.css"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/nprogress@0.2.0/nprogress.js"></script>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="RuneHall" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#071D2A" />
+    <style>
+      html {
+        color-scheme: dark;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        touch-action: manipulation;
+        -webkit-touch-callout: none;
+        -webkit-text-size-adjust: none;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior-y: none;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+      }
+      input,
+      textarea {
+        font-size: 16px; /* Prevents zoom on input focus in iOS */
+      }
+      /* Prevent pull-to-refresh on iOS */
+      body {
+        overscroll-behavior-y: none;
+      }
+      /* Fix for iOS momentum scrolling */
+      .ios-scroll {
+        -webkit-overflow-scrolling: touch;
+      }
+      /* Fix for iOS input zoom */
+      @supports (-webkit-touch-callout: none) {
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="password"],
+        input[type="search"],
+        input[type="tel"],
+        input[type="url"],
+        textarea {
+          font-size: 16px !important;
+        }
+      }
+      /* Boot loader Halloween layer: home page in October only (toggled below
+         the loader, same month rule as src/libs/season.js). */
+      .boot-hallow {
+        display: none;
+      }
+      .is-halloween .boot-hallow {
+        display: block;
+      }
+      .is-halloween .boot-row {
+        display: flex;
+      }
+      .boot-logo {
+        position: relative;
+      }
+      .boot-spider {
+        position: absolute;
+        right: 22px;
+        bottom: 46px;
+        width: 14px;
+        line-height: 0;
+        animation: boot-spider-drop 2.6s ease-in-out infinite alternate;
+      }
+      /* Thread runs off the top of the screen, so only its lower end shows. */
+      .boot-spider::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 10px;
+        width: 1px;
+        height: 60vh;
+        background: rgb(203 213 225 / 0.45);
+      }
+      .boot-row {
+        align-items: flex-end;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 12px;
+      }
+      .boot-pumpkin {
+        width: 34px;
+      }
+      .boot-pumpkin .face {
+        animation: boot-flicker 1.7s steps(1) infinite;
+      }
+      .boot-candy {
+        width: 14px;
+      }
+      .boot-ghost {
+        width: 20px;
+        animation: boot-float 1.6s ease-in-out infinite alternate;
+      }
+      @keyframes boot-spider-drop {
+        from { transform: translateY(-14px); }
+        to { transform: translateY(6px); }
+      }
+      @keyframes boot-float {
+        from { transform: translateY(0); }
+        to { transform: translateY(-5px); }
+      }
+      @keyframes boot-flicker {
+        0%, 100% { opacity: 1; }
+        30% { opacity: 0.7; }
+        45% { opacity: 1; }
+        70% { opacity: 0.8; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-spider,
+        .boot-ghost,
+        .boot-pumpkin .face {
+          animation: none;
+        }
+      }
+    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon.ico" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
+    <meta name="msapplication-TileColor" content="#da532c" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;600&family=Lunasima:wght@200;500&family=Rubik:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index.9286c4b4.js"></script>
+    <link rel="stylesheet" href="/assets/index.19892773.css">
+  </head>
+
+  <body style="background-color: #071d2a; overflow: hidden">
+    <div id="app" style="background-color: #071d2a">
+      <div
+        id="boot-loader"
+        style="
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+          width: 100vw;
+        "
+      >
+        <div class="boot-logo">
+          <img
+            src="/assets/logo-animation.22e6a835.gif"
+            alt="logo"
+            style="height: 60px; margin-bottom: 10px"
+          />
+          <span class="boot-hallow boot-spider" aria-hidden="true"><svg viewBox="0 0 20 18">
+            <g stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round" fill="none">
+              <path d="M7 8 2 4M7 10 1 10M7 12 2 16M13 8l5-4M13 10h6M13 12l5 4" />
+            </g>
+            <ellipse cx="10" cy="11" rx="4" ry="5" fill="#0f172a" stroke="#475569" stroke-width="0.8" />
+            <circle cx="8.6" cy="9.5" r="0.9" fill="#f97316" />
+            <circle cx="11.4" cy="9.5" r="0.9" fill="#f97316" />
+          </svg></span>
+        </div>
+        <div class="boot-hallow boot-row" aria-hidden="true">
+          <svg class="boot-candy" viewBox="0 0 20 28">
+            <path d="M10 1C8 1 2 18 1 24c-.4 2 1 3 3 3h12c2 0 3.4-1 3-3C18 18 12 1 10 1Z" fill="#FFC84B" />
+            <path d="M10 1C8 1 4.2 11 3 17h14C15.8 11 12 1 10 1Z" fill="#EA8323" />
+            <path d="M10 1C9 1 7.2 5 6.3 8.5h7.4C12.8 5 11 1 10 1Z" fill="#F8FAFC" />
+          </svg>
+          <svg class="boot-pumpkin" viewBox="0 0 64 60">
+            <path d="M30 14c0-6 2-10 7-12l2 3c-4 2-5 5-5 9Z" fill="#4d7c0f" />
+            <ellipse cx="20" cy="36" rx="16" ry="20" fill="#EA8323" />
+            <ellipse cx="44" cy="36" rx="16" ry="20" fill="#EA8323" />
+            <ellipse cx="32" cy="36" rx="14" ry="22" fill="#F99D41" />
+            <g class="face" fill="#FFC84B">
+              <path d="M18 30l7-8 5 8ZM34 30l5-8 7 8Z" />
+              <path d="M15 40c5 9 29 9 34 0l-5 2-3-3-4 4-5-4-4 4-4-4-3 3Z" />
+            </g>
+          </svg>
+          <svg class="boot-ghost" viewBox="0 0 24 28">
+            <path d="M12 1C6 1 2 5.5 2 11.5V27l3.3-2.6L8.7 27l3.3-2.6 3.3 2.6 3.4-2.6L22 27V11.5C22 5.5 18 1 12 1Z" fill="#E2E8F0" />
+            <ellipse cx="8.8" cy="11" rx="1.6" ry="2.2" fill="#0f172a" />
+            <ellipse cx="15.2" cy="11" rx="1.6" ry="2.2" fill="#0f172a" />
+            <ellipse cx="12" cy="16.5" rx="1.6" ry="1.9" fill="#0f172a" />
+          </svg>
+        </div>
+      </div>
+      <script>
+        if (new Date().getMonth() === 9 && location.pathname === "/") {
+          document.getElementById("boot-loader").classList.add("is-halloween");
+        }
+      </script>
+    </div>
+    
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=6Lc029EeAAAAAD9gSIxVjsk__ZNzJu83ucJeQWdU"></script>
+    <script>
+      var global = global || window;
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-ZP8QBZE390"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-ZP8QBZE390");
+    </script>
+  </body>
+</html>
+----- END CONTENT -----

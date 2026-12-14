@@ -1,0 +1,1 @@
+{"dependencies":{},"description":"kodak-play runtime: the sole wallet, ledger, settlement and payout authority. Sandbox only; everything money-moving ships disabled.","exports":{".":"./src/index.ts"},"name":"@kodak/play-runtime","private":true,"scripts":{"test":"node --test src/"},"type":"module","version":"0.1.0"}

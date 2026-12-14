@@ -1,0 +1,1 @@
+{"dependencies":{},"description":"Append-only hash-chained ledger events for Kodak Play. Every balance change is an event; nothing is edited or deleted.","exports":{".":"./src/index.ts"},"name":"@kodak/ledger-events","private":true,"scripts":{"test":"node --test src/"},"type":"module","version":"0.1.0"}

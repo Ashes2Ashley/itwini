@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developers.cloudflare.com/api/",
+  "comment": "Cloudflare WAF + rate-limit rules for kodakgp.com, as API payloads. DISABLED BY DEFAULT. These are definitions for an operator to review and apply by hand in the Cloudflare dashboard or with the API \u2014 nothing here applies itself, and nothing here is live until an operator applies it and checks it in staging first. No account IDs, zone IDs, or tokens are in this file: replace <ZONE_ID> with the real zone ID only in the operator's own API call, never in this repo.",
+  "rate_limits": [
+    {
+      "action": "block",
+      "description": "Rate-limit order creation: at most 10 order attempts per minute per IP. Disabled by default \u2014 tune the limit in staging before enabling.",
+      "enabled": false,
+      "id": "rate-limit-order-create",
+      "match": {
+        "request": {
+          "methods": [
+            "POST"
+          ],
+          "schemes": [
+            "https"
+          ],
+          "url": "kodakgp.com/api/orders*"
+        },
+        "response": {}
+      },
+      "period": 60,
+      "threshold": 10
+    },
+    {
+      "action": "challenge",
+      "description": "Rate-limit login attempts: at most 5 per minute per IP. Disabled by default \u2014 tune the limit in staging before enabling.",
+      "enabled": false,
+      "id": "rate-limit-login",
+      "match": {
+        "request": {
+          "methods": [
+            "POST"
+          ],
+          "schemes": [
+            "https"
+          ],
+          "url": "play.kodakgp.com/api/auth*"
+        },
+        "response": {}
+      },
+      "period": 60,
+      "threshold": 5
+    }
+  ],
+  "rules": [
+    {
+      "action": "block",
+      "description": "Block requests to admin/operational paths from the public internet (those paths are Access-protected; see access-policy.md). Disabled by default \u2014 review the path list before enabling.",
+      "enabled": false,
+      "expression": "(http.request.uri.path starts_with \"/admin\" or http.request.uri.path starts_with \"/ops\") and not cf.client.bot",
+      "id": "waf-block-public-admin-paths"
+    },
+    {
+      "action": "challenge",
+      "description": "Challenge obvious bot traffic on checkout/order routes. Disabled by default \u2014 verify it does not block real customers before enabling.",
+      "enabled": false,
+      "expression": "(http.request.uri.path starts_with \"/checkout\" or http.request.uri.path starts_with \"/api/orders\") and cf.threat_score gt 30",
+      "id": "waf-challenge-checkout-bots"
+    }
+  ]
+}

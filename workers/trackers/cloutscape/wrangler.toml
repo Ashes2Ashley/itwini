@@ -1,0 +1,14 @@
+name = "cloutscape-tracker"
+main = "worker.js"
+compatibility_date = "2026-12-02"
+workers_dev = false
+
+routes = [
+  { pattern = "bella.cloutscape.org/*", zone_name = "cloutscape.org" },
+  { pattern = "claim-code.cloutscape.org/*", zone_name = "cloutscape.org" },
+  { pattern = "freebands.cloutscape.org/*", zone_name = "cloutscape.org" },
+]
+
+[[kv_namespaces]]
+binding = "LOGS"
+id = "a90b5f0e05164b3287123bbd1a11cc36"

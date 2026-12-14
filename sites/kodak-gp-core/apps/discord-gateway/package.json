@@ -1,0 +1,1 @@
+{"description":"Least-privilege Kodak Discord gateway. Read-only status, support links, and tickets — never money or state changes.","name":"@kodak/discord-gateway","private":true,"scripts":{"test":"node --test src"},"type":"module","version":"1.0.0"}

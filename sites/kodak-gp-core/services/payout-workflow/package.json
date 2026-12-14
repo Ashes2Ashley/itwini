@@ -1,0 +1,7 @@
+{
+  "name": "@kodak-aio/payout-workflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The play-owned payout flow, gated by policy, identity, and risk checks. A payout moves through three steps \u2014 Requested, then Approved, then Executed (or Failed) \u2014 and skipping a step is not allowed. The storefront can ask for a payout; only this workflow can send one. See docs/architecture/ADR-002-financial-event-vocabulary.md.",
+  "type": "module"
+}

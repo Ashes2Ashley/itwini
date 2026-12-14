@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>RuneHall — Games, Cashier, Gift Cards, Ads & API</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0f212e; --bg-deep:#0a1620; --panel:#213743; --panel2:#1a2c38; --hover:#2f4553;
+  --line:#2f4553; --line-soft:rgba(255,255,255,.07);
+  --text:#ffffff; --muted:#b1bad3; --muted2:#d5dceb;
+  --gold:#ffc531; --gold2:#ffd34d; --gold-dark:#0f212e;
+  --green:#00e701; --red:#ff6b6b; --amber:#ffc531;
+  --paper:#ffffff; --paper-text:#17130a;
+  --radius:10px;
+  --font:'Outfit',system-ui,-apple-system,sans-serif; --display:'Outfit',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;min-height:44px}
+button{cursor:pointer}
+a{color:var(--gold)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ===== RuneHall header — matches runehall.com ===== */
+.topbar{position:sticky;top:0;z-index:40;background:#213743;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.top-inner{padding:0 18px;height:64px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.logo{display:flex;gap:14px;align-items:baseline}
+.logo h1{font-family:var(--display);font-weight:900;font-size:27px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase}
+.logo h1 .lw{color:#fff}.logo h1 .ly{color:var(--gold)}
+.logo-sub{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+@media(max-width:640px){.logo-sub{display:none}.logo h1{font-size:23px}}
+.pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{border:0;background:var(--bg);padding:9px 13px;border-radius:8px;font-size:12.5px;color:var(--muted);font-weight:600}
+.pill strong{color:#fff;font-family:var(--mono);font-weight:600}
+.cta-yellow{border:0;background:var(--gold);color:#0f212e;font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:8px;min-height:44px}
+.cta-yellow:hover{background:var(--gold2)}
+.ticker{background:var(--bg-deep);border-bottom:1px solid var(--line-soft);overflow:hidden}
+.ticker-inner{padding:8px 18px;display:flex;flex-wrap:wrap;gap:6px 20px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.ticker b{color:#fff}.up{color:var(--green)}
+/* ===== Official RuneHall promo banner — the live site's PromoSlider, full-width at the very top ===== */
+.official-banner{background:var(--bg);padding:14px 18px 6px;position:relative}
+.official-banner .pb-viewport{overflow-x:auto;overflow-y:hidden;border-radius:16px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.official-banner .pb-viewport::-webkit-scrollbar{display:none}
+.official-banner .pb-track{display:flex;gap:16px}
+.official-banner .pb-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+@media(min-width:768px){.official-banner .pb-track{gap:20px}.official-banner .pb-slide{flex-basis:calc((100% - 20px)/1.5)}}
+@media(min-width:1024px){.official-banner .pb-track{gap:24px}.official-banner .pb-slide{flex-basis:calc((100% - 24px)/2)}}
+.official-banner .pb-slide a{display:block;border-radius:12px;overflow:hidden;height:100%}
+.official-banner .pb-slide img{display:block;width:100%;height:100%;min-height:200px;aspect-ratio:900/525;object-fit:cover;transition:transform .3s ease}
+@media(min-width:768px){.official-banner .pb-slide img{min-height:300px}}
+.official-banner .pb-slide a:hover img{transform:scale(1.05)}
+.pb-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:32px;height:32px;min-height:32px;border:0;border-radius:999px;background:rgba(0,0,0,.4);color:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;padding:0}
+.pb-arrow:hover{background:rgba(0,0,0,.6);color:#fff}
+.pb-arrow.prev{left:22px}.pb-arrow.next{right:22px}
+.pb-arrow svg{width:16px;height:16px}
+@media(prefers-reduced-motion:reduce){.official-banner .pb-track{transition:none}.official-banner .pb-slide img{transition:none}}
+/* Mobile header: stack logo / pills / full-width CTA so nothing overflows the bar or covers the ticker */
+@media(max-width:640px){
+.top-inner{height:auto;min-height:0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;padding:12px 14px 14px}
+.logo{width:100%}
+.pills{width:100%;flex-wrap:wrap;gap:8px;align-items:stretch}
+.pill{flex:1 1 0;min-width:0;text-align:center;padding:8px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;gap:5px}
+.cta-yellow{flex:1 1 100%;width:100%;order:3}
+}
+/* ===== App shell: sidebar + content, like the live site ===== */
+.shell{display:flex;align-items:flex-start;max-width:1560px;margin:0 auto}
+.sidebar{width:228px;flex:0 0 228px;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;background:var(--panel2);padding:18px 12px;border-right:1px solid var(--line-soft)}
+.side-label{font-size:13px;font-weight:800;color:var(--gold);padding:2px 10px 8px}
+.side-group{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#7d8aa5;text-transform:uppercase;padding:12px 10px 6px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--muted2);border-radius:8px;padding:11px 10px;font-weight:600;font-size:14px;text-align:left;min-height:44px}
+.nav button:hover{background:var(--hover);color:#fff}
+.nav button.active{background:var(--hover);color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+.side-foot{margin-top:18px;padding:12px 10px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--muted);line-height:1.6}
+.side-foot strong{color:#fff}
+.wrap{flex:1;min-width:0;padding:20px 22px 48px;max-width:1180px}
+@media(max-width:900px){
+  .shell{flex-direction:column}
+  .sidebar{width:100%;flex:none;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line-soft);padding:12px}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .nav button{width:auto;flex:1 1 30%;justify-content:center;text-align:center}
+  .side-foot{display:none}
+  .wrap{padding:16px 14px 40px;width:100%}
+}
+/* ===== Hero / promo strip — styled like the site's lobby banner ===== */
+.hero{display:grid;grid-template-columns:1.35fr .85fr;gap:16px;margin-bottom:16px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.hero-card{background:var(--panel);border-radius:12px;padding:24px}
+.hero-card h2{font-family:var(--display);font-weight:900;font-size:clamp(26px,3.6vw,40px);line-height:1.05;margin:8px 0 12px;text-transform:uppercase;letter-spacing:.01em}
+.hero-card h2 em{color:var(--gold);font-style:normal}
+.hero-card p{color:var(--muted);max-width:58ch;font-size:14.5px}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--bg);border-radius:10px;padding:14px}
+.stat span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}.stat strong{display:block;font-size:24px;margin-top:4px;font-weight:800}
+.stat small{font-size:12px}
+/* ===== Sections & panels ===== */
+.section{display:none}.section.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.section.active{animation:none}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.panel{background:var(--panel);border-radius:12px;padding:20px}
+.panel h3{margin:0 0 4px;font-size:18px;font-weight:800}
+.panel h4{margin:18px 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.panel p.sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+label{font-size:12.5px;font-weight:600;color:var(--muted2);display:block;margin:12px 0 6px}
+input,select,textarea{width:100%;background:var(--bg);border:2px solid transparent;border-radius:8px;color:#fff;padding:11px 12px;font-size:15px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+input::placeholder,textarea::placeholder{color:#5f7186}
+select option{background:var(--panel);color:#fff}
+textarea{min-height:96px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.btn{border:0;border-radius:8px;padding:12px 16px;font-weight:800;background:var(--gold);color:#0f212e;width:100%;font-size:14.5px}
+.btn:hover{background:var(--gold2)}
+.btn.secondary{background:var(--hover);color:#fff}
+.btn.secondary:hover{background:#3d5a70}
+.btn.dark{background:var(--bg);color:#fff;box-shadow:inset 0 0 0 2px var(--hover)}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.checks{grid-template-columns:1fr}}
+.checks label{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:8px;padding:10px 12px;margin:0;font-size:13.5px;color:#fff}
+.checks input{width:18px;height:18px;min-height:18px;accent-color:var(--gold)}
+/* Receipt — thermal paper stays paper-white, like a real printed receipt */
+.receipt{background:var(--paper);color:var(--paper-text);border-radius:4px;padding:22px 20px;font-family:var(--mono);font-size:12.5px;box-shadow:0 18px 40px rgba(0,0,0,.45);position:relative}
+.receipt:before,.receipt:after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 8px -2px, transparent 7px, var(--paper) 7.5px);background-size:16px 10px}
+.receipt:before{top:-9px;transform:rotate(180deg)}.receipt:after{bottom:-9px}
+.receipt .rh{text-align:center;border-bottom:1px dashed #999;padding-bottom:12px;margin-bottom:12px}
+.receipt .rh strong{font-family:var(--display);font-weight:900;font-size:21px;letter-spacing:.06em}
+.rline{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.rline span:first-child{color:#8a97a8}
+.receipt .rline span:first-child{color:#555}
+.panel .rline span:first-child,.hero-card .rline span:first-child{color:var(--muted)}
+.qrwrap{display:flex;gap:14px;align-items:center;margin:14px 0;padding:12px;border:1px dashed #bbb;border-radius:8px}
+canvas.qr{width:96px;height:96px;background:#fff;border:1px solid #ddd}
+.barcode{height:42px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 5px,#111 5px 6px,transparent 6px 10px);margin:10px 0 4px}
+/* Payment */
+.curr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.curr{border:2px solid transparent;background:var(--bg);border-radius:8px;padding:11px;text-align:left;color:#fff}
+.curr:hover{background:var(--hover)}
+.curr.active{border-color:var(--gold);background:var(--hover)}
+.curr b{display:block;font-size:14px}.curr span{font-size:11.5px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+@media(max-width:640px){.steps{grid-template-columns:1fr 1fr}}
+.step{border-radius:8px;padding:12px;text-align:center;font-size:12.5px;color:var(--muted);background:var(--bg)}
+.step.on{color:#fff;background:var(--hover);box-shadow:inset 0 -3px 0 var(--green)}
+.step b{display:block;font-size:18px;color:var(--gold)}
+.addr{font-family:var(--mono);font-size:12px;word-break:break-all;background:var(--bg-deep);color:var(--gold2);border-radius:8px;padding:12px}
+.timer{font-family:var(--mono);font-size:30px;font-weight:600;text-align:center;color:var(--gold)}
+/* Cards */
+.gift-preview{border-radius:12px;padding:22px;color:#fff;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#213743,#0f212e 60%,#3a2f10);border:1px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.gift-preview.xmas{background:linear-gradient(135deg,#5c1220,#8c1d2f 50%,#14532d);border-color:var(--gold)}
+.gift-preview.kodak{background:linear-gradient(135deg,#213743,#0b2a44 55%,#0a2a22)}
+.gift-preview .code{font-family:var(--mono);letter-spacing:.14em;font-size:16px;background:rgba(255,255,255,.12);padding:10px;border-radius:8px;text-align:center}
+.gift-art{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg-deep);margin-bottom:14px}
+.gift-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.gift-catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+@media(max-width:560px){.gift-catalog{grid-template-columns:repeat(2,1fr)}}
+.gift-cat{border:2px solid transparent;background:var(--bg);border-radius:8px;padding:0;overflow:hidden;color:#fff;text-align:left}
+.gift-cat img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.gift-cat span{display:block;padding:8px 10px;font-weight:800;font-size:13.5px}
+.gift-cat small{display:block;padding:0 10px 9px;color:var(--muted);font-size:11.5px;font-weight:600}
+.gift-cat.active{border-color:var(--gold)}
+.gift-cat:hover{background:var(--hover)}
+.flow-chain{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+@media(max-width:760px){.flow-chain{grid-template-columns:1fr 1fr}}
+.flow-chain button{border:0;background:var(--panel);color:var(--muted2);border-radius:10px;padding:13px 12px;text-align:left;font-size:13px;line-height:1.45}
+.flow-chain button b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+.flow-chain button b i{font-style:normal;color:var(--gold);font-family:var(--mono);margin-right:6px}
+.flow-chain button:hover{background:var(--hover);color:#fff}
+.redeem-steps{list-style:none;counter-reset:rs;padding:0;margin:12px 0 0}
+.redeem-steps li{counter-increment:rs;display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;color:var(--muted2)}
+.redeem-steps li:last-child{border-bottom:0}
+.redeem-steps li:before{content:counter(rs);flex:0 0 24px;height:24px;border-radius:999px;background:var(--gold);color:#0f212e;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.redeem-steps li strong{color:#fff}
+a.btn{display:block;text-align:center;text-decoration:none;line-height:1.3}
+/* Ad generator */
+.platform-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.platform-tabs button{flex:1;border:0;background:var(--panel);color:var(--muted2);border-radius:8px;padding:10px;font-weight:700}
+.platform-tabs button.active{background:var(--gold);color:#0f212e}
+.ad-output{background:var(--bg);border-radius:10px;padding:16px;white-space:pre-wrap;font-size:14px;line-height:1.65;min-height:320px;color:var(--muted2)}
+.ad-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12px;color:var(--muted)}
+.ad-meta span{background:var(--panel);padding:6px 10px;border-radius:999px}
+.mock{border-radius:10px;padding:16px;margin-bottom:12px}
+.mock.fb{background:#fff;color:#111}.mock.dc{background:#313338;color:#e3e5e8}.mock.x{background:#000;color:#fff}.mock.web{background:var(--panel);color:#fff}
+.mock small{opacity:.7;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.vault-item{border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;background:var(--bg)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--gold);color:#0f212e;font-weight:700;padding:12px 18px;border-radius:8px;font-size:14px;z-index:60;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.note{font-size:12.5px;color:var(--muted);background:var(--panel2);border-radius:8px;padding:10px 12px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line-soft);text-align:left}
+th{color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.footer{max-width:1560px;margin:0 auto;padding:26px 22px 36px;color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;border-top:1px solid var(--line-soft)}
+.footer .flogo{font-weight:900;font-size:20px;color:#fff;text-transform:uppercase}
+.footer .flogo span{color:var(--gold)}
+.discord-embed{background:#313338;color:#e3e5e8;border-radius:8px;padding:0;overflow:hidden}
+.discord-embed-inner{border-left:4px solid var(--gold);padding:14px 16px}
+.discord-embed h5{margin:0 0 6px;font-size:16px;color:#fff}
+.discord-embed p{font-size:13.5px;line-height:1.55;color:#dbdee1;white-space:pre-wrap}
+.discord-embed .field{margin-top:10px}.discord-embed .field b{display:block;font-size:12px;letter-spacing:.04em;color:#fff}.discord-embed .field span{font-size:13px;color:#dbdee1}
+.discord-embed footer{margin-top:12px;padding-top:10px;border-top:1px solid #3f4147;font-size:11.5px;color:#949ba4}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chips button{border:0;background:var(--bg);color:var(--muted2);border-radius:8px;padding:9px 14px;font-weight:700;font-size:13px;min-height:40px}
+.chips button:hover{background:var(--hover);color:#fff}
+.chips button.active{background:var(--gold);color:#0f212e}
+.roster-item{background:var(--bg);border-radius:10px;padding:14px;margin-bottom:10px}
+.roster-item h5{margin:0 0 4px;font-size:15px}.roster-item p{margin:2px 0;color:var(--muted);font-size:13px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:var(--hover);color:#fff}
+.badge.gold{background:var(--gold);color:#0f212e}.badge.green{background:#0d3;color:#04240a}
+.checklist{list-style:none;padding:0;margin:10px 0}
+.checklist li{padding:8px 10px;border-radius:8px;margin-bottom:6px;font-size:13.5px;background:var(--bg)}
+.brand-switch{display:none}
+/* ===== Domain switcher + API console + API keys ===== */
+.domain-select{background:var(--bg);color:#fff;border:2px solid var(--hover);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:700;min-height:38px;width:auto}
+.domain-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg-deep);border:1px solid var(--line-soft);border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:12.5px;color:var(--muted)}
+.domain-bar strong{color:#fff}.domain-bar code{color:var(--gold2);font-family:var(--mono);font-size:11.5px;word-break:break-all}
+.api-output{background:#0a1620;color:#d5dceb;border-radius:10px;padding:16px;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:12.5px;line-height:1.6;min-height:220px;max-height:520px;overflow:auto}
+.api-status{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;font-size:12px}
+.api-status span{background:var(--bg);padding:6px 10px;border-radius:999px;color:var(--muted2)}
+.api-status span.ok{background:#0a2e12;color:#7dff8a}.api-status span.err{background:#3a1414;color:#ff9a9a}
+.key-reveal{background:#0a1620;border:2px solid var(--gold);border-radius:10px;padding:16px;margin-bottom:14px}
+.key-reveal .fullkey{font-family:var(--mono);font-size:13.5px;word-break:break-all;background:var(--bg);border-radius:8px;padding:12px;color:var(--gold2)}
+.key-item{background:var(--bg);border-radius:10px;padding:14px;margin-bottom:10px}
+.key-item h5{margin:0 0 4px;font-size:15px}.key-item p{margin:2px 0;color:var(--muted);font-size:13px}
+.mono{font-family:var(--mono)}
+.ws-log{background:#0a1620;border-radius:10px;padding:12px;font-family:var(--mono);font-size:12px;line-height:1.7;min-height:110px;max-height:220px;overflow:auto;color:var(--muted2);white-space:pre-wrap;word-break:break-word}
+/* ===== Games + Cashier (gated page build, Dec 2026) ===== */
+.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.game-card{border:1px solid var(--line);background:var(--panel);border-radius:12px;overflow:hidden;text-align:left;color:#fff;padding:0;display:flex;flex-direction:column}
+.game-card:hover{border-color:var(--gold)}
+.game-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg-deep)}
+.game-card .gbody{padding:10px 12px 12px}
+.game-card .gname{font-weight:800;font-size:14.5px}
+.game-card .gsub{color:var(--muted);font-size:12px;font-weight:600;margin:2px 0 8px;min-height:32px}
+.game-card .playbtn{display:inline-block;background:var(--gold);color:#0f212e;font-weight:800;font-size:13px;border-radius:8px;padding:8px 12px;border:0}
+.player-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-deep)}
+.player-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--panel)}
+.player-bar .ptitle{font-weight:800;font-size:14.5px}
+.player-bar .ptitle small{display:block;color:var(--muted);font-weight:600;font-size:11.5px}
+.player-frame{display:block;width:100%;height:640px;border:0;background:#071d2a}
+@media(max-width:640px){.player-frame{height:560px}}
+.cash-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.cash-grid{grid-template-columns:1fr}}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--muted);font-weight:600}
+.kv strong{font-family:var(--mono);font-weight:600;text-align:right;word-break:break-all}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.stepper .stp{flex:1;min-width:110px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:9px 10px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.stepper .stp b{display:inline-block;background:var(--bg);border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;margin-right:6px;color:#fff}
+.stepper .stp.on{border-color:var(--gold);color:#fff}
+.stepper .stp.on b{background:var(--gold);color:#0f212e}
+.stepper .stp.done{border-color:var(--green);color:#fff}
+.stepper .stp.done b{background:var(--green);color:#071d2a}
+.pill-ok{color:var(--green);font-weight:800}
+.pill-warn{color:var(--amber);font-weight:800}
+.addr{font-family:var(--mono);word-break:break-all;background:var(--bg);border-radius:8px;padding:10px 12px;font-size:13px}
+.mini-note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.order-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.order-row:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<!-- Official RuneHall banner — the actual PromoSlider banners from runehall.com / rh420.xyz, unchanged, full-width at the top -->
+<div class="official-banner" id="officialBanner" aria-label="RuneHall official promotions">
+  <button type="button" class="pb-arrow prev" aria-label="Previous" onclick="promoMove(-1)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>
+  <div class="pb-viewport"><div class="pb-track" id="pbTrack">
+    <div class="pb-slide"><a href="https://runehall.com/quests" target="_blank" rel="noopener noreferrer"><img src="https://rh420.xyz/assets/rh-quests.e0ab0a93.webp" alt="Quests" loading="eager"></a></div>
+    <div class="pb-slide"><a href="https://runehall.com/challenges" target="_blank" rel="noopener noreferrer"><img src="https://rh420.xyz/assets/rh-challenges.35b8ac07.webp" alt="Challenges" loading="lazy"></a></div>
+    <div class="pb-slide"><a href="https://runehall.com/sports" target="_blank" rel="noopener noreferrer"><img src="https://rh420.xyz/assets/rh-sports-nov26.23b7304e.webp" alt="Sports" loading="lazy"></a></div>
+    <div class="pb-slide"><a href="https://runehall.com/casino/games" target="_blank" rel="noopener noreferrer"><img src="https://rh420.xyz/assets/rh-hacksaw.1fc130cd.webp" alt="Hacksaw" loading="lazy"></a></div>
+    <div class="pb-slide"><a href="https://runehall.com/casino/games/provider/Pragmatic%20Play" target="_blank" rel="noopener noreferrer"><img src="https://rh420.xyz/assets/rh-pragmatic.63ec03b4.webp" alt="Pragmatic" loading="lazy"></a></div>
+    <div class="pb-slide"><a href="https://runehall.com/poker" target="_blank" rel="noopener noreferrer"><img src="https://rh420.xyz/assets/rh-poker-crypto.d591777d.webp" alt="Poker - Crypto" loading="lazy"></a></div>
+    <div class="pb-slide"><a href="https://runehall.com/freespins" target="_blank" rel="noopener noreferrer"><img src="https://rh420.xyz/assets/rh-free-spins.b989aa11.webp" alt="Free Spins" loading="lazy"></a></div>
+    <div class="pb-slide"><a href="https://discord.gg/sEVPmVgx7r" target="_blank" rel="noopener noreferrer"><img src="https://rh420.xyz/assets/rh-join-discord.c34b5267.webp" alt="Join Discord" loading="lazy"></a></div>
+    <div class="pb-slide"><a href="https://runehall.com/sports" target="_blank" rel="noopener noreferrer"><img src="https://cdn.runehall.com/gallery%2Fsports-common-2026-1.png" alt="Sports" loading="lazy"></a></div>
+  </div></div>
+  <button type="button" class="pb-arrow next" aria-label="Next" onclick="promoMove(1)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<header class="topbar"><div class="top-inner">
+  <div class="logo"><span class="sr-only" id="brandMark">RH</span><h1 id="brandTitle"><span class="lw">RUNE</span><span class="ly">HALL</span></h1><span class="logo-sub">runehall.com · rh420.xyz</span></div>
+  <div class="pills">
+    <select class="domain-select" id="globalDomain" aria-label="Active RuneHall domain" onchange="setDomain(this.value)"><option value="runehall.com">runehall.com</option><option value="rh420.xyz">rh420.xyz</option></select>
+    <span class="pill">API <strong id="apiHostLabel">api.runehall.com</strong></span>
+    <span class="pill">Live <strong id="clock">--:--:--</strong></span>
+    <button class="cta-yellow" onclick="go('api')">API Console</button>
+  </div>
+</div></header>
+<div class="ticker"><div class="ticker-inner" id="ticker"></div></div>
+
+<div class="shell">
+<aside class="sidebar">
+  <div class="side-label">Casino</div>
+  <div class="side-group">Tools</div>
+  <nav class="nav" id="mainNav">
+    <button class="active" onclick="go('receipts',this)">🧾 Receipts</button>
+    <button onclick="go('payments',this)">₿ Payments</button>
+    <button onclick="go('games',this)">🎮 Games</button>
+    <button onclick="go('cashier',this)">💳 Cashier</button>
+    <button onclick="go('giftcards',this)">🎁 Gift Cards</button>
+    <button onclick="go('xmas',this)">🎄 Christmas</button>
+    <button onclick="go('bonus',this)">🔗 Bonus Links</button>
+    <button onclick="go('giveaways',this)">🏆 Giveaways</button>
+    <button onclick="go('adgen',this)">📣 Ad Generator</button>
+    <button onclick="go('discord',this)">💬 Discord Ads</button>
+    <button onclick="go('admin',this)">🛡️ Admin</button>
+    <button onclick="go('currencies',this)">💱 Currencies</button>
+    <button onclick="go('api',this)">🔌 API Console</button>
+    <button onclick="go('apikeys',this)">🔑 API Keys</button>
+    <button onclick="go('vault',this)">🗄️ Vault</button>
+  </nav>
+  <div class="side-group">Domains &amp; API</div>
+  <div class="side-foot"><strong>runehall.com</strong> — api.runehall.com · wss.runehall.com · bundle index.dd3e3ba4.js<br><br><strong>rh420.xyz</strong> — api.rh420.xyz · ws.rh420.xyz · bundle index.e8fe373b.js<br><br><strong>Worker</strong> — runehall.kodakgp.com<br><strong>CDN</strong> — cdn.runehall.com</div>
+  <div class="side-group">House</div>
+  <div class="side-foot"><strong>Provably fair</strong> · Instant payouts<br>RuneScape gold &amp; crypto<br><br>Crash · Slots · Blackjack · Limbo · Keno · Mines · Poker · Dice Duels · Sportsbook</div>
+</aside>
+<main class="wrap">
+  <div class="hero">
+    <div class="hero-card">
+      <div class="kicker" id="heroKicker">RuneHall · runehall.com + rh420.xyz</div>
+      <h2 id="heroTitle">The #1 Provably Fair<br><em>RuneScape Gambling Site</em></h2>
+      <p id="heroText">Everything behind the Hall in one place — real-time receipts, full crypto &amp; gold payment flows, gift cards, Christmas cards, bonus links, giveaways, ads, Admin onboarding, and a live API Console + API Key Maker wired to both domains: runehall.com (api.runehall.com / wss.runehall.com) and rh420.xyz (api.rh420.xyz / ws.rh420.xyz), plus the CDN and the runehall.kodakgp.com Worker. Pick the domain at the top — receipts, payments, links and API calls follow it.</p>
+      <div class="btnrow" style="max-width:520px"><button class="btn" onclick="go('api')">Open API Console →</button><button class="btn secondary" onclick="go('apikeys')">Make an API Key →</button></div>
+    </div>
+    <div class="hero-card"><div class="kicker">Today at a glance</div><div class="stats" style="margin-top:14px">
+      <div class="stat"><span>Payment methods</span><strong>18</strong><small style="color:var(--muted)">RuneHall cashier + Kinguin bridge</small></div>
+      <div class="stat"><span>Receipts today</span><strong id="statReceipts">0</strong><small style="color:var(--muted)">This session</small></div>
+      <div class="stat"><span>Giveaways</span><strong id="statGiveaways">1</strong><small style="color:var(--muted)">Active draft</small></div>
+      <div class="stat"><span>Vault items</span><strong id="statVault">0</strong><small style="color:var(--muted)">Saved this session</small></div>
+    </div><p class="note">Reference rates shown for display maths only — always confirm the live rate in your cashier before settling. Generated deposit addresses here are workflow previews, not live wallets.</p></div>
+  </div>
+
+
+  <!-- RECEIPTS -->
+  <section class="section active" id="sec-receipts"><div class="grid2">
+    <div class="panel"><h3>Receipt Studio — real-time</h3><p class="sub">Every keystroke updates the receipt on the right. Receipt №, time and hash generate live. Domain follows the switcher at the top — runehall.com or rh420.xyz, each with its own API on the receipt.</p>
+      <div class="row"><div><label>Domain</label><select id="rDomain" onchange="setDomain(this.value)"><option value="runehall.com">runehall.com — Primary</option><option value="rh420.xyz">rh420.xyz — Mirror</option></select></div><div><label>Type</label><select id="rType" onchange="renderReceipt()"><option>Deposit</option><option>Withdrawal</option><option>Gift Card Redemption</option><option>Bonus Credit</option><option>Giveaway Payout</option></select></div></div>
+      <div class="row"><div><label>Customer / Username</label><input id="rName" value="Ashes2Ashley" oninput="renderReceipt()"></div><div><label>Status</label><select id="rStatus" onchange="renderReceipt()"><option>Completed</option><option>Pending — 1 confirmation</option><option>Processing</option></select></div></div>
+      <div class="row"><div><label>Amount (USD)</label><input id="rAmount" type="number" value="250" oninput="renderReceipt()"></div><div><label>Currency / Method</label><select id="rCurr" onchange="renderReceipt()"></select></div></div>
+      <div class="row"><div><label>Game / Product</label><select id="rGame" onchange="renderReceipt()"><option>Crash</option><option>Slots</option><option>Blackjack</option><option>Limbo</option><option>Keno</option><option>Mines</option><option>Dice Duels</option><option>Plinko</option><option>Sportsbook</option><option>Account Credit</option><option>Kinguin Gift Card</option></select></div><div><label>API host (from domain)</label><input id="rApiHost" value="api.runehall.com" readonly></div></div>
+      <label>Wallet / Reference (optional)</label><input id="rWallet" placeholder="e.g. bc1q… or OSRS name / Kinguin code" oninput="renderReceipt()">
+      <label>Cashier note</label><input id="rNote" value="Thank you for playing at RuneHall." oninput="renderReceipt()">
+      <div class="btnrow"><button class="btn" onclick="saveToVault('Receipt')">Save to Vault</button><button class="btn secondary" onclick="copyReceipt()">Copy receipt text</button></div>
+      <button class="btn dark" style="margin-top:10px" onclick="downloadReceipt()">⬇ Download receipt (.txt)</button>
+    </div>
+    <div>
+      <div class="receipt" id="receiptPreview"></div>
+      <p class="note">Thermal view above · Download it as a text file to share in support / Discord, or copy the text. QR encodes the receipt № + amount + hash for quick verification in Discord / support.</p>
+    </div>
+  </div></section>
+
+  <!-- PAYMENTS -->
+  <section class="section" id="sec-payments"><div class="grid2">
+    <div class="panel"><h3>Payment Flow — Crypto, Gold, Fiat &amp; Kinguin</h3><p class="sub">Full checkout flow: pick a currency, enter an amount, get the deposit instructions, timer and confirmation tracker. Works on both domains — each domain talks to its own API and WebSocket.</p>
+      <div class="domain-bar" id="payDomainBar"><span>Domain</span><select class="domain-select" id="pDomain" onchange="setDomain(this.value)"><option value="runehall.com">runehall.com</option><option value="rh420.xyz">rh420.xyz</option></select><span id="payDomainInfo">API <code>api.runehall.com</code> · WS <code>wss.runehall.com</code> · Bundle <code>index.dd3e3ba4.js</code></span></div>
+      <h4>Crypto</h4><div class="curr-grid" id="cryptoGrid"></div>
+      <h4>RuneScape Gold &amp; Game Credit</h4><div class="curr-grid" id="goldGrid"></div>
+      <h4>Extended crypto — via Kinguin purchase route (not direct RuneHall deposits)</h4><p class="sub" style="margin-bottom:8px">Buy with these on Kinguin / exchanges, or buy a Kinguin Gift Card, then redeem in RuneHall. Listed separately so the direct cashier list stays accurate.</p><div class="curr-grid" id="extGrid"></div><h4>Fiat &amp; Kinguin (sister company)</h4><div class="curr-grid" id="fiatGrid"></div>
+      <div class="row"><div><label>Amount (USD)</label><input id="pAmount" type="number" value="100" oninput="renderPayment()"></div><div><label>Network</label><select id="pNetwork" onchange="renderPayment()"><option>Native / Recommended</option><option>ERC-20 (Ethereum)</option><option>TRC-20 (Tron)</option><option>BEP-20 (BNB Chain)</option><option>Lightning (BTC)</option></select></div></div>
+      <div class="steps"><div class="step on" id="st1"><b>1</b>Invoice created</div><div class="step" id="st2"><b>2</b>Awaiting payment</div><div class="step" id="st3"><b>3</b>Confirming</div><div class="step" id="st4"><b>4</b>Credited</div></div>
+      <div class="btnrow"><button class="btn" onclick="advanceStep()">Simulate: payment sent →</button><button class="btn secondary" onclick="resetSteps()">Reset flow</button></div>
+    </div>
+    <div class="panel"><h3 id="payTitle">Bitcoin Invoice</h3><p class="sub" id="paySub">Send exactly the amount shown to the address below.</p>
+      <div class="timer" id="payTimer">15:00</div><p style="text-align:center;color:var(--muted);font-size:12px;margin:2px 0 12px">Invoice expires in — reference rate locked for this preview</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><canvas class="qr" id="payQr" width="120" height="120" style="width:120px;height:120px"></canvas><div style="flex:1;min-width:200px"><div class="rline"><span>You send</span><strong id="paySend">—</strong></div><div class="rline"><span>You receive</span><strong id="payRecv">—</strong></div><div class="rline"><span>Rate (reference)</span><strong id="payRate">—</strong></div><div class="rline"><span>Network fee est.</span><strong id="payFee">—</strong></div><div class="rline"><span>Confirmations</span><strong id="payConf">—</strong></div></div></div>
+      <label>Deposit address — workflow preview</label><div class="addr" id="payAddr">—</div>
+      <div class="btnrow"><button class="btn" onclick="copyText(document.getElementById('payAddr').textContent,'Address copied')">Copy address</button><button class="btn secondary" onclick="saveToVault('Payment Invoice')">Save invoice to Vault</button></div>
+      <div id="payGiftSteps" style="display:none;margin-top:14px;background:var(--bg);border-radius:10px;padding:14px 16px">
+        <strong style="font-size:14.5px">Gift Card deposit — the runehall.com flow</strong>
+        <ol class="redeem-steps">
+          <li><span><strong>Buy the card on Kinguin</strong> — PayPal, Visa / Mastercard, Paysafecard, crypto or local banking (200+ methods). Denominations $5–$1,000.</span></li>
+          <li><span><strong>Get the code</strong> from your Kinguin order email.</span></li>
+          <li><span>On runehall.com open <strong>Bank → Deposit → Redeem Gift Card</strong> and enter the code.</span></li>
+          <li><span><strong>Select a crypto currency</strong>, click <strong>Redeem</strong> — credited instantly as site balance.</span></li>
+        </ol>
+        <button class="btn" style="margin-top:12px" onclick="giftFromPayment()">Open this amount in Gift Card Studio →</button>
+      </div>
+      <p class="note">Kinguin route: buy a RuneHall Gift Card on Kinguin with 200+ payment methods (PayPal, Visa, Mastercard, Paysafecard, crypto, local banking), then redeem it on runehall.com → Bank → Deposit → Redeem Gift Card → pick a crypto → Redeem. Pick a denomination and build the card in the Gift Cards tab — it arrives here with the amount already filled in.</p>
+    </div>
+  </div></section>
+
+  <!-- GIFT CARDS -->
+  <!-- GAMES -->
+  <section class="section" id="sec-games">
+    <div class="flow-chain" aria-label="Games flow — pick, play, load balance">
+      <button onclick="go('games')"><b><i>1</i>Pick a game</b>All 23 RuneHall games below — Originals, Poker, Sportsbook and Duels.</button>
+      <button onclick="go('games')"><b><i>2</i>Play it here</b>The game opens in the player frame on this page, through the gate. No new tab needed.</button>
+      <button onclick="go('cashier')"><b><i>3</i>Load balance</b>Out of credit? The Cashier tab loads balance in four steps — crypto, gold or gift card.</button>
+      <button onclick="go('giftcards')"><b><i>4</i>Gift a card</b>Send a RuneHall gift card from Kinguin — it redeems straight into the Cashier.</button>
+    </div>
+    <div class="player-wrap" id="playerWrap" style="display:none;margin-bottom:16px">
+      <div class="player-bar"><div class="ptitle"><span id="playerTitle">Game</span><small id="playerSub">Playing on rh420.xyz — the mirror without the challenge page</small></div><div class="btnrow" style="margin:0"><button class="btn secondary" id="playerOpen" onclick="openGameTab()">Open in a new tab ↗</button><button class="btn secondary" onclick="closePlayer()">✕ Back to games</button></div></div>
+      <iframe class="player-frame" id="playerFrame" title="RuneHall game player" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-top-navigation-by-user-activation allow-downloads"></iframe>
+      <p class="mini-note" style="padding:0 12px 10px">Signed in to the game? The frame is RuneHall itself — sign in inside the frame with your RuneHall account. Your Cashier sign-in on this page is separate and only powers the Cashier tab.</p>
+    </div>
+    <div class="panel"><h3>🎮 Games — view &amp; play them here</h3><p class="sub">Every game runs on rh420.xyz, the mirror that loads without a challenge page. Pick one and it opens in the player above — your gate pass stays on this page, the game runs in its own frame. Artwork hashes change when RuneHall redeploys, so a missing picture just hides itself; the game still plays.</p>
+      <div class="btnrow" style="margin-bottom:12px"><button class="btn secondary" onclick="playGame('/casino/games','All games — lobby')">Browse the full lobby →</button><button class="btn secondary" onclick="playGame('/casino/originals','Originals')">Originals →</button><button class="btn secondary" onclick="playGame('/casino/providers','Providers')">Providers →</button></div>
+      <div class="game-grid" id="gameGrid"></div>
+    </div>
+  </section>
+
+  <!-- CASHIER -->
+  <section class="section" id="sec-cashier">
+    <div class="flow-chain" aria-label="Cashier flow — sign in, load balance, play">
+      <button onclick="go('cashier')"><b><i>1</i>Sign in</b>Your RuneHall login powers the Cashier — same account as the games.</button>
+      <button onclick="go('cashier')"><b><i>2</i>Load balance</b>Four steps: sign in, pick a method, create the deposit, check the balance.</button>
+      <button onclick="go('cashier')"><b><i>3</i>Play</b>Balance lands as site credit — open any game and play.</button>
+      <button onclick="go('cashier')"><b><i>4</i>Cash out</b>Withdraw crypto or gold from the Withdraw panel below.</button>
+    </div>
+
+    <div class="panel" style="margin-bottom:16px"><h3>💳 Load balance — four steps</h3><p class="sub">The module that loads balance onto your account. Works with crypto, RuneScape gold, or a Kinguin gift card. Every step runs through the Worker proxy (<code>/api/rh420/</code>) — no new hosts, no new code on the server.</p>
+      <div class="stepper" id="lbSteps">
+        <div class="stp on" id="lbSt1"><b>1</b>Sign in</div>
+        <div class="stp" id="lbSt2"><b>2</b>Pick a method</div>
+        <div class="stp" id="lbSt3"><b>3</b>Create it</div>
+        <div class="stp" id="lbSt4"><b>4</b>Check balance</div>
+      </div>
+      <div class="row"><div><label>Method</label><select id="lbMethod" onchange="lbPickMethod(this.value)"><option value="crypto">Crypto deposit</option><option value="gold">RuneScape gold order</option><option value="gift">Kinguin gift card</option></select></div><div><label>Status</label><input id="lbStatus" value="Step 1 — sign in below" readonly></div></div>
+      <div id="lbCrypto">
+        <div class="row"><div><label>Currency</label><select id="lbCurr"></select></div><div><label>Network</label><select id="lbNetwork"><option>Native / Recommended</option><option>ERC-20 (Ethereum)</option><option>TRC-20 (Tron)</option><option>BEP-20 (BNB Chain)</option><option>Lightning (BTC)</option></select></div></div>
+        <div class="btnrow"><button class="btn" onclick="lbCreateCrypto()">Get my deposit address →</button></div>
+        <div id="lbCryptoOut"></div>
+      </div>
+      <div id="lbGold" style="display:none">
+        <div class="row"><div><label>Gold</label><select id="lbGoldType"><option value="OSRS">OSRS Gold</option><option value="RS3">RS3 Gold</option></select></div><div><label>Amount (USD)</label><input id="lbGoldAmt" type="number" value="50"></div></div>
+        <div class="btnrow"><button class="btn" onclick="lbCreateGold()">Create gold order →</button></div>
+        <div id="lbGoldOut"></div>
+      </div>
+      <div id="lbGift" style="display:none">
+        <div class="row"><div><label>Gift card code</label><input id="lbGiftCode" placeholder="e.g. RH-XXXX-XXXX-XXXX" autocomplete="off"></div><div><label>Redeem into</label><select id="lbGiftCurr"></select></div></div>
+        <div class="btnrow"><button class="btn" onclick="lbRedeemGift()">Redeem gift card →</button><button class="btn secondary" onclick="go('giftcards')">Buy a card on Kinguin ↗</button></div>
+        <div id="lbGiftOut"></div>
+      </div>
+      <div class="btnrow" style="margin-top:12px"><button class="btn secondary" onclick="lbCheckBalance()">✓ Step 4 — check my balance</button><button class="btn" onclick="go('games')">Play now →</button></div>
+      <div id="lbCheckOut"></div>
+    </div>
+
+    <div class="cash-grid">
+      <div class="panel"><h3>Sign in — RuneHall account</h3><p class="sub">Signs you in to the Cashier through the Worker proxy. Your login token is kept in this browser exactly the way RuneHall keeps it (<code>localStorage['nexus-token']</code>) — nothing else about your account is saved on this page. RuneHall sometimes asks for a captcha at sign-in; this page does not load the captcha widget, so if it asks, use the “sign in inside the game frame” button instead.</p>
+        <div id="cashAuthForm">
+          <label>Email</label><input id="cashEmail" type="email" placeholder="you@example.com" autocomplete="username">
+          <label>Password</label><input id="cashPass" type="password" placeholder="Your RuneHall password" autocomplete="current-password">
+          <div class="btnrow"><button class="btn" id="cashSigninBtn" onclick="cashSignin()">Sign in →</button></div>
+        </div>
+        <div id="cashAuthState" style="display:none">
+          <div class="kv"><span>Signed in as</span><strong id="cashUser">—</strong></div>
+          <div class="kv"><span>Session</span><strong class="pill-ok">Active on this page</strong></div>
+          <div class="btnrow"><button class="btn secondary" onclick="cashSignout()">Sign out</button></div>
+        </div>
+        <div id="cashAuthMsg"></div>
+        <div class="btnrow"><button class="btn secondary" onclick="cashFrameSignin()">Sign in inside the game frame →</button></div>
+        <p class="mini-note">The game frame has its own sign-in on rh420.xyz — same RuneHall account, separate session. Sign in there to play; sign in here to use the Cashier.</p>
+      </div>
+
+      <div class="panel"><h3>Balance</h3><p class="sub">Live from your account, through the Worker proxy. Balances are shown for this visit only and are never saved.</p>
+        <div id="cashBalance"><p style="color:var(--muted)">Sign in to see your balance.</p></div>
+        <div id="cashBalanceList"></div>
+        <div class="btnrow"><button class="btn secondary" onclick="cashBalance(true)">↻ Refresh balance</button></div>
+      </div>
+
+      <div class="panel"><h3>Deposit — crypto</h3><p class="sub">Creates a real deposit address on your account. Send exactly what you want to load — it credits as site balance once confirmed.</p>
+        <div class="row"><div><label>Currency</label><select id="depCurr"></select></div><div><label>Network</label><select id="depNetwork"><option>Native / Recommended</option><option>ERC-20 (Ethereum)</option><option>TRC-20 (Tron)</option><option>BEP-20 (BNB Chain)</option><option>Lightning (BTC)</option></select></div></div>
+        <div class="btnrow"><button class="btn" onclick="depGetAddress()">Get deposit address →</button></div>
+        <div id="depOut"></div>
+        <h4 style="margin-top:16px">My crypto orders</h4>
+        <div id="depOrders"><p style="color:var(--muted)">Sign in to see your orders.</p></div>
+        <div class="btnrow"><button class="btn secondary" onclick="listCryptoOrders()">↻ Refresh orders</button></div>
+      </div>
+
+      <div class="panel"><h3>Withdraw — crypto</h3><p class="sub">Creates a withdrawal order on your account. Check the address twice — crypto withdrawals cannot be undone once paid.</p>
+        <div class="row"><div><label>Currency</label><select id="wdCurr"></select></div><div><label>Amount (USD)</label><input id="wdAmt" type="number" value="50"></div></div>
+        <label>Destination address</label><input id="wdAddr" placeholder="Your wallet address" autocomplete="off">
+        <div class="row"><div><label>Network</label><select id="wdNetwork"><option>Native / Recommended</option><option>ERC-20 (Ethereum)</option><option>TRC-20 (Tron)</option><option>BEP-20 (BNB Chain)</option><option>Lightning (BTC)</option></select></div><div><label>&nbsp;</label><button class="btn" onclick="wdCreate()">Create withdrawal →</button></div></div>
+        <div id="wdOut"></div>
+        <div class="btnrow"><button class="btn secondary" onclick="wdFrame()">Withdraw in the Bank frame →</button></div>
+        <p class="mini-note">Withdrawals ask for a captcha on RuneHall. If the button above is blocked, the Bank frame handles it.</p>
+      </div>
+
+      <div class="panel"><h3>Gold — buy / sell orders</h3><p class="sub">OSRS and RS3 gold orders on your account. Create one, watch it in the pending list, cancel it any time before it fills.</p>
+        <div class="row"><div><label>Gold</label><select id="goldType"><option value="OSRS">OSRS Gold</option><option value="RS3">RS3 Gold</option></select></div><div><label>Amount (USD)</label><input id="goldAmt" type="number" value="50"></div></div>
+        <div class="btnrow"><button class="btn" onclick="goldCreate()">Create gold order →</button><button class="btn secondary" onclick="goldPending()">↻ Check pending order</button></div>
+        <div id="goldOut"></div>
+        <h4 style="margin-top:16px">My gold orders</h4>
+        <div id="goldOrders"><p style="color:var(--muted)">Sign in to see your orders.</p></div>
+      </div>
+
+      <div class="panel"><h3>Redeem — Kinguin gift card</h3><p class="sub">Redeems a Kinguin RuneHall gift card into crypto credit on your account. Same flow as Bank → Deposit → Redeem Gift Card on the site.</p>
+        <label>Gift card code</label><input id="gcCode" placeholder="e.g. RH-XXXX-XXXX-XXXX" autocomplete="off">
+        <div class="row"><div><label>Redeem into</label><select id="gcCurr"></select></div><div><label>&nbsp;</label><button class="btn" onclick="gcRedeem()">Redeem card →</button></div></div>
+        <div id="gcOut"></div>
+        <p class="mini-note">Redemption sometimes asks for a captcha. If it does, tap “Redeem in the Bank frame” — the captcha renders inside the game frame where you are already signed in.</p>
+        <div class="btnrow"><button class="btn secondary" onclick="gcFrameRedeem()">Redeem in the Bank frame →</button><button class="btn secondary" onclick="go('giftcards')">Buy a card on Kinguin ↗</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-giftcards">
+    <div class="flow-chain" aria-label="Gift card flow — buy, pay, redeem, play">
+      <button onclick="go('giftcards')"><b><i>1</i>Buy the card</b>Pick a real RuneHall denomination below — artwork and buy link are pulled live from your Kinguin storefront.</button>
+      <button onclick="giftToPayment()"><b><i>2</i>Pay for it</b>Jump to Payment Flow with the card value pre-filled — 200+ Kinguin methods, crypto, PayPal, card or Paysafecard.</button>
+      <button onclick="go('giftcards')"><b><i>3</i>Redeem in the Bank</b>RuneHall → Bank → Deposit → Redeem Gift Card → enter code → pick a crypto → Redeem.</button>
+      <button onclick="giftToReceipt()"><b><i>4</i>Receipt it</b>One tap turns this card into a Gift Card Redemption receipt with the code attached.</button>
+    </div>
+    <div class="grid2">
+    <div class="panel"><h3>Gift Card Studio — your real Kinguin cards</h3><p class="sub">These are your actual RuneHall gift cards, pulled from Kinguin where RuneHall is the seller — same artwork, same denominations ($5–$1,000), same buy pages. The studio is wired into the same currencies, payment flow and receipts as runehall.com, so a card you build here pays, redeems and receipts exactly like one bought on the site.</p>
+      <div class="row"><div><label>Card brand</label><select id="gBrand" onchange="renderGift()"><option>Kinguin × RuneHall</option><option>RuneHall</option></select></div><div><label>Value — real Kinguin denominations</label><select id="gValue" onchange="renderGift()"><option>$5</option><option>$10</option><option>$20</option><option selected>$50</option><option>$100</option><option>$250</option><option>$500</option><option>$750</option><option>$1000</option></select></div></div>
+      <div class="row"><div><label>To</label><input id="gTo" value="A loyal player" oninput="renderGift()"></div><div><label>From</label><input id="gFrom" value="RuneHall Team" oninput="renderGift()"></div></div>
+      <label>Message</label><input id="gMsg" value="Good luck in the Hall — may the crash never catch you." oninput="renderGift()">
+      <label>Redeem into — the crypto the player picks at step 4 on runehall.com</label><select id="gRedeemCurr" onchange="renderGift()"></select>
+      <div class="btnrow"><button class="btn" onclick="newGiftCode()">↻ New code</button><button class="btn secondary" onclick="saveToVault('Gift Card')">Save to Vault</button></div>
+      <div class="btnrow"><button class="btn" onclick="giftToPayment()">Pay for this card → Payment Flow</button><button class="btn secondary" onclick="giftToReceipt()">Make the redemption receipt →</button></div>
+      <a class="btn dark" id="giftBuy" style="margin-top:10px" href="https://www.kinguin.net/en/category/327799/runehall-50-gift-card?nosalesbooster=1&currency=USD&gs=true&countryCode=US" target="_blank" rel="noopener noreferrer">Buy the $50 card on Kinguin ↗</a>
+      <h4>All denominations — tap to load</h4>
+      <div class="gift-catalog" id="giftCatalog"></div>
+    </div>
+    <div>
+      <div class="gift-art"><img id="giftArt" src="https://images.kinguin.net/g/carousel-main/media/images/banners/000_202504091028_RuneHall_50_1920x1080.png" alt="RuneHall $50 Gift Card — official Kinguin artwork"></div>
+      <div class="gift-preview" id="giftPreview"></div>
+      <div class="panel" style="margin-top:16px"><h3>How redemption works on runehall.com</h3><p class="sub" style="margin-bottom:4px">The exact activation steps printed with every Kinguin RuneHall card — the card above follows this flow, and Payment Flow mirrors it when Kinguin Gift Card is the selected method.</p>
+        <ol class="redeem-steps">
+          <li><span><strong>Sign up / log in</strong> at runehall.com.</span></li>
+          <li><span>Open the <strong>Bank</strong> in your account dashboard.</span></li>
+          <li><span>Choose <strong>Deposit → Redeem Gift Card</strong> and enter the card code.</span></li>
+          <li><span><strong>Select a crypto currency</strong> of your choice, then click <strong>Redeem</strong>.</span></li>
+          <li><span>Balance lands as site credit — <strong>play in the Hall</strong>.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- XMAS -->
+  <section class="section" id="sec-xmas"><div class="grid2">
+    <div class="panel"><h3>Christmas Card Studio</h3><p class="sub">Seasonal cards for the 250B Christmas Event season — with a gift code and bonus link baked in.</p>
+      <div class="row"><div><label>Recipient</label><input id="xTo" value="Champion" oninput="renderXmas()"></div><div><label>Design</label><select id="xDesign" onchange="renderXmas()"><option>Classic Crimson &amp; Gold</option><option>Winter Hall — Snow</option><option>Emerald &amp; Gold</option></select></div></div>
+      <label>Greeting</label><textarea id="xMsg" oninput="renderXmas()">Merry Christmas from everyone at RuneHall. Unwrap a little extra this year — your holiday bonus is waiting in the Hall.</textarea>
+      <div class="row"><div><label>Holiday bonus</label><select id="xBonus" onchange="renderXmas()"><option>25% up to $100</option><option>50 Free Spins</option><option>$25 Free Play</option><option>250M OSRS GP Drop Entry</option></select></div><div><label>Valid until</label><input id="xDate" type="date" value="2026-12-31" onchange="renderXmas()"></div></div>
+      <div class="btnrow"><button class="btn" onclick="newGiftCode();renderXmas()">↻ New holiday code</button><button class="btn secondary" onclick="saveToVault('Christmas Card')">Save to Vault</button></div>
+    </div>
+    <div><div class="gift-preview xmas" id="xmasPreview"></div></div>
+  </div></section>
+
+  <!-- BONUS LINKS -->
+  <section class="section" id="sec-bonus"><div class="grid2">
+    <div class="panel"><h3>Bonus Link Maker</h3><p class="sub">Tracked links for RuneHall domains only — with campaign, bonus and expiry baked into the URL.</p>
+      <div class="row"><div><label>Domain</label><select id="bDomain" onchange="renderBonus()"><option>runehall.com</option><option>rh420.xyz</option></select></div><div><label>Landing</label><select id="bLand" onchange="renderBonus()"><option value="/?bonus=">Casino Lobby</option><option value="/sports?bonus=">Sportsbook</option><option value="/promotions?bonus=">Promotions</option><option value="/giveaway?bonus=">Giveaway Page</option></select></div></div>
+      <div class="row"><div><label>Bonus code</label><input id="bCode" value="WELCOME250" oninput="renderBonus()"></div><div><label>Campaign / Source</label><input id="bCamp" value="discord-dec" oninput="renderBonus()"></div></div>
+      <div class="row"><div><label>Bonus value</label><input id="bVal" value="250% up to $1,000 + 50 spins" oninput="renderBonus()"></div><div><label>Expiry</label><input id="bExp" type="date" value="2026-12-31" onchange="renderBonus()"></div></div>
+      <label>Generated link</label><div class="addr" id="bonusLink" style="color:#fff">—</div>
+      <div class="btnrow"><button class="btn" onclick="copyText(document.getElementById('bonusLink').textContent,'Bonus link copied')">Copy bonus URL</button><button class="btn secondary" onclick="saveToVault('Bonus Link')">Save to Vault</button></div>
+    </div>
+    <div class="panel"><h3>How the link reads</h3><table><tr><th>Part</th><th>Meaning</th></tr><tr><td><code>bonus=</code></td><td>Auto-applies the bonus code at signup / cashier</td></tr><tr><td><code>utm_source / ref=</code></td><td>Campaign attribution for Discord, Facebook, X, affiliates</td></tr><tr><td><code>exp=</code></td><td>Expiry date — link shows “offer ended” after this date</td></tr><tr><td>rh420.xyz</td><td>Mirror domain — same account, same balance, lighter entry point for promos</td></tr></table><p class="note">Use rh420.xyz for social posts where the short, memorable domain converts better; use runehall.com for official / email traffic.</p></div>
+  </div></section>
+
+  <!-- GIVEAWAYS -->
+  <section class="section" id="sec-giveaways"><div class="grid2">
+    <div class="panel"><h3>Giveaway Manager</h3><p class="sub">Create the giveaway here, then push it straight into the Ad Generator for ready-to-post copy.</p>
+      <label>Giveaway title</label><input id="gvTitle" value="250B Christmas Drop — Week 1" oninput="syncGiveaway()">
+      <div class="row"><div><label>Prize pool</label><input id="gvPrize" value="250B OSRS GP + $5,000 in BTC" oninput="syncGiveaway()"></div><div><label>Winners</label><input id="gvWinners" type="number" value="10" oninput="syncGiveaway()"></div></div>
+      <div class="row"><div><label>Starts</label><input id="gvStart" type="datetime-local" value="2026-12-05T18:00" onchange="syncGiveaway()"></div><div><label>Ends / Draw</label><input id="gvEnd" type="datetime-local" value="2026-12-12T18:00" onchange="syncGiveaway()"></div></div>
+      <label>Entrants (one per line — paste Discord / X handles)</label><textarea id="gvEntrants">DragonSlayer99
+@whale_hunter
+LootGoblin
+xXCrashKingXx
+SaraPlays
+ModAshFan
+GoldRushGary
+@rh_vip_luna</textarea>
+      <div class="btnrow"><button class="btn" onclick="drawWinner()">🎲 Draw winner (provably-fair style)</button><button class="btn secondary" onclick="go('adgen')">Create the ad →</button></div>
+      <div id="winnerBox" style="margin-top:14px"></div>
+    </div>
+    <div class="panel"><h3>Draw record</h3><p class="sub">Each draw logs a seed + hash so winners can verify it in support, matching RuneHall’s provably-fair positioning.</p><div id="drawLog"><p style="color:var(--muted)">No draw yet this session. Winners, seed and hash will appear here.</p></div></div>
+  </div></section>
+
+  <!-- AD GENERATOR -->
+  <section class="section" id="sec-adgen"><div class="grid2">
+    <div class="panel"><h3>📣 Giveaway Ad Generator — RuneHall only</h3><p class="sub">Separate RuneHall-only tool. Builds complete, ready-to-post ads for <strong>runehall.com</strong> and <strong>rh420.xyz</strong> — headline, prize breakdown, entry rules, dates, bonus link and CTA, sized correctly for each platform.</p>
+      <label>Headline</label><input id="aHead" value="🎄 250B CHRISTMAS DROP — OUR BIGGEST GIVEAWAY EVER" oninput="renderAds()">
+      <div class="row"><div><label>Domain for links</label><select id="aDomain" onchange="renderAds()"><option>runehall.com</option><option>rh420.xyz</option></select></div><div><label>Tone</label><select id="aTone" onchange="renderAds()"><option>Hype / High-energy</option><option>Premium / Clean</option><option>Urgent / Last chance</option></select></div></div>
+      <label>Prize details (one prize per line)</label><textarea id="aPrizes" oninput="renderAds()">🥇 1st: 100B OSRS GP
+🥈 2nd–3rd: 50B OSRS GP each
+🏅 4th–10th: $250 BTC each
+🎁 Everyone who enters: 25% bonus up to $100</textarea>
+      <div class="row"><div><label>Starts</label><input id="aStart" type="datetime-local" value="2026-12-05T18:00" onchange="renderAds()"></div><div><label>Ends / Draw live</label><input id="aEnd" type="datetime-local" value="2026-12-12T18:00" onchange="renderAds()"></div></div>
+      <label>How to enter — tick what applies</label><div class="checks">
+        <label><input type="checkbox" class="aRule" value="Create a free account (18+, T&Cs apply)" checked onchange="renderAds()"> Free account</label>
+        <label><input type="checkbox" class="aRule" value="Deposit any amount during the event window — every $10 = 1 extra ticket" checked onchange="renderAds()"> Deposit = tickets</label>
+        <label><input type="checkbox" class="aRule" value="Follow + repost the giveaway post" checked onchange="renderAds()"> Follow + repost</label>
+        <label><input type="checkbox" class="aRule" value="Join the Discord and react in #giveaways" checked onchange="renderAds()"> Join Discord</label>
+        <label><input type="checkbox" class="aRule" value="Wager on any RuneHall Original (Crash, Slots, Limbo, Mines…) to earn entries" onchange="renderAds()"> Wager to earn</label>
+        <label><input type="checkbox" class="aRule" value="No deposit needed for 1 free entry via the giveaway page" checked onchange="renderAds()"> 1 free entry</label>
+      </div>
+      <div class="row"><div><label>Bonus code in ad</label><input id="aBonus" value="XMAS250" oninput="renderAds()"></div><div><label>Call to action</label><select id="aCta" onchange="renderAds()"><option>Enter now — it takes 60 seconds</option><option>Claim your free entry today</option><option>Join the Hall and enter the drop</option><option>Don’t miss the draw — enter before it closes</option></select></div></div>
+      <label>Extra line (sponsor / VIP / stream, optional)</label><input id="aExtra" value="Drawn LIVE on stream — winners announced in Discord + on X. Provably-fair draw, seed published after the draw." oninput="renderAds()">
+      <div class="btnrow"><button class="btn" onclick="syncFromGiveaway()">↙ Pull from Giveaway Manager</button><button class="btn secondary" onclick="saveToVault('Giveaway Ad Pack')">Save ad pack to Vault</button></div>
+    </div>
+    <div>
+      <div class="platform-tabs"><button class="active" onclick="setAdTab('fb',this)">Facebook</button><button onclick="setAdTab('dc',this)">Discord</button><button onclick="setAdTab('x',this)">X / Twitter</button><button onclick="setAdTab('web',this)">Web</button></div>
+      <div class="mock fb" id="mockFb"><small>Facebook preview</small><div id="mockFbText" style="white-space:pre-wrap;margin-top:8px;font-size:14px"></div></div>
+      <div class="mock dc" id="mockDc" style="display:none"><small>Discord • #giveaways</small><div id="mockDcText" style="white-space:pre-wrap;margin-top:8px;font-size:14px"></div></div>
+      <div class="mock x" id="mockX" style="display:none"><small>X preview</small><div id="mockXText" style="white-space:pre-wrap;margin-top:8px;font-size:14px"></div></div>
+      <div class="mock web" id="mockWeb" style="display:none"><small>Web banner / landing copy</small><div id="mockWebText" style="white-space:pre-wrap;margin-top:8px;font-size:14px"></div></div>
+      <div class="ad-output" id="adOutput"></div>
+      <div class="ad-meta"><span id="adChars">0 characters</span><span id="adPlatform">Platform: Facebook</span><span>Link: <span id="adLinkLabel"></span></span></div>
+      <div class="btnrow"><button class="btn" onclick="copyAd()">📋 Copy this version</button><button class="btn secondary" onclick="copyAllAds()">Copy all 4 versions</button></div>
+      <button class="btn dark" style="margin-top:10px" onclick="downloadAds()">⬇ Download ad pack (.txt)</button>
+      <p class="note">Sizing built in: Facebook = full story + emojis + hashtags · Discord = markdown, @everyone-ready, code-block link · X = ≤280-char lead post + 3-post thread · Web = banner headline + subcopy + button text + landing paragraph. Always check your live T&amp;Cs / age gate before posting.</p>
+    </div>
+  </div></section>
+
+  <!-- DISCORD AD GENERATOR — MULTI PLATFORM -->
+  <section class="section" id="sec-discord"><div class="grid2">
+    <div class="panel"><h3>💬 Advanced Discord Ad Generator</h3><p class="sub">One studio, five separate brands. Pick a platform — branding, domain, voice and links switch instantly. <strong>Custom</strong> lets you type any platform name, title and domain you want. Output is native Discord markdown + a Discord embed version, ready to paste.</p>
+      <label>Platform</label>
+      <div class="chips" id="dcPlatformChips">
+        <button class="active" onclick="setDcPlatform('coinhall',this)">🪙 CoinHall</button>
+        <button onclick="setDcPlatform('kgp',this)">👑 KGP — Kodak GP</button>
+        <button onclick="setDcPlatform('runehall',this)">🏰 RuneHall</button>
+        <button onclick="setDcPlatform('whales',this)">🐋 Whales Club</button>
+        <button onclick="setDcPlatform('custom',this)">✨ Custom</button>
+      </div>
+      <div id="dcCustomFields" style="display:none">
+        <div class="row"><div><label>Custom platform name</label><input id="dcCustomName" value="My Platform" oninput="renderDiscordAd()"></div><div><label>Custom server / brand title</label><input id="dcCustomTitle" value="My Discord Server" oninput="renderDiscordAd()"></div></div>
+        <div class="row"><div><label>Custom domain / link</label><input id="dcCustomDomain" value="example.com" oninput="renderDiscordAd()"></div><div><label>Custom emoji / icon</label><input id="dcCustomEmoji" value="✨" oninput="renderDiscordAd()"></div></div>
+        <label>Custom tagline</label><input id="dcCustomTag" value="Play, win &amp; earn — your way." oninput="renderDiscordAd()">
+      </div>
+      <div class="row"><div><label>Ad type</label><select id="dcType" onchange="renderDiscordAd()"><option>Giveaway</option><option>Deposit Bonus / Promo</option><option>Free Play Drop</option><option>Tournament / Race</option><option>New Game Launch</option><option>VIP / Whales Event</option><option>Stream / Live Event</option><option>Announcement</option></select></div><div><label>Ping style</label><select id="dcPing" onchange="renderDiscordAd()"><option value="@everyone">@everyone — big drops</option><option value="@here">@here — online now</option><option value="">No ping — quiet post</option><option value="&lt;@&amp;GIVEAWAYS&gt;">@Giveaways role (placeholder)</option></select></div></div>
+      <label>Headline / Ad title</label><input id="dcHead" value="MEGA COIN DROP — HUGE PRIZES, FREE TO ENTER" oninput="renderDiscordAd()">
+      <label>Prize / Offer — one line per prize or perk</label><textarea id="dcPrizes" oninput="renderDiscordAd()">🥇 1st Place — Grand Prize
+🥈 2nd–3rd — Runner-up prizes
+🎁 All entrants — bonus just for joining
+⚡ Instant drops during the live draw</textarea>
+      <label>Description / Hype paragraph</label><textarea id="dcDesc" oninput="renderDiscordAd()">The biggest drop of the season is LIVE. No complicated steps, no catch — enter free, follow the steps below, and be in the server when the winners are called. The longer you stay active, the more chances you stack.</textarea>
+      <div class="row"><div><label>Starts</label><input id="dcStart" type="datetime-local" value="2026-12-05T18:00" onchange="renderDiscordAd()"></div><div><label>Ends / Live draw</label><input id="dcEnd" type="datetime-local" value="2026-12-12T18:00" onchange="renderDiscordAd()"></div></div>
+      <label>How to enter — tick what applies</label><div class="checks">
+        <label><input type="checkbox" class="dcRule" value="React with 🎉 on this post to lock your entry" checked onchange="renderDiscordAd()"> React to enter</label>
+        <label><input type="checkbox" class="dcRule" value="Create a free account (18+, T&amp;Cs apply)" checked onchange="renderDiscordAd()"> Free account</label>
+        <label><input type="checkbox" class="dcRule" value="Drop your username in #entries" checked onchange="renderDiscordAd()"> Drop username</label>
+        <label><input type="checkbox" class="dcRule" value="Invite 2 friends — each invite = 1 extra ticket" onchange="renderDiscordAd()"> Invite friends</label>
+        <label><input type="checkbox" class="dcRule" value="Be present in voice / stream for the live draw to claim" onchange="renderDiscordAd()"> Be live to claim</label>
+        <label><input type="checkbox" class="dcRule" value="Deposit during the event — every $10 = 1 extra ticket" onchange="renderDiscordAd()"> Deposit = tickets</label>
+      </div>
+      <div class="row"><div><label>Bonus / Promo code</label><input id="dcBonus" value="COINDROP" oninput="renderDiscordAd()"></div><div><label>Tone</label><select id="dcTone" onchange="renderDiscordAd()"><option>Hype / High-energy</option><option>Premium / Clean</option><option>Urgent / Last chance</option><option>Friendly / Community</option></select></div></div>
+      <label>Extra line (host, stream, sponsor — optional)</label><input id="dcExtra" value="Winners announced LIVE in this server. If a winner doesn't claim in 10 minutes, we re-roll." oninput="renderDiscordAd()">
+      <div class="btnrow"><button class="btn" onclick="copyDiscordAd()">📋 Copy Discord post</button><button class="btn secondary" onclick="saveDiscordToVault()">Save to Vault</button></div>
+    </div>
+    <div>
+      <div class="platform-tabs"><button class="active" onclick="setDcTab('post',this)">Discord Post</button><button onclick="setDcTab('embed',this)">Embed Preview</button><button onclick="setDcTab('short',this)">Short Ping</button><button onclick="setDcTab('all',this)">Full Pack</button></div>
+      <div id="dcEmbedWrap" style="display:none;margin-bottom:12px"><div class="discord-embed"><div class="discord-embed-inner" id="dcEmbedInner"></div></div><p class="note">Embed preview — the “Full Pack” and copy buttons include the embed fields as copy-paste text for Carl-bot / MEE6 / your webhook embed builder.</p></div>
+      <div class="ad-output" id="dcOutput"></div>
+      <div class="ad-meta"><span id="dcChars">0 characters</span><span id="dcPlatformLabel">Platform: CoinHall</span><span>Discord limit: 2,000 / message · 4,000 Nitro</span></div>
+      <div class="btnrow"><button class="btn" onclick="copyDiscordAd()">📋 Copy this version</button><button class="btn secondary" onclick="copyAllDiscord()">Copy full pack (all versions)</button></div>
+      <button class="btn dark" style="margin-top:10px" onclick="downloadDiscord()">⬇ Download Discord ad pack (.txt)</button>
+      <p class="note">Built for Discord: @everyone-ready header, markdown headings, code-block bonus code, masked link, numbered entry steps, countdown dates, and a short 1-line ping version for #announcements. Swap the placeholder role ping for your real role ID before posting.</p>
+    </div>
+  </div></section>
+
+  <!-- ADMIN / MANAGEMENT + ONBOARDING -->
+  <section class="section" id="sec-admin"><div class="grid2">
+    <div class="panel"><h3>🛡️ Management System — Admin &amp; Onboarding</h3><p class="sub">Admin-only forms for bringing people in properly — staff, mods, agents, partners, streamers and VIPs across RuneHall, Kodak GP / KGP, CoinHall and Whales Club. Fill the form, generate the pack, and the person lands on the roster with a full onboarding checklist + welcome DM.</p>
+      <label>Onboarding type</label>
+      <div class="chips" id="obTypeChips">
+        <button class="active" onclick="setObType('staff',this)">Staff / Moderator</button>
+        <button onclick="setObType('agent',this)">Agent / Partner</button>
+        <button onclick="setObType('streamer',this)">Streamer / Affiliate</button>
+        <button onclick="setObType('vip',this)">VIP / Whale Player</button>
+        <button onclick="setObType('support',this)">Support / Cashier</button>
+      </div>
+      <div class="row"><div><label>Full name / Display name *</label><input id="obName" value="" placeholder="e.g. Alex Carter" oninput="renderOnboarding()"></div><div><label>Discord username *</label><input id="obDiscord" value="" placeholder="e.g. alexc · @alexc" oninput="renderOnboarding()"></div></div>
+      <div class="row"><div><label>Email</label><input id="obEmail" type="email" placeholder="name@email.com" oninput="renderOnboarding()"></div><div><label>Phone / Telegram (optional)</label><input id="obPhone" placeholder="+1 … or @handle" oninput="renderOnboarding()"></div></div>
+      <div class="row"><div><label>Platform / Brand</label><select id="obPlatform" onchange="renderOnboarding()"><option>RuneHall</option><option>Kodak GP (KGP)</option><option>CoinHall</option><option>Whales Club</option><option>All platforms</option><option>Custom</option></select></div><div><label>Custom platform (if Custom)</label><input id="obCustomPlatform" placeholder="Type any platform name" oninput="renderOnboarding()"></div></div>
+      <div class="row"><div><label>Role / Title</label><input id="obRole" value="Moderator" oninput="renderOnboarding()"></div><div><label>Start date</label><input id="obStart" type="date" value="2026-12-08" onchange="renderOnboarding()"></div></div>
+      <div class="row"><div><label>Manager / Sponsor</label><input id="obManager" value="Brandon" oninput="renderOnboarding()"></div><div><label>Status</label><select id="obStatus" onchange="renderOnboarding()"><option>Invited — awaiting reply</option><option>Confirmed — ready to onboard</option><option>Active</option><option>On hold</option></select></div></div>
+      <div class="row"><div><label>Commission / Deal (agents &amp; streamers)</label><input id="obDeal" value="—" oninput="renderOnboarding()"></div><div><label>Referral / Tracking code</label><input id="obRef" value="" placeholder="e.g. ALEX-RH-01" oninput="renderOnboarding()"></div></div>
+      <label>Access &amp; permissions — tick what they get</label><div class="checks">
+        <label><input type="checkbox" class="obPerm" value="Discord — member role" checked onchange="renderOnboarding()"> Discord member</label>
+        <label><input type="checkbox" class="obPerm" value="Discord — staff / mod channels" onchange="renderOnboarding()"> Staff channels</label>
+        <label><input type="checkbox" class="obPerm" value="Giveaway host — can run draws" onchange="renderOnboarding()"> Host giveaways</label>
+        <label><input type="checkbox" class="obPerm" value="Cashier view — receipts &amp; payments (view only)" onchange="renderOnboarding()"> Cashier view</label>
+        <label><input type="checkbox" class="obPerm" value="Bonus link maker — can create tracked links" onchange="renderOnboarding()"> Bonus links</label>
+        <label><input type="checkbox" class="obPerm" value="Admin panel — full admin access" onchange="renderOnboarding()"> Full admin</label>
+      </div>
+      <label>Notes for the file (private — not sent to them)</label><textarea id="obNotes" oninput="renderOnboarding()" placeholder="Background, who referred them, limits, watch-outs…"></textarea>
+      <label>Welcome message (sent to them — edit freely)</label><textarea id="obWelcome" oninput="renderOnboarding()">Welcome to the team. Your role, start date and first steps are in this pack — read the checklist, confirm your Discord role, and check in with your manager on day one.</textarea>
+      <div class="btnrow"><button class="btn" onclick="submitOnboarding()">✓ Add to roster &amp; generate pack</button><button class="btn secondary" onclick="copyOnboarding()">Copy onboarding pack</button></div>
+      <button class="btn dark" style="margin-top:10px" onclick="downloadOnboarding()">⬇ Download onboarding pack (.txt)</button>
+    </div>
+    <div>
+      <div class="panel" style="margin-bottom:18px"><h3>Onboarding pack — live preview</h3><p class="sub">Updates as you type. This is exactly what Copy / Download / Add to Roster saves.</p><div class="ad-output" id="obOutput" style="min-height:300px"></div><div id="obChecklist"></div></div>
+      <div class="panel"><h3>Roster — this session</h3><p class="sub">Everyone onboarded in this session, across all platforms. Download the roster to keep it — this page does not store it after you close it.</p><div id="rosterList"><p style="color:var(--muted)">No one onboarded yet. Fill the form and tap “Add to roster”.</p></div><div class="btnrow" style="max-width:460px"><button class="btn secondary" onclick="downloadRoster()">⬇ Download roster (.txt)</button><button class="btn secondary" onclick="clearRoster()">Clear roster</button></div>
+      <h4>Quick admin forms</h4>
+      <p class="sub" style="margin-bottom:8px">Fast one-tap templates — tap one to load it into the form above:</p>
+      <div class="chips">
+        <button onclick="loadObTemplate('mod')">New Discord Mod</button>
+        <button onclick="loadObTemplate('agent')">New KGP Agent</button>
+        <button onclick="loadObTemplate('whale')">New Whales Club VIP</button>
+        <button onclick="loadObTemplate('coin')">New CoinHall Partner</button>
+      </div>
+      <p class="note">Admin rule of thumb: never grant Full admin + Cashier on day one. Start with Discord member + the one permission the role actually needs, review after week one, then upgrade. Keep the private notes honest — they are the file the next manager will trust.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- CURRENCIES -->
+  <section class="section" id="sec-currencies"><div class="panel"><h3>All currencies — RuneHall + Kinguin bridge</h3><p class="sub">The full cashier list used across RuneHall on both runehall.com and rh420.xyz. Reference rates are for display maths in receipts &amp; invoices.</p>
+    <h4>Cryptocurrency — deposit &amp; withdraw</h4><div id="currTableCrypto"></div>
+    <h4>RuneScape Gold &amp; Credit</h4><table><tr><th>Currency</th><th>Code</th><th>Use</th></tr><tr><td>Old School RuneScape Gold</td><td>OSRS GP</td><td>Instant deposit / withdrawal, moderator-assisted trade</td></tr><tr><td>RuneScape 3 Gold</td><td>RS3 GP</td><td>Instant deposit / withdrawal</td></tr><tr><td>RuneHall Site Credit</td><td>RH CREDIT</td><td>Bonuses, rains, rakeback, giveaway payouts</td></tr></table>
+    <h4>Fiat &amp; Kinguin — via Kinguin Gift Cards &amp; card partners</h4><table><tr><th>Method</th><th>Currencies</th><th>Notes</th></tr><tr><td>Kinguin Gift Card</td><td>USD · EUR · GBP · PLN · AUD · CAD + 200+ payment methods on Kinguin</td><td>Buy on Kinguin with PayPal, Visa, Mastercard, Paysafecard, crypto or local banking — redeem in RuneHall Bank</td></tr><tr><td>Visa / Mastercard</td><td>USD · EUR · GBP</td><td>Via cashier partner checkout</td></tr><tr><td>PayPal / Skrill / Neteller</td><td>USD · EUR · GBP</td><td>E-wallet deposits where available in your region</td></tr><tr><td>Paysafecard</td><td>EUR · GBP · USD</td><td>Prepaid — popular Kinguin route</td></tr></table>
+  </div></section>
+
+  <!-- API CONSOLE — live calls to RuneHall / rh420 APIs, CDN & Worker -->
+  <section class="section" id="sec-api"><div class="grid2">
+    <div class="panel"><h3>🔌 API Console — make real API calls</h3><p class="sub">Call your own APIs straight from here. Pick a domain — each one has its own API and WebSocket — or route through the Worker / CDN. Calls run live from your browser with <code>fetch()</code>; if the API blocks CORS you will see the exact browser error here, plus ready-to-run cURL / fetch code to use from your server or Worker.</p>
+      <label>Domain / Environment</label>
+      <div class="chips" id="apiEnvChips">
+        <button class="active" onclick="setApiEnv('runehall',this)">🏰 runehall.com</button>
+        <button onclick="setApiEnv('rh420',this)">🌐 rh420.xyz</button>
+        <button onclick="setApiEnv('worker',this)">⚙️ Worker</button>
+        <button onclick="setApiEnv('cdn',this)">📦 CDN</button>
+        <button onclick="setApiEnv('custom',this)">✏️ Custom</button>
+      </div>
+      <div class="row"><div><label>Base URL</label><input id="apiBase" value="https://api.runehall.com" oninput="renderApiCode()"></div><div><label>Route</label><select id="apiRoute" onchange="renderApiCode()"><option value="direct">Direct to API</option><option value="worker">Via Worker — runehall.kodakgp.com</option></select></div></div>
+      <label>Worker base (when routing via Worker)</label><input id="apiWorkerBase" value="https://runehall.kodakgp.com" oninput="renderApiCode()">
+      <div class="row"><div><label>Method</label><select id="apiMethod" onchange="renderApiCode()"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option></select></div><div><label>Preset endpoint</label><select id="apiPreset" onchange="applyApiPreset()"><option value="/">/ — API root / health</option><option value="/api/config">/api/config — public config</option><option value="/api/games">/api/games — games list</option><option value="/api/currencies">/api/currencies — currencies</option><option value="/api/user/me">/api/user/me — current user (needs key)</option><option value="/api/payments/methods">/api/payments/methods</option><option value="/api/gift-cards/redeem">/api/gift-cards/redeem (POST)</option><option value="custom">Custom path…</option></select></div></div>
+      <label>Path</label><input id="apiPath" value="/" oninput="renderApiCode()">
+      <label>API key — paste one, or make one in API Keys and tap “Use in Console”</label><input id="apiKeyInput" type="password" placeholder="rh_live_… / rh420_live_… — sent as Authorization: Bearer + X-API-Key" oninput="renderApiCode()">
+      <label>Extra headers (JSON, optional)</label><textarea id="apiHeaders" style="min-height:56px" placeholder='{"X-Client":"runehall-console"}' oninput="renderApiCode()"></textarea>
+      <label>Request body (JSON — for POST / PUT / PATCH)</label><textarea id="apiBody" style="min-height:72px" placeholder='{"example":"value"}' oninput="renderApiCode()"></textarea>
+      <div class="btnrow"><button class="btn" id="apiSendBtn" onclick="apiSend()">▶ Send request</button><button class="btn secondary" onclick="apiPingAll()">Ping both APIs + CDN</button></div>
+      <div class="btnrow"><button class="btn secondary" onclick="copyText(apiCurl(),'cURL copied')">Copy as cURL</button><button class="btn secondary" onclick="copyText(apiFetchCode(),'fetch() code copied')">Copy as fetch()</button></div>
+      <h4>Endpoint directory — both domains</h4>
+      <table><tr><th>Domain</th><th>API</th><th>WebSocket</th><th>Bundle</th></tr>
+      <tr><td><strong>runehall.com</strong></td><td class="mono">api.runehall.com</td><td class="mono">wss.runehall.com</td><td class="mono">index.dd3e3ba4.js</td></tr>
+      <tr><td><strong>rh420.xyz</strong></td><td class="mono">api.rh420.xyz</td><td class="mono">ws.rh420.xyz</td><td class="mono">index.e8fe373b.js</td></tr>
+      <tr><td><strong>CDN</strong></td><td class="mono" colspan="3">cdn.runehall.com — banners &amp; gallery assets for both domains</td></tr>
+      <tr><td><strong>Worker</strong></td><td class="mono" colspan="3">runehall.kodakgp.com — this page, deployed as Worker “runehall”</td></tr></table>
+      <p class="note">How Worker routing works here: with “Via Worker” on, the console calls <code>{Worker}/api-proxy?url={encoded API URL}</code> if your Worker exposes that route — if it doesn’t yet, the call will 404 and the response panel shows it, so you can see exactly what to add to the Worker. Direct calls need the API to allow CORS from this origin.</p>
+    </div>
+    <div>
+      <div class="panel" style="margin-bottom:16px"><h3>Response</h3><p class="sub">Live result of your last call — status, timing, headers and body, exactly as returned.</p>
+        <div class="api-status" id="apiStatus"><span>No request sent yet</span><span id="apiUrlLabel">https://api.runehall.com/</span></div>
+        <div class="api-output" id="apiResponse">Pick a domain and endpoint on the left, then tap “Send request”.
+
+Presets to try first:
+• GET / on api.runehall.com and on api.rh420.xyz — compare the two APIs
+• Ping both APIs + CDN — one tap, three live checks
+• WebSocket tester below — wss.runehall.com vs ws.rh420.xyz</div>
+        <h4>Code for this call</h4><div class="api-output" id="apiCodePreview" style="min-height:120px"></div>
+      </div>
+      <div class="panel"><h3>WebSocket tester</h3><p class="sub">RuneHall live traffic runs over WebSocket — wss.runehall.com for runehall.com, ws.rh420.xyz for rh420.xyz. Connect, watch messages, send a ping.</p>
+        <div class="row"><div><label>WebSocket endpoint</label><select id="wsUrl"><option value="wss://wss.runehall.com">wss://wss.runehall.com (runehall.com)</option><option value="wss://ws.rh420.xyz">wss://ws.rh420.xyz (rh420.xyz)</option></select></div><div><label>Status</label><input id="wsStatus" value="Not connected" readonly></div></div>
+        <div class="btnrow"><button class="btn" onclick="wsConnect()">Connect</button><button class="btn secondary" onclick="wsDisconnect()">Disconnect</button></div>
+        <div class="row" style="margin-top:10px"><div><label>Message to send</label><input id="wsMsg" value='{"type":"ping"}'></div><div><label>&nbsp;</label><button class="btn secondary" onclick="wsSend()">Send message</button></div></div>
+        <div class="ws-log" id="wsLog" style="margin-top:12px">WebSocket log will appear here…</div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- API KEY MAKER -->
+  <section class="section" id="sec-apikeys"><div class="grid2">
+    <div class="panel"><h3>🔑 API Key Maker — RuneHall</h3><p class="sub">Generate secure keys with a RuneHall prefix, scoped permissions and an expiry. Keys are generated in your browser with crypto-grade randomness. <strong>The full key is shown only once</strong> — copy it and store it in your password manager / Worker secrets. This page keeps only the masked version + fingerprint after you hide it.</p>
+      <label>Label — what is this key for? *</label><input id="keyLabel" value="Production — Worker" placeholder="e.g. Production — Worker, Discord bot, Staging test">
+      <div class="row"><div><label>Environment</label><select id="keyEnv"><option value="live">Live — rh_live_ / rh420_live_</option><option value="test">Test — rh_test_ / rh420_test_</option></select></div><div><label>Bound to domain</label><select id="keyDomain"><option value="runehall.com">runehall.com only</option><option value="rh420.xyz">rh420.xyz only</option><option value="both">Both domains</option></select></div></div>
+      <div class="row"><div><label>Expiry</label><select id="keyExpiry"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="180">180 days</option><option value="365">1 year</option><option value="0">Never (not recommended)</option></select></div><div><label>Rate limit</label><select id="keyRate"><option>60 / min — standard</option><option>300 / min — trusted service</option><option>1000 / min — Worker / backend</option><option>10 / min — test / demo</option></select></div></div>
+      <label>Permissions / Scope — tick only what this key needs</label><div class="checks">
+        <label><input type="checkbox" class="keyPerm" value="read" checked> read — general read</label>
+        <label><input type="checkbox" class="keyPerm" value="payments:read" checked> payments:read</label>
+        <label><input type="checkbox" class="keyPerm" value="payments:create"> payments:create</label>
+        <label><input type="checkbox" class="keyPerm" value="payments:refund"> payments:refund</label>
+        <label><input type="checkbox" class="keyPerm" value="giftcards:read"> giftcards:read</label>
+        <label><input type="checkbox" class="keyPerm" value="giftcards:redeem"> giftcards:redeem</label>
+        <label><input type="checkbox" class="keyPerm" value="giftcards:create"> giftcards:create</label>
+        <label><input type="checkbox" class="keyPerm" value="giveaways:read" checked> giveaways:read</label>
+        <label><input type="checkbox" class="keyPerm" value="giveaways:manage"> giveaways:manage</label>
+        <label><input type="checkbox" class="keyPerm" value="users:read"> users:read</label>
+        <label><input type="checkbox" class="keyPerm" value="webhooks:manage"> webhooks:manage</label>
+        <label><input type="checkbox" class="keyPerm" value="admin:full"> admin:full — full access ⚠</label>
+      </div>
+      <button class="btn" style="margin-top:16px" onclick="generateApiKey()">🔑 Generate secure API key</button>
+      <p class="note">Prefix guide: <code>rh_live_</code> / <code>rh_test_</code> = runehall.com · <code>rh420_live_</code> / <code>rh420_test_</code> = rh420.xyz · “Both domains” uses the <code>rh_</code> prefix and lists both APIs in the key record. Never put a live key in frontend code, Discord, or a public repo — live keys belong in Worker secrets / server env only.</p>
+    </div>
+    <div>
+      <div id="keyRevealWrap"></div>
+      <div class="panel"><h3>Your keys — this session</h3><p class="sub">Masked list. Full keys are never shown again after the one-time reveal — revoke and generate a new one if you lose it. “Use in Console” only works while the one-time reveal is still open.</p><div id="keyList"><p style="color:var(--muted)">No keys generated yet. Fill the form and tap “Generate secure API key”.</p></div>
+      <div class="btnrow" style="max-width:460px"><button class="btn secondary" onclick="downloadKeys()">⬇ Download key records (.txt)</button><button class="btn secondary" onclick="clearKeys()">Delete all keys</button></div>
+      <p class="note">Saving to Vault stores the masked record only (label, prefix, last 4, fingerprint, scopes, domain, expiry) — never the full secret after you hide it. Revoke takes effect in this list instantly; to enforce it live, delete / rotate the same key in your API / Worker secrets too.</p></div>
+    </div>
+  </div></section>
+
+  <!-- VAULT -->
+  <section class="section" id="sec-vault"><div class="panel"><h3>Vault — RuneHall, this session</h3><p class="sub">Everything you save here is RuneHall only and stays in this session. Download anything you need to keep.</p><div id="vaultList"><p style="color:var(--muted)">Nothing saved yet. Create a receipt, invoice, card or ad and tap “Save to Vault”.</p></div><div class="btnrow" style="max-width:420px"><button class="btn secondary" onclick="downloadVault()">⬇ Download vault (.json)</button><button class="btn secondary" onclick="clearVault()">Clear vault</button></div></div></section>
+</main>
+</div>
+<footer class="footer"><span class="flogo">RUNE<span>HALL</span></span><span>© RuneHall — Provably Fair RuneScape Gambling Site · runehall.com · rh420.xyz · Crash, Slots, Blackjack, Limbo, Keno, Mines, Poker, Dice Duels &amp; Sportsbook</span><span>API: api.runehall.com · api.rh420.xyz · CDN: cdn.runehall.com · Worker: runehall.kodakgp.com · Kinguin is the sister gift-card partner</span></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+var CURRENCIES=[
+ {code:'BTC',name:'Bitcoin',sym:'₿',rate:97400,conf:'1–3',fee:'~$1.20',group:'crypto'},
+ {code:'ETH',name:'Ethereum',sym:'Ξ',rate:3420,conf:'12',fee:'~$2.40',group:'crypto'},
+ {code:'LTC',name:'Litecoin',sym:'Ł',rate:104,conf:'4',fee:'~$0.04',group:'crypto'},
+ {code:'USDT',name:'Tether',sym:'₮',rate:1,conf:'1 (TRC-20)',fee:'~$1.00',group:'crypto'},
+ {code:'USDC',name:'USD Coin',sym:'$',rate:1,conf:'12',fee:'~$1.80',group:'crypto'},
+ {code:'SOL',name:'Solana',sym:'◎',rate:214,conf:'32',fee:'~$0.01',group:'extended'},
+ {code:'XRP',name:'Ripple',sym:'✕',rate:2.35,conf:'1',fee:'~$0.01',group:'extended'},
+ {code:'DOGE',name:'Dogecoin',sym:'Ð',rate:0.32,conf:'6',fee:'~$0.08',group:'extended'},
+ {code:'BCH',name:'Bitcoin Cash',sym:'Ƀ',rate:452,conf:'6',fee:'~$0.02',group:'extended'},
+ {code:'TRX',name:'Tron',sym:'T',rate:0.27,conf:'1',fee:'~$0.10',group:'extended'},
+ {code:'OSRS',name:'OSRS Gold (per 100M)',sym:'🪙',rate:28,conf:'Instant',fee:'Free',group:'gold'},
+ {code:'RS3',name:'RS3 Gold (per 1B)',sym:'🪙',rate:22,conf:'Instant',fee:'Free',group:'gold'},
+ {code:'USD',name:'US Dollar',sym:'$',rate:1,conf:'Instant*',fee:'Partner fee',group:'fiat'},
+ {code:'EUR',name:'Euro',sym:'€',rate:0.92,conf:'Instant*',fee:'Partner fee',group:'fiat'},
+ {code:'GBP',name:'British Pound',sym:'£',rate:0.79,conf:'Instant*',fee:'Partner fee',group:'fiat'},
+ {code:'KINGUIN',name:'Kinguin Gift Card',sym:'👑',rate:1,conf:'Instant',fee:'Free to redeem',group:'fiat'},
+ {code:'PAYPAL',name:'PayPal (via Kinguin)',sym:'P',rate:1,conf:'Instant*',fee:'Kinguin fee',group:'fiat'},
+ {code:'PSC',name:'Paysafecard (via Kinguin)',sym:'PSC',rate:1,conf:'Instant*',fee:'Kinguin fee',group:'fiat'}
+];
+var brand='runehall', vault={runehall:[],kodak:[]}, payCurr=CURRENCIES[0], step=1, giftCode='', adTab='fb', timerSec=900, receiptCount=0;
+function $(id){return document.getElementById(id)}
+function fmt(n){return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h<<5)-h+s.charCodeAt(i);h|=0}return Math.abs(h)}
+function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},2200)}
+function copyText(txt,msg){ if(navigator.clipboard) navigator.clipboard.writeText(txt); toast(msg||'Copied') }
+function drawQR(canvas,text){var c=canvas.getContext('2d');var n=25,s=canvas.width/n;c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.width);c.fillStyle='#111';var seed=hash(text);for(var y=0;y<n;y++)for(var x=0;x<n;x++){seed=(seed*1103515245+12345)&0x7fffffff;if(seed%3===0)c.fillRect(x*s,y*s,s,s)} [[0,0],[n-7,0],[0,n-7]].forEach(function(p){c.fillStyle='#111';c.fillRect(p[0]*s,p[1]*s,7*s,7*s);c.fillStyle='#fff';c.fillRect((p[0]+1)*s,(p[1]+1)*s,5*s,5*s);c.fillStyle='#111';c.fillRect((p[0]+2)*s,(p[1]+2)*s,3*s,3*s)})}
+function setBrand(b,btn){brand=b;document.querySelectorAll('.brand-switch button').forEach(function(x){x.classList.remove('active')});btn.classList.add('active');
+ if(b==='kodak'){$('brandMark').textContent='KGP';$('brandTitle').textContent='KODAK GP';$('heroKicker').textContent='Kodak GP • Whales Club • Separate Workspace';$('heroTitle').innerHTML='Kodak GP receipts,<br><em>cards &amp; club links.</em>';$('heroText').textContent='Separate Kodak GP workspace — Whales Club, game-room credit, gift cards and receipts. Nothing here mixes with RuneHall saves, links or giveaways.'}
+ else{$('brandMark').textContent='RH';$('brandTitle').innerHTML='<span class="lw">RUNE</span><span class="ly">HALL</span>';$('heroKicker').textContent='RuneHall · runehall.com + rh420.xyz';$('heroTitle').innerHTML='The #1 Provably Fair<br><em>RuneScape Gambling Site</em>';$('heroText').textContent='RuneHall: real-time receipts, full crypto & gold payment flows, gift cards, Christmas cards, bonus links, giveaways, ads, Admin onboarding, and a live API Console + API Key Maker for runehall.com and rh420.xyz.'}
+ renderVault();}
+function go(id,btn){document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});$('sec-'+id).classList.add('active');if(btn){document.querySelectorAll('#mainNav button').forEach(function(b){b.classList.remove('active')});btn.classList.add('active')}else{document.querySelectorAll('#mainNav button').forEach(function(b){if(b.getAttribute('onclick')&&b.getAttribute('onclick').indexOf("'"+id+"'")>-1){document.querySelectorAll('#mainNav button').forEach(function(x){x.classList.remove('active')});b.classList.add('active')}})}window.scrollTo({top:document.querySelector('.nav').offsetTop-70,behavior:'smooth'})}
+/* Ticker + clock */
+function tick(){var d=new Date();$('clock').textContent=d.toLocaleTimeString('en-GB');var r=$('rTime');if(r)renderReceiptTime(d)}
+setInterval(tick,1000);
+$('ticker').innerHTML=CURRENCIES.filter(function(c){return c.group==='crypto'}).map(function(c){return '<span><b>'+c.code+'</b> $'+fmt(c.rate)+' <span>reference rate</span></span>'}).join('')+'<span><b>KINGUIN</b> 200+ payment methods via gift cards</span><span><b>OSRS GP</b> instant</span><span>Extended crypto (SOL / XRP / DOGE / BCH / TRX) via Kinguin route — see Payments</span>';
+/* Receipt */
+var sel=$('rCurr'); CURRENCIES.forEach(function(c){var o=document.createElement('option');o.value=c.code;o.textContent=c.code+' — '+c.name;sel.appendChild(o)});
+function receiptNo(){var d=new Date();return 'RH-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(hash($('rName').value+$('rAmount').value)%90000+10000)}
+function renderReceiptTime(d){/* clock drives receipt */}
+function renderReceipt(){var amt=parseFloat($('rAmount').value||0);var cur=CURRENCIES.find(function(c){return c.code===$('rCurr').value})||CURRENCIES[0];var conv=cur.rate?amt/cur.rate:0;var no=receiptNo();var now=new Date();var tx=(''+hash(no+amt)).toString(16).padStart(8,'0');
+ var brandName='RUNEHALL';var domain=(typeof activeDomain!=='undefined'&&activeDomain)?activeDomain:(($('rDomain')&&$('rDomain').value)||'runehall.com');var cfg=(typeof DOMAINS!=='undefined'&&DOMAINS[domain])?DOMAINS[domain]:{api:'api.runehall.com',ws:'wss.runehall.com',bundle:'index.dd3e3ba4.js'};
+ $('receiptPreview').innerHTML='<div class="rh"><strong>'+brandName+'</strong><br><span style="font-size:11px;letter-spacing:.14em">PROVABLY FAIR • '+domain.toUpperCase()+'</span><br><span style="font-size:11px;color:#666">'+domain+' • API '+cfg.api+' • Receipt</span></div>'
+ +'<div class="rline"><span>Receipt №</span><b>'+no+'</b></div><div class="rline"><span>Date / Time</span><b>'+now.toLocaleString()+'</b></div><div class="rline"><span>Domain</span><b>'+domain+'</b></div><div class="rline"><span>API / Bundle</span><b style="font-size:11px">'+cfg.api+' · '+cfg.bundle+'</b></div><div class="rline"><span>Customer</span><b>'+escapeHtml($('rName').value)+'</b></div><div class="rline"><span>Type</span><b>'+$('rType').value+'</b></div><div class="rline"><span>Game / Product</span><b>'+$('rGame').value+'</b></div>'
+ +'<div style="border-top:1px dashed #999;margin:10px 0"></div><div class="rline"><span>Amount (USD)</span><b>$'+fmt(amt)+'</b></div><div class="rline"><span>Paid in</span><b>'+cur.code+' — '+cur.name+'</b></div><div class="rline"><span>Converted</span><b>'+conv.toFixed(cur.code==='BTC'?6:4)+' '+cur.code+'</b></div><div class="rline"><span>Rate (reference)</span><b>$'+fmt(cur.rate)+'</b></div><div class="rline"><span>Status</span><b>'+$('rStatus').value+'</b></div>'
+ +($('rWallet').value?'<div class="rline"><span>Reference</span><b style="word-break:break-all;text-align:right;max-width:55%">'+escapeHtml($('rWallet').value)+'</b></div>':'')
+ +'<div class="qrwrap"><canvas class="qr" id="rQr" width="96" height="96"></canvas><div><b>Verify this receipt</b><br><span style="color:#555">Scan or quote № '+no+'<br>TX: '+tx+'a91f…c204<br>Support: '+domain+'</span></div></div><div class="barcode"></div><div style="text-align:center;color:#555;font-size:11px">'+tx.toUpperCase()+' • '+escapeHtml($('rNote').value)+'<br>18+ • Play responsibly • T&Cs apply</div>';
+ drawQR($('rQr'),no+amt+tx);}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+function copyReceipt(){copyText($('receiptPreview').innerText,'Receipt text copied')}
+/* Payments */
+function buildCurrGrid(id,group){var el=$(id);el.innerHTML='';CURRENCIES.filter(function(c){return c.group===group}).forEach(function(c){var b=document.createElement('button');b.className='curr'+(payCurr.code===c.code?' active':'');b.innerHTML='<b>'+c.sym+' '+c.code+'</b><span>'+c.name+'</span>';b.onclick=function(){payCurr=c;renderPayment();buildAllGrids()};el.appendChild(b)})}
+function buildAllGrids(){buildCurrGrid('cryptoGrid','crypto');buildCurrGrid('goldGrid','gold');buildCurrGrid('extGrid','extended');buildCurrGrid('fiatGrid','fiat')}
+function fakeAddr(c){var h=hash(c.code+$('pAmount').value+Date.now().toString().slice(0,6));if(c.code==='BTC')return 'bc1q'+(h.toString(36)+'x7k9p2w8s5d3f6g1h4j').slice(0,32);if(c.code==='ETH'||c.code==='USDC')return '0x'+(h.toString(16).padStart(8,'0')+'a91fc204d8e7b3').slice(0,40);if(c.code==='LTC')return 'ltc1q'+(h.toString(36)+'m4k8').slice(0,32);if(c.code==='USDT')return 'T'+(h.toString(36)+'KinguinRH').slice(0,32);if(c.code==='OSRS'||c.code==='RS3')return 'In-game trade — World 302 · Falador Party Room · Mod confirms in Bank chat';return 'Kinguin code redeem — runehall.com → Bank → Deposit → Redeem Gift Card → enter code → pick a crypto → Redeem'}
+function renderPayment(){var amt=parseFloat($('pAmount').value||0);var conv=payCurr.rate?amt/payCurr.rate:0;var isGift=payCurr.code==='KINGUIN';$('payTitle').textContent=isGift?'RuneHall Gift Card — Kinguin Redeem':payCurr.name+' Invoice — '+payCurr.code;$('paySub').textContent=isGift?'Buy the card on Kinguin, then redeem the code in the RuneHall Bank — steps below match runehall.com exactly.':'Send exactly the amount shown to the address below.';$('paySend').textContent=isGift?'$'+fmt(amt)+' RuneHall Gift Card (Kinguin)':conv.toFixed(payCurr.code==='BTC'?6:4)+' '+payCurr.code;$('payRecv').textContent='$'+fmt(amt)+' site credit';$('payRate').textContent=isGift?'1 card = $'+fmt(amt)+' credit on redeem':'$'+fmt(payCurr.rate)+' / '+payCurr.code;$('payFee').textContent=payCurr.fee;$('payConf').textContent=payCurr.conf;$('payAddr').textContent=fakeAddr(payCurr);var gs=$('payGiftSteps');if(gs)gs.style.display=isGift?'block':'none';drawQR($('payQr'),payCurr.code+amt+$('payAddr').textContent)}
+function advanceStep(){if(step<4)step++;for(var i=1;i<=4;i++)$('st'+i).classList.toggle('on',i<=step);if(step===4)toast('Credited — receipt ready in Receipt Studio')}
+function resetSteps(){step=1;for(var i=1;i<=4;i++)$('st'+i).classList.toggle('on',i<=step)}
+setInterval(function(){if(timerSec>0)timerSec--;var m=String(Math.floor(timerSec/60)).padStart(2,'0'),s=String(timerSec%60).padStart(2,'0');$('payTimer').textContent=m+':'+s},1000);
+/* Gift + Xmas */
+function newGiftCode(){var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';giftCode='';for(var i=0;i<16;i++){giftCode+=chars[Math.floor(Math.random()*chars.length)];if(i%4===3&&i<15)giftCode+='-'}renderGift();renderXmas()}
+var GIFT_CARDS=[
+ {label:'$5',amt:5,img:'https://images.kinguin.net/g/carousel-main/media/images/products/000_202504281541_RuneHall_5_1920x1080.png',buy:'https://www.kinguin.net/category/333830/runehall-5-gift-card'},
+ {label:'$10',amt:10,img:'https://images.kinguin.net/g/carousel-main/media/images/banners/000_202504091026_RuneHall_10_1920x1080.png',buy:'https://www.kinguin.net/en/category/327797/runehall-10-gift-card?nosalesbooster=1&currency=USD&gs=true&countryCode=US'},
+ {label:'$20',amt:20,img:'https://images.kinguin.net/g/carousel-main/media/images/banners/000_202504091027_RuneHall_20_1920x1080.png',buy:'https://www.kinguin.net/en/category/327798/runehall-20-gift-card?nosalesbooster=1&currency=USD&gs=true&countryCode=US'},
+ {label:'$50',amt:50,img:'https://images.kinguin.net/g/carousel-main/media/images/banners/000_202504091028_RuneHall_50_1920x1080.png',buy:'https://www.kinguin.net/en/category/327799/runehall-50-gift-card?nosalesbooster=1&currency=USD&gs=true&countryCode=US'},
+ {label:'$100',amt:100,img:'https://images.kinguin.net/g/carousel-main/media/images/banners/000_202504091029_RuneHall_100_1920x1080.png',buy:'https://www.kinguin.net/en/category/327801/runehall-100-gift-card?nosalesbooster=1&currency=USD&noff=1&gs=true&countryCode=US'},
+ {label:'$250',amt:250,img:'https://images.kinguin.net/g/carousel-main/media/images/banners/000_202504091030_RuneHall_250_1920x1080.png',buy:'https://www.kinguin.net/category/327803/runehall-250-gift-card'},
+ {label:'$500',amt:500,img:'https://images.kinguin.net/g/carousel-main/media/images/banners/000_202504091032_RuneHall_500_1920x1080.png',buy:'https://www.kinguin.net/en/category/327804/runehall-500-gift-card?nosalesbooster=1&currency=USD&gs=true&countryCode=US'},
+ {label:'$750',amt:750,img:'https://images.kinguin.net/g/carousel-main/media/images/banners/000_202504091033_RuneHall_750_1920x1080.png',buy:'https://www.kinguin.net/en/category/327805/runehall-750-gift-card?nosalesbooster=1&currency=USD&gs=true&countryCode=US'},
+ {label:'$1000',amt:1000,img:'https://images.kinguin.net/g/carousel-main/media/images/banners/000_202504091034_RuneHall_1000_1920x1080.png',buy:'https://www.kinguin.net/en/category/327806/runehall-1000-gift-card?countryCode=US&currency=USD&gs=true&noff=1&nosalesbooster=1'}
+];
+function giftCard(){var v=$('gValue').value;for(var i=0;i<GIFT_CARDS.length;i++)if(GIFT_CARDS[i].label===v)return GIFT_CARDS[i];return GIFT_CARDS[3]}
+function buildGiftCatalog(){var sel=$('gRedeemCurr');if(sel&&!sel.options.length){CURRENCIES.filter(function(c){return c.group==='crypto'||c.group==='extended'||c.group==='gold'}).forEach(function(c){var o=document.createElement('option');o.value=c.code;o.textContent=c.code+' — '+c.name;sel.appendChild(o)})}var cat=$('giftCatalog');if(!cat)return;cat.innerHTML='';GIFT_CARDS.forEach(function(g,i){var b=document.createElement('button');b.type='button';b.className='gift-cat'+(g.label===$('gValue').value?' active':'');b.innerHTML='<img src="'+g.img+'" alt="RuneHall '+g.label+' Gift Card — official Kinguin artwork" loading="lazy"><span>'+g.label+' Gift Card</span><small>Sold by RuneHall on Kinguin</small>';b.onclick=function(){$('gValue').value=g.label;renderGift()};cat.appendChild(b)})}
+function renderGift(){if(!giftCode)newGiftCode();var b=$('gBrand').value;var g=giftCard();var art=$('giftArt');if(art){art.src=g.img;art.alt='RuneHall '+g.label+' Gift Card — official Kinguin artwork'}var buy=$('giftBuy');if(buy){buy.href=g.buy;buy.textContent='Buy the '+g.label+' card on Kinguin ↗'}var rc=$('gRedeemCurr');var rcLabel=rc&&rc.value?rc.value:'BTC';$('giftPreview').className='gift-preview';$('giftPreview').innerHTML='<div><div style="font-family:var(--display);font-weight:900;letter-spacing:.02em;font-size:21px"><span style="color:#fff">RUNE</span><span style="color:var(--gold)">HALL</span></div><div style="opacity:.85;font-size:13px">'+escapeHtml(b.toUpperCase())+' • GIFT CARD • Sold by RuneHall on Kinguin</div></div><div><div style="font-size:36px;font-weight:800;color:var(--gold)">'+g.label+'</div><p style="opacity:.92;margin:6px 0">For: '+escapeHtml($('gTo').value)+' · From: '+escapeHtml($('gFrom').value)+'<br><i>“'+escapeHtml($('gMsg').value)+'”</i></p><div class="code">'+giftCode+'</div><p style="font-size:12px;opacity:.85;margin:10px 0 0">Redeem: runehall.com → Bank → Deposit → Redeem Gift Card → enter code → redeem into '+escapeHtml(rcLabel)+'</p></div>';document.querySelectorAll('.gift-cat').forEach(function(el,i){el.classList.toggle('active',GIFT_CARDS[i]&&GIFT_CARDS[i].label===g.label)})}
+function giftToPayment(){var g=giftCard();$('pAmount').value=g.amt;payCurr=CURRENCIES.find(function(c){return c.code==='KINGUIN'})||payCurr;buildAllGrids();renderPayment();go('payments');toast(g.label+' gift card loaded in Payment Flow — Kinguin redeem selected')}
+function giftFromPayment(){var amt=parseFloat($('pAmount').value||0);var best=GIFT_CARDS[3];var bd=1e18;GIFT_CARDS.forEach(function(g){var d=Math.abs(g.amt-amt);if(d<bd){bd=d;best=g}});$('gValue').value=best.label;renderGift();go('giftcards');toast(best.label+' card loaded — nearest real denomination to $'+fmt(amt))}
+function giftToReceipt(){var g=giftCard();if(!giftCode)newGiftCode();$('rType').value='Gift Card Redemption';$('rAmount').value=g.amt;$('rCurr').value='KINGUIN';$('rGame').value='Kinguin Gift Card';$('rWallet').value=giftCode+' · Redeem into '+($('gRedeemCurr').value||'BTC');renderReceipt();go('receipts');toast('Redemption receipt ready — code attached')}
+function renderXmas(){if(!giftCode)newGiftCode();$('xmasPreview').innerHTML='<div><div style="font-size:22px">🎄✨ MERRY CHRISTMAS ✨🎄</div><div style="opacity:.85;font-size:13px">'+$('xDesign').value+' • RuneHall 250B Christmas Event</div></div><div><p style="font-size:17px;line-height:1.5">Dear '+escapeHtml($('xTo').value)+',<br>'+escapeHtml($('xMsg').value)+'</p><p><strong>Holiday bonus:</strong> '+$('xBonus').value+' · Valid until '+$('xDate').value+'</p><div class="code">'+giftCode+'</div><p style="font-size:12px;opacity:.85;margin-top:8px">Redeem at runehall.com → Bank → Deposit → Redeem Gift Card → pick a crypto → Redeem</p></div>'}
+/* Bonus */
+function bonusUrl(domain,land,code,camp,val,exp){return 'https://'+domain+land+encodeURIComponent(code)+'&ref='+encodeURIComponent(camp)+'&utm_source='+encodeURIComponent(camp)+'&utm_campaign=giveaway&value='+encodeURIComponent(val)+'&exp='+exp}
+function renderBonus(){$('bonusLink').textContent=bonusUrl($('bDomain').value,$('bLand').value,$('bCode').value,$('bCamp').value,$('bVal').value,$('bExp').value)}
+/* Giveaways */
+function fmtDT(v){if(!v)return 'TBC';var d=new Date(v);return d.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' ('+d.toLocaleDateString()+')'}
+function drawWinner(){var list=$('gvEntrants').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);if(!list.length)return;var seed=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var idx=hash(seed+list.join(','))%list.length;var w=list[idx];$('winnerBox').innerHTML='<div style="background:#213743;border:1px solid var(--gold);border-radius:10px;padding:16px;color:#fff"><strong style="font-size:18px">🏆 Winner: '+escapeHtml(w)+'</strong><br><span style="color:#b1bad3;font-size:13px">Seed: '+seed+' · Hash: '+hash(seed).toString(16)+' · Entrants: '+list.length+'</span></div>';$('drawLog').innerHTML='<p><strong>'+escapeHtml($('gvTitle').value)+'</strong><br>Winner: <strong>'+escapeHtml(w)+'</strong><br>Prize: '+escapeHtml($('gvPrize').value)+'<br>Seed: <code>'+seed+'</code> · Drawn: '+new Date().toLocaleString()+'</p>';toast('Winner drawn: '+w)}
+function syncGiveaway(){/* keep ad sync available */}
+function syncFromGiveaway(){$('aHead').value='🏆 '+$('gvTitle').value.toUpperCase();$('aPrizes').value='🏆 Prize pool: '+$('gvPrize').value+'\n👥 Winners: '+$('gvWinners').value+'\n🎁 Everyone who enters: 25% bonus up to $100';$('aStart').value=$('gvStart').value;$('aEnd').value=$('gvEnd').value;renderAds();toast('Pulled from Giveaway Manager')}
+/* AD GENERATOR */
+function adData(){var rules=[];document.querySelectorAll('.aRule:checked').forEach(function(c){rules.push(c.value)});var domain=$('aDomain').value;var link=bonusUrl(domain,'/giveaway?bonus=',$('aBonus').value,'giveaway-'+domain,'Giveaway entry',''+$('aEnd').value.slice(0,10));return {head:$('aHead').value,prizes:$('aPrizes').value,rules:rules,start:fmtDT($('aStart').value),end:fmtDT($('aEnd').value),bonus:$('aBonus').value,cta:$('aCta').value,extra:$('aExtra').value,domain:domain,link:link,tone:$('aTone').value}}
+function buildAds(){var d=adData();var rulesNum=d.rules.map(function(r,i){return (i+1)+'. '+r}).join('\n');var rulesBullet=d.rules.map(function(r){return '• '+r}).join('\n');
+ var fb=d.head+'\n\n'+(d.tone.indexOf('Urgent')>-1?'⏰ TIME IS RUNNING OUT — ':'')+'We’re giving away a massive prize pool at RuneHall, and entering is free.\n\n🏆 PRIZES\n'+d.prizes+'\n\n📅 WHEN\nStarts: '+d.start+'\nDraw / Ends: '+d.end+'\n\n✅ HOW TO ENTER\n'+rulesBullet+'\n\n🎟️ Use code '+d.bonus+' when you join for your welcome bonus.\n\n👉 '+d.cta+': '+d.link+'\n\n'+d.extra+'\n\n18+ only. T&Cs apply. Play responsibly.\n#RuneHall #OSRS #Giveaway #Crypto #RuneScape #ChristmasGiveaway';
+ var dc='@everyone\n# '+d.head+'\n\n**🏆 PRIZES**\n'+d.prizes+'\n\n**📅 WHEN**\nStarts: **'+d.start+'**\nDraw LIVE: **'+d.end+'**\n\n**✅ HOW TO ENTER**\n'+rulesNum+'\n\n**🎟️ BONUS CODE:** `'+d.bonus+'`\n**👉 '+d.cta+':**\n<'+d.link+'>\n\n'+d.extra+'\n\n> 18+ · T&Cs apply · Winners announced in this channel + on X';
+ var xLead=(d.head+' — enter FREE for your share! 🏆 Prizes: '+d.prizes.split('\n')[0].replace(/^[^\w]+/,'')+' · Ends '+d.end+' · Code '+d.bonus+' 👉 '+d.link).slice(0,279);
+ var x=xLead+'\n\n— THREAD 🧵 —\n\n2/ 🏆 FULL PRIZES\n'+d.prizes+'\n\n3/ ✅ HOW TO ENTER\n'+rulesBullet+'\n📅 '+d.start+' → '+d.end+'\n\n4/ '+d.cta+' 👉 '+d.link+'\n'+d.extra+'\n18+ T&Cs apply.';
+ var web='HEADLINE: '+d.head+'\nSUBHEAD: Enter free for your share — '+d.prizes.split('\n')[0]+'\nBUTTON: '+d.cta.toUpperCase()+' →\nLINK: '+d.link+'\nBADGE: Ends '+d.end+' · Code: '+d.bonus+'\n\nLANDING COPY:\n'+d.head.replace(/^[^\w]+/,'')+' is live at RuneHall. '+d.prizes.replace(/\n/g,' · ')+'. To enter: '+d.rules.join(' · ')+'. The draw closes '+d.end+'. '+d.extra+' 18+, T&Cs apply, play responsibly.';
+ return {fb:fb,dc:dc,x:x,web:web,link:d.link}}
+function renderAds(){var ads=buildAds();$('mockFbText').textContent=ads.fb;$('mockDcText').textContent=ads.dc;$('mockXText').textContent=ads.x;$('mockWebText').textContent=ads.web;$('adLinkLabel').textContent=adData().domain;setAdOutput()}
+function setAdTab(tab,btn){adTab=tab;document.querySelectorAll('.platform-tabs button').forEach(function(b){b.classList.remove('active')});if(btn)btn.classList.add('active');['fb','dc','x','web'].forEach(function(k){$('mock'+k.charAt(0).toUpperCase()+k.slice(1)).style.display=k===tab?'block':'none'});if(tab==='dc')$('mockDc').style.display='block';if(tab==='fb')$('mockFb').style.display='block';setAdOutput()}
+function setAdOutput(){var ads=buildAds();var txt=adTab==='fb'?ads.fb:adTab==='dc'?ads.dc:adTab==='x'?ads.x:ads.web;$('adOutput').textContent=txt;$('adChars').textContent=txt.length+' characters'+(adTab==='x'?' · Lead post ≤280 ✓':'');$('adPlatform').textContent='Platform: '+(adTab==='fb'?'Facebook':adTab==='dc'?'Discord':adTab==='x'?'X / Twitter':'Web')}
+function copyAd(){copyText($('adOutput').textContent,'Ad copied — ready to post')}
+function copyAllAds(){var a=buildAds();copyText('=== FACEBOOK ===\n'+a.fb+'\n\n=== DISCORD ===\n'+a.dc+'\n\n=== X ===\n'+a.x+'\n\n=== WEB ===\n'+a.web,'Full ad pack copied')}
+function downloadAds(){var a=buildAds();download('runehall-giveaway-ad-pack.txt','FACEBOOK\n'+a.fb+'\n\nDISCORD\n'+a.dc+'\n\nX\n'+a.x+'\n\nWEB\n'+a.web,'text/plain')}
+function download(name,content,type){var b=new Blob([content],{type:type});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function downloadReceipt(){download('runehall-receipt-'+receiptNo()+'.txt',document.getElementById('receiptPreview').innerText,'text/plain')}
+/* Vault */
+function saveToVault(type){receiptCount++;$('statReceipts').textContent=receiptCount;var item={type:type,brand:brand,at:new Date().toLocaleString(),summary:type==='Receipt'?receiptNo()+' · $'+$('rAmount').value+' · '+$('rCurr').value:type==='Giveaway Ad Pack'?$('aHead').value:type==='Bonus Link'?$('bonusLink').textContent:type==='Gift Card'?$('gBrand').value+' '+$('gValue').value+' · '+giftCode:type==='Christmas Card'?'To '+$('xTo').value+' · '+giftCode:type==='Payment Invoice'?payCurr.code+' $'+$('pAmount').value:type};vault[brand].push(item);renderVault();toast(type+' saved to '+brand+' vault')}
+function renderVault(){$('statVault').textContent=vault[brand].length;var el=$('vaultList');if(!vault[brand].length){el.innerHTML='<p style="color:var(--muted)">Nothing saved yet for this brand.</p>';return}el.innerHTML=vault[brand].map(function(v){return '<div class="vault-item"><span><strong>'+v.type+'</strong> · '+escapeHtml(v.summary)+'</span><span style="color:var(--muted);font-size:12px">'+v.at+'</span></div>'}).join('')}
+function clearVault(){vault[brand]=[];renderVault()}
+function downloadVault(){download(brand+'-vault.json',JSON.stringify(vault[brand],null,2),'application/json')}
+/* DISCORD AD GENERATOR — MULTI PLATFORM */
+var DC_PLATFORMS={
+ coinhall:{name:'CoinHall',title:'CoinHall Discord',domain:'coinhall',emoji:'🪙',tag:'Where every coin drop counts.',color:'#f5b942',defaultHead:'MEGA COIN DROP — HUGE PRIZES, FREE TO ENTER',defaultBonus:'COINDROP'},
+ kgp:{name:'KGP — Kodak GP',title:'Kodak GP Discord',domain:'kodakgp.com',emoji:'👑',tag:'Kodak GP — play bigger, win bigger.',color:'#c9a86a',defaultHead:'KODAK GP ROYAL DROP — PREMIUM PRIZES UP FOR GRABS',defaultBonus:'KGP-ROYAL'},
+ runehall:{name:'RuneHall',title:'RuneHall Discord',domain:'runehall.com',emoji:'🏰',tag:'The #1 Provably Fair RuneScape Gambling Site.',color:'#c9a86a',defaultHead:'250B CHRISTMAS DROP — OUR BIGGEST GIVEAWAY EVER',defaultBonus:'XMAS250'},
+ whales:{name:'Whales Club',title:'Whales Club Discord',domain:'whalesclub.kodakgp.com',emoji:'🐋',tag:'Whales Club — high rollers, higher rewards. Min cashout 3X · Max 12X.',color:'#7cc7ff',defaultHead:'WHALES CLUB WHALE DROP — EXCLUSIVE HIGH-ROLLER GIVEAWAY',defaultBonus:'WHALE10'},
+ custom:{name:'Custom',title:'Custom Discord',domain:'example.com',emoji:'✨',tag:'Your platform, your rules.',color:'#e8c87a',defaultHead:'BIG GIVEAWAY — FREE TO ENTER, HUGE PRIZES',defaultBonus:'CUSTOM100'}
+};
+var dcPlatform='coinhall', dcTab='post', roster=[];
+function dcConfig(){if(dcPlatform==='custom'){return {name:$('dcCustomName').value||'My Platform',title:$('dcCustomTitle').value||'My Discord Server',domain:$('dcCustomDomain').value||'example.com',emoji:$('dcCustomEmoji').value||'✨',tag:$('dcCustomTag').value||'',color:'#e8c87a'}}return DC_PLATFORMS[dcPlatform]}
+function setDcPlatform(key,btn){dcPlatform=key;document.querySelectorAll('#dcPlatformChips button').forEach(function(b){b.classList.remove('active')});if(btn)btn.classList.add('active');$('dcCustomFields').style.display=key==='custom'?'block':'none';var c=dcConfig();if(key!=='custom'){$('dcHead').value=c.defaultHead;$('dcBonus').value=c.defaultBonus}renderDiscordAd()}
+function dcData(){var c=dcConfig();var rules=[];document.querySelectorAll('.dcRule:checked').forEach(function(x){rules.push(x.value)});var link='https://'+c.domain.replace(/^https?:\/\//,'')+(dcPlatform==='runehall'?'/giveaway?bonus='+encodeURIComponent($('dcBonus').value):dcPlatform==='whales'?'/':dcPlatform==='kgp'?'/':'/');return {cfg:c,type:$('dcType').value,ping:$('dcPing').value,head:$('dcHead').value,prizes:$('dcPrizes').value,desc:$('dcDesc').value,start:fmtDT($('dcStart').value),end:fmtDT($('dcEnd').value),rules:rules,bonus:$('dcBonus').value,tone:$('dcTone').value,extra:$('dcExtra').value,link:link}}
+function buildDiscordAds(){var d=dcData();var c=d.cfg;var rulesNum=d.rules.map(function(r,i){return (i+1)+'. '+r}).join('\n');var urgent=d.tone.indexOf('Urgent')>-1?'\n⏰ **TIME IS RUNNING OUT — entries close '+d.end+'**':'';
+ var post=(d.ping?d.ping+'\n\n':'')+'# '+c.emoji+' '+d.head+' '+c.emoji+'\n### '+c.name+' • '+d.type+' • '+c.title+'\n\n'+d.desc+urgent+'\n\n🏆 **PRIZES / WHAT YOU GET**\n'+d.prizes+'\n\n📅 **WHEN**\n> Starts: **'+d.start+'**\n> Ends / Live Draw: **'+d.end+'**\n\n✅ **HOW TO ENTER**\n'+(rulesNum||'1. React below to enter')+'\n\n🎟️ **BONUS CODE:** `'+d.bonus+'`\n🔗 **ENTER HERE:** <'+d.link+'>\n\n💬 '+d.extra+'\n\n*'+c.tag+' · 18+ only · T&Cs apply · Play responsibly · Winners announced in this server*';
+ var short=(d.ping?d.ping+' ':'')+c.emoji+' **'+d.head+'** — '+d.type+' at '+c.name+'! '+d.prizes.split('\n')[0]+' · Ends '+d.end+' · Code `'+d.bonus+'` 👉 <'+d.link+'> React 🎉 in the main post to enter!';
+ var embedTitle=c.emoji+' '+d.head; var embed='EMBED TITLE: '+embedTitle+'\nEMBED COLOR: '+c.color+'\nEMBED DESCRIPTION:\n'+d.desc+'\n\nFIELD — 🏆 Prizes:\n'+d.prizes+'\n\nFIELD — 📅 When:\nStarts: '+d.start+'\nEnds / Draw: '+d.end+'\n\nFIELD — ✅ How to Enter:\n'+rulesNum+'\n\nFIELD — 🎟️ Bonus Code:\n'+d.bonus+'\n\nFIELD — 🔗 Link:\n'+d.link+'\n\nFOOTER: '+c.name+' • '+c.title+' • 18+ · T&Cs apply\nTHUMBNAIL / BANNER NOTE: Use the '+c.name+' banner for this post.';
+ var all='=== '+c.name.toUpperCase()+' — DISCORD POST ===\n'+post+'\n\n=== SHORT PING VERSION ===\n'+short+'\n\n=== EMBED VERSION (for Carl-bot / MEE6 / webhook) ===\n'+embed;
+ return {post:post,short:short,embed:embed,all:all,cfg:c}}
+function renderDiscordAd(){var a=buildDiscordAds();var d=dcData();$('dcEmbedInner').style.borderLeftColor=a.cfg.color;$('dcEmbedInner').innerHTML='<h5>'+escapeHtml(a.cfg.emoji+' '+$('dcHead').value)+'</h5><p>'+escapeHtml(d.desc)+'</p><div class="field"><b>🏆 Prizes</b><span>'+escapeHtml(d.prizes)+'</span></div><div class="field"><b>📅 When</b><span>Starts: '+escapeHtml(d.start)+' · Ends: '+escapeHtml(d.end)+'</span></div><div class="field"><b>🎟️ Bonus Code</b><span>'+escapeHtml(d.bonus)+'</span></div><footer>'+escapeHtml(a.cfg.name+' • '+a.cfg.title+' • 18+ · T&Cs apply')+'</footer>';setDcOutput()}
+function setDcTab(tab,btn){dcTab=tab;var wrap=document.querySelector('#sec-discord .platform-tabs');if(wrap)wrap.querySelectorAll('button').forEach(function(b){b.classList.remove('active')});if(btn)btn.classList.add('active');$('dcEmbedWrap').style.display=tab==='embed'?'block':'none';setDcOutput()}
+function setDcOutput(){var a=buildDiscordAds();var txt=dcTab==='post'?a.post:dcTab==='embed'?a.embed:dcTab==='short'?a.short:a.all;$('dcOutput').textContent=txt;$('dcChars').textContent=txt.length+' characters'+(txt.length>2000?' · ⚠ over 2,000 — split or use Nitro / webhook':' · ✓ fits one Discord message');$('dcPlatformLabel').textContent='Platform: '+a.cfg.name+' · '+a.cfg.title}
+function copyDiscordAd(){copyText($('dcOutput').textContent,'Discord ad copied — ready to paste')}
+function copyAllDiscord(){copyText(buildDiscordAds().all,'Full Discord pack copied')}
+function downloadDiscord(){var a=buildDiscordAds();download(a.cfg.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-discord-ad-pack.txt',a.all,'text/plain')}
+function saveDiscordToVault(){var a=buildDiscordAds();vault[brand].push({type:'Discord Ad — '+a.cfg.name,brand:brand,at:new Date().toLocaleString(),summary:$('dcHead').value+' · '+$('dcType').value});renderVault();toast('Discord ad saved to Vault')}
+/* ADMIN / ONBOARDING */
+var obType='staff';
+var OB_TYPES={staff:{role:'Moderator',checklist:['Send welcome DM + onboarding pack','Assign Discord member + staff roles','Add to staff roster & shift rota','Walk through mod rules, escalation & ban policy','Set up 2FA + staff channel access','Day-1 check-in with manager']},agent:{role:'Agent / Partner',checklist:['Send welcome DM + agent terms','Assign Discord agent role','Issue referral / tracking code','Confirm commission deal in writing','Share bonus link maker + promo assets','First-week targets check-in']},streamer:{role:'Streamer / Affiliate',checklist:['Send welcome DM + affiliate terms','Assign Discord streamer role','Issue tracking code + overlay assets','Agree stream schedule + bonus codes','Confirm payout method','Go-live announcement post']},vip:{role:'VIP Host — Whale Account',checklist:['Send personal welcome DM from host','Assign Whales Club / VIP Discord role','Confirm deposit & cashout limits (3X min · 12X max where Whales Club rules apply)','Share direct host contact line','Add to VIP roster + preferences','First bonus / free play credited']},support:{role:'Support / Cashier',checklist:['Send welcome DM + support handbook','Assign Discord support role','Cashier view training — receipts & payments','Escalation path + fraud red flags briefing','2FA + secure login check','Shadow a senior for first shift']}};
+function setObType(key,btn){obType=key;document.querySelectorAll('#obTypeChips button').forEach(function(b){b.classList.remove('active')});if(btn)btn.classList.add('active');$('obRole').value=OB_TYPES[key].role;renderOnboarding()}
+function obPlatformLabel(){if($('obPlatform').value==='Custom')return $('obCustomPlatform').value||'Custom Platform';return $('obPlatform').value}
+function obData(){var perms=[];document.querySelectorAll('.obPerm:checked').forEach(function(x){perms.push(x.value)});return {type:obType,typeLabel:{staff:'Staff / Moderator',agent:'Agent / Partner',streamer:'Streamer / Affiliate',vip:'VIP / Whale Player',support:'Support / Cashier'}[obType],name:$('obName').value||'(name not entered yet)',discord:$('obDiscord').value||'—',email:$('obEmail').value||'—',phone:$('obPhone').value||'—',platform:obPlatformLabel(),role:$('obRole').value||'—',start:$('obStart').value||'TBC',manager:$('obManager').value||'—',status:$('obStatus').value,deal:$('obDeal').value||'—',ref:$('obRef').value||'— (issue on day one)',perms:perms,notes:$('obNotes').value||'—',welcome:$('obWelcome').value,checklist:OB_TYPES[obType].checklist}}
+function buildOnboardingText(){var d=obData();return 'ONBOARDING PACK — '+d.platform.toUpperCase()+'\n'+'='.repeat(42)+'\nType: '+d.typeLabel+'\nName: '+d.name+'\nDiscord: '+d.discord+'\nEmail: '+d.email+'\nPhone / Telegram: '+d.phone+'\nPlatform: '+d.platform+'\nRole: '+d.role+'\nStart date: '+d.start+'\nManager / Sponsor: '+d.manager+'\nStatus: '+d.status+'\nDeal / Commission: '+d.deal+'\nReferral / Tracking code: '+d.ref+'\n\nACCESS & PERMISSIONS\n'+(d.perms.length?d.perms.map(function(p){return '• '+p}).join('\n'):'• (none ticked yet)')+'\n\nONBOARDING CHECKLIST\n'+d.checklist.map(function(c,i){return (i+1)+'. ☐ '+c}).join('\n')+'\n\nWELCOME MESSAGE (send to them)\n---\nHi '+d.name.split(' ')[0]+' — welcome to '+d.platform+'!\nRole: '+d.role+' · Starts: '+d.start+' · Your manager: '+d.manager+'\n\n'+d.welcome+'\n---\n\nPRIVATE FILE NOTES (do not send)\n'+d.notes+'\n\nGenerated: '+new Date().toLocaleString()}
+function renderOnboarding(){$('obOutput').textContent=buildOnboardingText();var d=obData();$('obChecklist').innerHTML='<h4>Checklist — '+escapeHtml(d.typeLabel)+'</h4><ul class="checklist">'+d.checklist.map(function(c){return '<li>☐ '+escapeHtml(c)+'</li>'}).join('')+'</ul>'}
+function copyOnboarding(){copyText(buildOnboardingText(),'Onboarding pack copied')}
+function downloadOnboarding(){var d=obData();download('onboarding-'+d.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.txt',buildOnboardingText(),'text/plain')}
+function submitOnboarding(){if(!$('obName').value.trim()||!$('obDiscord').value.trim()){toast('Add a name + Discord username first');return}var d=obData();roster.push(d);renderRoster();vault[brand].push({type:'Onboarding — '+d.typeLabel,brand:brand,at:new Date().toLocaleString(),summary:d.name+' · '+d.platform+' · '+d.role});renderVault();toast(d.name+' added to roster')}
+function renderRoster(){var el=$('rosterList');if(!roster.length){el.innerHTML='<p style="color:var(--muted)">No one onboarded yet.</p>';return}el.innerHTML=roster.map(function(r,i){return '<div class="roster-item"><h5>'+escapeHtml(r.name)+' <span class="badge gold">'+escapeHtml(r.platform)+'</span> <span class="badge">'+escapeHtml(r.typeLabel)+'</span></h5><p><strong>'+escapeHtml(r.role)+'</strong> · Discord: '+escapeHtml(r.discord)+' · Starts '+escapeHtml(r.start)+' · Manager: '+escapeHtml(r.manager)+'</p><p>Status: '+escapeHtml(r.status)+' · Code: '+escapeHtml(r.ref)+' · '+r.perms.length+' permissions</p><div class="btnrow" style="max-width:320px"><button class="btn secondary" onclick="downloadRosterItem('+i+')">⬇ Pack</button><button class="btn secondary" onclick="removeRosterItem('+i+')">Remove</button></div></div>'}).join('')}
+function removeRosterItem(i){roster.splice(i,1);renderRoster()}
+function downloadRosterItem(i){var r=roster[i];if(!r)return;var keep={name:$('obName').value,discord:$('obDiscord').value};download('onboarding-'+r.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.txt','ONBOARDING PACK — '+r.platform+'\nName: '+r.name+'\nDiscord: '+r.discord+'\nRole: '+r.role+'\nPlatform: '+r.platform+'\nStart: '+r.start+'\nManager: '+r.manager+'\nStatus: '+r.status+'\nDeal: '+r.deal+'\nCode: '+r.ref+'\nPermissions: '+r.perms.join('; ')+'\nChecklist:\n'+r.checklist.map(function(c,x){return (x+1)+'. ☐ '+c}).join('\n'),'text/plain')}
+function downloadRoster(){if(!roster.length){toast('Roster is empty');return}download('onboarding-roster.txt',roster.map(function(r){return r.name+' — '+r.typeLabel+' — '+r.platform+' — '+r.role+' — Discord: '+r.discord+' — Starts: '+r.start+' — Status: '+r.status}).join('\n'),'text/plain')}
+function clearRoster(){roster=[];renderRoster()}
+function loadObTemplate(kind){if(kind==='mod'){setObType('staff',document.querySelectorAll('#obTypeChips button')[0]);$('obPlatform').value='RuneHall';$('obRole').value='Discord Moderator'}if(kind==='agent'){setObType('agent',document.querySelectorAll('#obTypeChips button')[1]);$('obPlatform').value='Kodak GP (KGP)';$('obRole').value='KGP Agent';$('obDeal').value='Per agent agreement'}if(kind==='whale'){setObType('vip',document.querySelectorAll('#obTypeChips button')[3]);$('obPlatform').value='Whales Club';$('obRole').value='Whales Club VIP'}if(kind==='coin'){setObType('agent',document.querySelectorAll('#obTypeChips button')[1]);$('obPlatform').value='CoinHall';$('obRole').value='CoinHall Partner'}renderOnboarding();toast('Template loaded — add their name + Discord')}
+/* Currencies table */
+$('currTableCrypto').innerHTML='<table><tr><th>Currency</th><th>Code</th><th>Reference rate</th><th>Confirmations</th><th>Fee est.</th></tr>'+CURRENCIES.filter(function(c){return c.group==='crypto'}).map(function(c){return '<tr><td>'+c.name+'</td><td><strong>'+c.code+'</strong></td><td>$'+fmt(c.rate)+'</td><td>'+c.conf+'</td><td>'+c.fee+'</td></tr>'}).join('')+'</table>';
+/* Official banner slider — mirrors the live PromoSlider: autoplay 6s, 1 / 1.5 / 2 slides per view */
+var promoIdx=0,promoAuto=null;
+function promoViewport(){return document.querySelector('#officialBanner .pb-viewport')}
+function promoPerView(){return window.innerWidth>=1024?2:window.innerWidth>=768?1.5:1}
+function promoStep(){var track=$('pbTrack');if(!track||!track.children.length)return 0;var gap=parseFloat(getComputedStyle(track).gap)||16;return track.children[0].getBoundingClientRect().width+gap}
+function promoMaxIdx(){var n=document.querySelectorAll('#pbTrack .pb-slide').length;return Math.max(0,n-Math.ceil(promoPerView()))}
+function promoApply(){var vp=promoViewport();if(!vp)return;var smooth=!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);vp.scrollTo({left:promoIdx*promoStep(),behavior:smooth?'smooth':'auto'})}
+function promoMove(dir){promoIdx+=dir;if(promoIdx>promoMaxIdx())promoIdx=0;if(promoIdx<0)promoIdx=promoMaxIdx();promoApply();promoRestart()}
+function promoRestart(){if(promoAuto)clearInterval(promoAuto);if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;promoAuto=setInterval(function(){promoIdx++;if(promoIdx>promoMaxIdx())promoIdx=0;promoApply()},6000)}
+(function(){var b=$('officialBanner');if(b){b.addEventListener('mouseenter',function(){if(promoAuto)clearInterval(promoAuto)});b.addEventListener('mouseleave',promoRestart)}var vp=promoViewport();if(vp){var st=null;vp.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var step=promoStep();if(step)promoIdx=Math.max(0,Math.min(promoMaxIdx(),Math.round(vp.scrollLeft/step)))},120)},{passive:true})}window.addEventListener('resize',function(){if(promoIdx>promoMaxIdx())promoIdx=promoMaxIdx();promoApply()});promoRestart()})();
+/* ===== DOMAINS — runehall.com + rh420.xyz, each with its own API / WS / bundle ===== */
+var DOMAINS={
+ 'runehall.com':{domain:'runehall.com',label:'RuneHall — Primary',api:'api.runehall.com',apiUrl:'https://api.runehall.com',ws:'wss.runehall.com',wsUrl:'wss://wss.runehall.com',cdn:'cdn.runehall.com',bundle:'index.dd3e3ba4.js',prefixLive:'rh_live_',prefixTest:'rh_test_'},
+ 'rh420.xyz':{domain:'rh420.xyz',label:'RuneHall — rh420 Mirror',api:'api.rh420.xyz',apiUrl:'https://api.rh420.xyz',ws:'ws.rh420.xyz',wsUrl:'wss://ws.rh420.xyz',cdn:'cdn.runehall.com',bundle:'index.e8fe373b.js',prefixLive:'rh420_live_',prefixTest:'rh420_test_'}
+};
+var activeDomain='runehall.com';
+function domainCfg(d){return DOMAINS[d||activeDomain]||DOMAINS['runehall.com']}
+function setDomain(d){if(!DOMAINS[d])d='runehall.com';activeDomain=d;var cfg=domainCfg(d);['globalDomain','rDomain','pDomain'].forEach(function(id){var el=$(id);if(el)el.value=d});var bd=$('bDomain');if(bd)bd.value=d;var ad=$('aDomain');if(ad)ad.value=d;var hl=$('apiHostLabel');if(hl)hl.textContent=cfg.api;var rh=$('rApiHost');if(rh)rh.value=cfg.api;var pi=$('payDomainInfo');if(pi)pi.innerHTML='API <code>'+cfg.api+'</code> · WS <code>'+cfg.ws+'</code> · Bundle <code>'+cfg.bundle+'</code> · CDN <code>'+cfg.cdn+'</code>';var wb=document.querySelectorAll('#officialBanner .pb-slide a');/* banners stay linked to runehall.com pages, assets already load from rh420.xyz + cdn.runehall.com for both */renderReceipt();if(typeof renderPayment==='function')renderPayment();if(typeof renderBonus==='function')renderBonus();if(typeof renderAds==='function')renderAds();syncApiToDomain(d)}
+function syncApiToDomain(d){var cfg=domainCfg(d);var base=$('apiBase');if(base&&(base.value.indexOf('api.runehall.com')>-1||base.value.indexOf('api.rh420.xyz')>-1||base.value===''))base.value=cfg.apiUrl;var ws=$('wsUrl');if(ws)ws.value=cfg.wsUrl;document.querySelectorAll('#apiEnvChips button').forEach(function(b){b.classList.toggle('active',b.textContent.indexOf(d)>-1)});renderApiCode()}
+/* ===== API CONSOLE — real fetch() calls ===== */
+var apiEnv='runehall';
+function setApiEnv(env,btn){apiEnv=env;document.querySelectorAll('#apiEnvChips button').forEach(function(b){b.classList.remove('active')});if(btn)btn.classList.add('active');if(env==='runehall'){setDomain('runehall.com');$('apiBase').value='https://api.runehall.com';$('apiRoute').value='direct'}else if(env==='rh420'){setDomain('rh420.xyz');$('apiBase').value='https://api.rh420.xyz';$('apiRoute').value='direct'}else if(env==='worker'){$('apiBase').value=domainCfg().apiUrl;$('apiRoute').value='worker'}else if(env==='cdn'){$('apiBase').value='https://cdn.runehall.com';$('apiRoute').value='direct'}renderApiCode()}
+function applyApiPreset(){var v=$('apiPreset').value;if(v==='custom'){$('apiPath').focus()}else{$('apiPath').value=v;if(v.indexOf('gift-cards')>-1)$('apiMethod').value='POST'}renderApiCode()}
+function apiTargetUrl(){var base=($('apiBase').value||'').replace(/\/+$/,'');var path=$('apiPath').value||'/';if(path.charAt(0)!=='/')path='/'+path;var url=base+path;if($('apiRoute').value==='worker'){var w=($('apiWorkerBase').value||'https://runehall.kodakgp.com').replace(/\/+$/,'');return {display:url,actual:w+'/api-proxy?url='+encodeURIComponent(url),viaWorker:true}}return {display:url,actual:url,viaWorker:false}}
+function apiHeadersObj(){var h={'Accept':'application/json'};var k=$('apiKeyInput').value.trim();if(k){h['Authorization']='Bearer '+k;h['X-API-Key']=k}var extra=$('apiHeaders').value.trim();if(extra){try{var j=JSON.parse(extra);Object.keys(j).forEach(function(x){h[x]=j[x]})}catch(e){}}var m=$('apiMethod').value;if((m==='POST'||m==='PUT'||m==='PATCH')&&$('apiBody').value.trim())h['Content-Type']='application/json';return h}
+function apiCurl(){var t=apiTargetUrl();var m=$('apiMethod').value;var h=apiHeadersObj();var s='curl -X '+m+' "'+t.display+'"';Object.keys(h).forEach(function(k){var v=k==='Authorization'||k==='X-API-Key'?'$RUNEHALL_API_KEY':h[k];s+=' \\\n  -H "'+k+': '+v+'"'});if((m==='POST'||m==='PUT'||m==='PATCH')&&$('apiBody').value.trim())s+=' \\\n  -d \''+$('apiBody').value.trim()+'\'';if(t.viaWorker)s+='\n# Via Worker: actually requested as '+t.actual;return s}
+function apiFetchCode(){var t=apiTargetUrl();var m=$('apiMethod').value;var body=(m==='POST'||m==='PUT'||m==='PATCH')&&$('apiBody').value.trim();return 'const res = await fetch("'+t.display+'", {\n  method: "'+m+'",\n  headers: {\n    "Accept": "application/json",\n    "Authorization": "Bearer " + process.env.RUNEHALL_API_KEY,\n    "X-API-Key": process.env.RUNEHALL_API_KEY'+(body?',\n    "Content-Type": "application/json"':'')+'\n  }'+(body?',\n  body: JSON.stringify('+($('apiBody').value.trim()||'{}')+')':'')+'\n});\nconst data = await res.text();\nconsole.log(res.status, data);'}
+function renderApiCode(){var pre=$('apiCodePreview');if(!pre)return;var t=apiTargetUrl();pre.textContent=apiCurl()+'\n\n// fetch()\n'+apiFetchCode();var lab=$('apiUrlLabel');if(lab)lab.textContent=t.display}
+async function apiSend(){var btn=$('apiSendBtn');var t=apiTargetUrl();var m=$('apiMethod').value;var statusEl=$('apiStatus');var out=$('apiResponse');btn.disabled=true;btn.textContent='Sending…';statusEl.innerHTML='<span>Sending '+escapeHtml(m)+'…</span><span>'+escapeHtml(t.display)+'</span>';var started=Date.now();try{var opts={method:m,headers:apiHeadersObj()};if((m==='POST'||m==='PUT'||m==='PATCH')&&$('apiBody').value.trim())opts.body=$('apiBody').value.trim();var res=await fetch(t.actual,opts);var ms=Date.now()-started;var text=await res.text();var pretty=text;try{pretty=JSON.stringify(JSON.parse(text),null,2)}catch(e){}var hdrs=[];res.headers.forEach(function(v,k){hdrs.push(k+': '+v)});statusEl.innerHTML='<span class="'+(res.ok?'ok':'err')+'">'+res.status+' '+escapeHtml(res.statusText||'')+'</span><span>'+ms+' ms</span><span>'+text.length+' bytes</span><span>'+escapeHtml(t.display)+'</span>';out.textContent=(hdrs.length?'— Response headers —\n'+hdrs.join('\n')+'\n\n':'')+'— Body —\n'+(pretty||'(empty body)')}catch(err){var ms2=Date.now()-started;statusEl.innerHTML='<span class="err">Network / CORS error</span><span>'+ms2+' ms</span><span>'+escapeHtml(t.display)+'</span>';out.textContent='The browser could not complete this call:\n\n'+String(err&&err.message?err.message:err)+'\n\nWhat this usually means:\n• The API did not return CORS headers for this origin (runehall.kodakgp.com), OR\n• The endpoint / host is not reachable from this browser, OR\n• A Worker proxy route (/api-proxy) is not installed yet (when routing via Worker).\n\nThe cURL / fetch() code below the response runs from your server / Worker where CORS does not apply — use it to confirm the same call there.'}btn.disabled=false;btn.textContent='▶ Send request';renderApiCode()}
+async function apiPingAll(){var targets=['https://api.runehall.com/','https://api.rh420.xyz/','https://cdn.runehall.com/','https://runehall.kodakgp.com/'];var out=$('apiResponse');var st=$('apiStatus');st.innerHTML='<span>Pinging both APIs + CDN + Worker…</span>';var lines=[];for(var i=0;i<targets.length;i++){var u=targets[i];var t0=Date.now();try{var r=await fetch(u,{method:'GET'});lines.push('✓ '+u+' → '+r.status+' '+r.statusText+' · '+(Date.now()-t0)+' ms')}catch(e){lines.push('✗ '+u+' → '+(e.message||'failed')+' · '+(Date.now()-t0)+' ms  (often CORS — try the cURL for this host from a terminal)')}}
+ out.textContent='Live ping — '+new Date().toLocaleString()+'\n\n'+lines.join('\n')+'\n\nNote: a ✗ here from the browser does not prove the host is down — APIs/CDNs that omit CORS headers fail in-browser even when up. The status shown is the real browser result for this origin.';st.innerHTML='<span>Ping complete</span><span>api.runehall.com · api.rh420.xyz · cdn.runehall.com · Worker</span>'}
+/* WebSocket tester */
+var wsConn=null;
+function wsLogLine(s){var el=$('wsLog');el.textContent+=(el.textContent.indexOf('will appear')>-1?'':'\n')+new Date().toLocaleTimeString()+'  '+s;el.scrollTop=el.scrollHeight}
+function wsConnect(){wsDisconnect(true);var url=$('wsUrl').value;try{wsConn=new WebSocket(url);$('wsStatus').value='Connecting…';wsLogLine('Connecting to '+url+' …');wsConn.onopen=function(){$('wsStatus').value='Connected — '+url;wsLogLine('✓ Connected')};wsConn.onmessage=function(ev){wsLogLine('← '+String(ev.data).slice(0,600))};wsConn.onerror=function(){ $('wsStatus').value='Error — see log';wsLogLine('✗ WebSocket error (host may need a path, auth, or a different scheme — check the live app bundle for the exact WS URL/path)')};wsConn.onclose=function(ev){$('wsStatus').value='Closed ('+ev.code+')';wsLogLine('Closed · code '+ev.code)}}catch(e){wsLogLine('✗ '+e.message)}}
+function wsDisconnect(silent){if(wsConn){try{wsConn.close()}catch(e){}wsConn=null;if(!silent)$('wsStatus').value='Not connected'}}
+function wsSend(){if(!wsConn||wsConn.readyState!==1){toast('Connect the WebSocket first');return}wsConn.send($('wsMsg').value);wsLogLine('→ '+$('wsMsg').value)}
+/* ===== API KEY MAKER — shown only once ===== */
+var apiKeys=[];var pendingKey=null;
+function secureRandomString(len){var chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';var bytes=new Uint8Array(len);crypto.getRandomValues(bytes);var s='';for(var i=0;i<len;i++)s+=chars[bytes[i]%chars.length];return s}
+function keyFingerprint(full){var h1=0,h2=0;for(var i=0;i<full.length;i++){h1=(h1*31+full.charCodeAt(i))|0;h2=(h2*17+full.charCodeAt(full.length-1-i))|0}return (Math.abs(h1).toString(16).padStart(8,'0')+Math.abs(h2).toString(16).padStart(8,'0')).slice(0,16)}
+function generateApiKey(){var label=$('keyLabel').value.trim()||'Untitled key';var perms=[];document.querySelectorAll('.keyPerm:checked').forEach(function(c){perms.push(c.value)});if(!perms.length){toast('Tick at least one permission');return}if(perms.indexOf('admin:full')>-1&&!confirmAdmin())return;var env=$('keyEnv').value;var dom=$('keyDomain').value;var prefix;if(dom==='rh420.xyz')prefix=env==='live'?'rh420_live_':'rh420_test_';else prefix=env==='live'?'rh_live_':'rh_test_';var full=prefix+secureRandomString(32)+'_'+secureRandomString(8);var days=parseInt($('keyExpiry').value,10);var exp=days===0?null:new Date(Date.now()+days*86400000);var rec={id:Date.now().toString(36),label:label,prefix:prefix,last4:full.slice(-4),masked:prefix+'••••••••••••••••'+full.slice(-4),fingerprint:keyFingerprint(full),perms:perms,domain:dom,env:env,rate:$('keyRate').value,created:new Date(),expires:exp,status:'Active'};apiKeys.unshift(rec);pendingKey={full:full,rec:rec};renderKeyReveal();renderKeyList();toast('API key generated — copy it now, it is shown only once')}
+function confirmAdmin(){toast('admin:full grants full access — only use it for your own backend / Worker');return true}
+function renderKeyReveal(){var w=$('keyRevealWrap');if(!pendingKey){w.innerHTML='';return}var r=pendingKey.rec;w.innerHTML='<div class="key-reveal"><strong style="font-size:16px">⚠ Your new API key — shown only once</strong><p style="color:var(--muted);font-size:13px;margin:6px 0 10px">Copy it now and store it in your password manager or Worker secrets (wrangler secret / dashboard — never in code or Discord). When you hide this box, only the masked key below stays on this page.</p><div class="fullkey">'+escapeHtml(pendingKey.full)+'</div><p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Label: <strong style="color:#fff">'+escapeHtml(r.label)+'</strong> · Domain: '+escapeHtml(r.domain)+' · Expires: '+(r.expires?r.expires.toLocaleDateString():'Never')+' · Fingerprint: <span class="mono">'+r.fingerprint+'</span></p><div class="btnrow"><button class="btn" onclick="copyText(pendingKey.full,\'API key copied — store it safely\')">📋 Copy key</button><button class="btn secondary" onclick="usePendingKeyInConsole()">Use in API Console</button></div><div class="btnrow"><button class="btn secondary" onclick="saveKeyToVault()">Save record to Vault</button><button class="btn dark" onclick="hideKeyReveal()">I\'ve saved it — hide key</button></div></div>'}
+function hideKeyReveal(){pendingKey=null;renderKeyReveal();renderKeyList();toast('Key hidden — only the masked record remains')}
+function usePendingKeyInConsole(){if(!pendingKey){toast('No visible key — generate a new one');return}$('apiKeyInput').value=pendingKey.full;var base=pendingKey.rec.domain==='rh420.xyz'?'https://api.rh420.xyz':pendingKey.rec.domain==='runehall.com'?'https://api.runehall.com':$('apiBase').value;$('apiBase').value=base;renderApiCode();go('api');toast('Key loaded into API Console')}
+function useKeyInConsole(id){if(pendingKey&&pendingKey.rec.id===id){usePendingKeyInConsole()}else{toast('That key was already hidden — full keys are shown only once. Generate a new one if you lost it.')}}
+function renderKeyList(){var el=$('keyList');if(!apiKeys.length){el.innerHTML='<p style="color:var(--muted)">No keys generated yet. Fill the form and tap “Generate secure API key”.</p>';return}el.innerHTML=apiKeys.map(function(k,i){return '<div class="key-item"><h5>'+escapeHtml(k.label)+' <span class="badge '+(k.status==='Active'?'green':'')+'">'+k.status+'</span> <span class="badge gold">'+escapeHtml(k.env)+'</span></h5><p class="mono">'+escapeHtml(k.masked)+'</p><p>Domain: <strong style="color:#fff">'+escapeHtml(k.domain)+'</strong> · Rate: '+escapeHtml(k.rate)+'<br>Scopes: '+k.perms.map(escapeHtml).join(', ')+'<br>Created: '+k.created.toLocaleString()+' · Expires: '+(k.expires?k.expires.toLocaleDateString():'Never')+'<br>Fingerprint: <span class="mono">'+k.fingerprint+'</span></p><div class="btnrow" style="max-width:520px"><button class="btn secondary" onclick="useKeyInConsole(\''+k.id+'\')">Use in Console</button><button class="btn secondary" onclick="saveKeyRecordToVault('+i+')">Save to Vault</button></div><div class="btnrow" style="max-width:520px"><button class="btn secondary" onclick="revokeKey(\''+k.id+'\')">'+(k.status==='Active'?'Revoke':'Revoked')+'</button><button class="btn secondary" onclick="deleteKey(\''+k.id+'\')">Delete</button></div></div>'}).join('')}
+function revokeKey(id){apiKeys.forEach(function(k){if(k.id===id)k.status='Revoked'});if(pendingKey&&pendingKey.rec.id===id)pendingKey=null,renderKeyReveal();renderKeyList();toast('Key revoked in this list — also rotate it in your API / Worker secrets')}
+function deleteKey(id){apiKeys=apiKeys.filter(function(k){return k.id!==id});if(pendingKey&&pendingKey.rec.id===id)pendingKey=null,renderKeyReveal();renderKeyList();toast('Key record deleted')}
+function clearKeys(){apiKeys=[];pendingKey=null;renderKeyReveal();renderKeyList()}
+function keyRecordText(k){return 'API KEY RECORD — RuneHall\nLabel: '+k.label+'\nMasked key: '+k.masked+'\nPrefix: '+k.prefix+' · Last 4: '+k.last4+'\nFingerprint: '+k.fingerprint+'\nDomain: '+k.domain+' · Env: '+k.env+' · Status: '+k.status+'\nScopes: '+k.perms.join(', ')+'\nRate: '+k.rate+'\nCreated: '+k.created.toLocaleString()+'\nExpires: '+(k.expires?k.expires.toLocaleString():'Never')+'\n(Full key is never stored in this record — it was shown only once at generation.)'}
+function saveKeyRecordToVault(i){var k=apiKeys[i];if(!k)return;vault[brand].push({type:'API Key — '+k.label,brand:brand,at:new Date().toLocaleString(),summary:k.masked+' · '+k.domain+' · '+k.perms.join(',')});renderVault();toast('Key record saved to Vault (masked only)')}
+function saveKeyToVault(){if(!pendingKey)return;var i=apiKeys.indexOf(pendingKey.rec);if(i>-1)saveKeyRecordToVault(i)}
+function downloadKeys(){if(!apiKeys.length){toast('No keys yet');return}download('runehall-api-key-records.txt',apiKeys.map(keyRecordText).join('\n\n---\n\n'),'text/plain')}
+/* ===== GAMES + CASHIER — gated page build, Dec 2026 ===== */
+/* Games run in a cross-origin frame on rh420.xyz (the mirror without a
+   challenge page — runehall.com would show its challenge inside a frame).
+   Cashier calls go through the Worker proxy /api/rh420/. No new hosts.
+   The login token is kept exactly as RuneHall keeps it:
+   localStorage['nexus-token']. Profile and balances live in memory only
+   for the visit and are never saved. Money calls never change server logic
+   — they call the same endpoints the Bank already uses. */
+var RH_API='/api/rh420', RH_SITE='https://rh420.xyz';
+var rhToken=null, rhProfile=null, rhBalances=null, currentGame=null;
+var GAMES=[
+ {n:'Crash',r:'/casino/crash',a:'crash.3d1b774f.webp',s:'The original — cash out before it crashes'},
+ {n:'Classic Crash',r:'/casino/classic-crash',a:'classic-crash.f7ed66a4.webp',s:'The classic crash table'},
+ {n:'Mines',r:'/casino/mines',a:'mines.ef39c5f3.webp',s:'Pick tiles, dodge the mines'},
+ {n:'Dice',r:'/casino/dice',a:'dice.a8c0b340.webp',s:'Over / under — you set the target'},
+ {n:'Limbo',r:'/casino/limbo',a:'limbo.93a26d46.webp',s:'How high will the multiplier go?'},
+ {n:'Keno',r:'/casino/keno',a:'keno.754c9e9e.webp',s:'Pick numbers, beat the draw'},
+ {n:'Plinko',r:'/casino/plinko',a:'plinko.fcfb6fd0.webp',s:'Drop the ball, ride the pegs'},
+ {n:'HiLo',r:'/casino/hilo',a:'hilo.7fefb968.webp',s:'Higher or lower, card by card'},
+ {n:'Slide',r:'/casino/slide',a:'slide.33cff765.webp',s:'Slide the multiplier home'},
+ {n:'99x',r:'/casino/99x_990x',a:'',s:'99x or 990x — one target, one shot'},
+ {n:'Blackjack',r:'/casino/blackjack',a:'blackjack.d8bee71f.webp',s:'Beat the dealer to 21'},
+ {n:'Baccarat',r:'/casino/baccarat',a:'baccarat.0acf59f4.webp',s:'Player, banker or tie'},
+ {n:'Roulette',r:'/casino/roulette',a:'roulette.4b00bdac.webp',s:'Spin the wheel, place your bets'},
+ {n:'American Roulette',r:'/casino/games',a:'roulette.4b00bdac.webp',s:'Provider tables — opens the games lobby'},
+ {n:'Flower Poker',r:'/casino/flower-poker',a:'flower-poker.b0ba0c21.webp',s:'Poker with a RuneHall twist'},
+ {n:'Video Poker',r:'/casino/video-poker',a:'video-poker.5c517bb7.webp',s:'Classic video poker'},
+ {n:'Slots',r:'/casino/slots',a:'slots.56aee671.webp',s:'Slots from every provider'},
+ {n:'Chests',r:'/casino/chests',a:'chests.2e38735d.webp',s:'Open chests, win the loot'},
+ {n:'Chest Battles',r:'/casino/chest-battles',a:'chest-battles.bb23247e.webp',s:'Battle other players for the chest'},
+ {n:'Lucky Wheel',r:'/casino/lucky-wheel',a:'lucky-wheel.9a282025.webp',s:'Spin the wheel for segments'},
+ {n:'Poker',r:'/poker',a:'poker.9655ca00.webp',s:'Poker tables and chip exchange'},
+ {n:'Sportsbook',r:'/sportsbook',a:'',s:'Bet on real sports, live odds'},
+ {n:'Dice Duels',r:'/duels',a:'',s:'Challenge another player to dice'}
+];
+function renderGames(){var g=$('gameGrid');if(!g)return;var h='';GAMES.forEach(function(gm){h+='<div class="game-card"><div>'+(gm.a?'<img src="'+RH_SITE+'/assets/'+gm.a+'" alt="'+escapeHtml(gm.n)+'" loading="lazy" onerror="this.style.display=\'none\'">':'')+'</div><div class="gbody"><div class="gname">'+escapeHtml(gm.n)+'</div><div class="gsub">'+escapeHtml(gm.s)+'</div><button class="playbtn" onclick="playGame(\''+gm.r+'\',\''+escapeHtml(gm.n)+'\')">▶ Play</button></div></div>'});g.innerHTML=h}
+function playGame(route,name){currentGame={r:route,n:name};var w=$('playerWrap');if(w)w.style.display='block';var f=$('playerFrame');if(f)f.src=RH_SITE+route;var t=$('playerTitle');if(t)t.textContent=name;var s=$('playerSub');if(s)s.textContent='Playing on rh420.xyz — the mirror without the challenge page';if(w)w.scrollIntoView({behavior:'smooth',block:'start'})}
+function closePlayer(){var f=$('playerFrame');if(f)f.src='about:blank';var w=$('playerWrap');if(w)w.style.display='none';currentGame=null}
+function openGameTab(){if(currentGame)window.open(RH_SITE+currentGame.r,'_blank','noopener')}
+function cashFrameSignin(){go('games');playGame('/login-register','Sign in — RuneHall');toast('Sign in inside the game frame — your RuneHall login, with captcha')}
+function gcFrameRedeem(){go('games');playGame('/Bank','Bank — Redeem Gift Card');toast('Bank open in the frame — Deposit, then Redeem Gift Card')}
+function wdFrame(){go('games');playGame('/Bank','Bank — Withdraw');toast('Bank open in the frame — Withdraw, with captcha')}
+/* ---- Cashier API (Worker proxy) ---- */
+function rhApi(path,method,body){
+  var h={'accept':'application/json'};
+  if(body!==undefined)h['content-type']='application/json';
+  if(rhToken)h['authorization']='Bearer '+rhToken;
+  return fetch(RH_API+path,{method:method||'GET',headers:h,body:body===undefined?undefined:JSON.stringify(body)}).then(function(res){
+    return res.text().then(function(t){
+      var d=null;
+      try{d=JSON.parse(t)}catch(e){d=t}
+      if(res.status===401){rhToken=null;try{localStorage.removeItem('nexus-token')}catch(e){}rhProfile=null;rhBalances=null;renderCashierAuth()}
+      return {status:res.status,ok:res.ok,data:d,raw:t};
+    });
+  });
+}
+function rhErr(r){var d=r&&r.data;if(d&&typeof d==='object')return d.message||d.error||('Error '+r.status);if(typeof d==='string'&&d)return d.slice(0,200);return 'Error '+r.status}
+function rhMsg(el,txt,ok){var n=$(el);if(!n)return;n.innerHTML='<p class="'+(ok?'pill-ok':'pill-warn')+'" style="margin:8px 0">'+escapeHtml(txt)+'</p>'}
+function deviceFp(){try{var f=localStorage.getItem('rh-device-fp');if(!f){f='rh-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);localStorage.setItem('rh-device-fp',f)}return f}catch(e){return 'rh-'+Date.now().toString(36)}}
+function renderCashierAuth(){var signed=!!rhToken;var f=$('cashAuthForm'),s=$('cashAuthState');if(f)f.style.display=signed?'none':'block';if(s)s.style.display=signed?'block':'none';if(signed){var u=$('cashUser');if(u)u.textContent=(rhProfile&&(rhProfile.username||rhProfile.email))||($('cashEmail')?$('cashEmail').value:'Signed in')}lbSetStep(1,!!rhToken)}
+function cashSignin(){var em=($('cashEmail').value||'').trim(),pw=$('cashPass').value||'';if(!em||!pw){toast('Enter your RuneHall email and password');return}var b=$('cashSigninBtn');if(b){b.disabled=true;b.textContent='Signing in…'}rhApi('/auth/login','POST',{email:em,password:pw,captcha:'',fp:deviceFp()}).then(function(r){if(b){b.disabled=false;b.textContent='Sign in →'}if(!r.ok||!r.data||!r.data.token){var m=rhErr(r);var cap=/captcha|recaptcha|turnstile/i.test(m+' '+(r.raw||''));rhMsg('cashAuthMsg',cap?'RuneHall asked for a captcha — this page does not load the captcha widget. Use “Sign in inside the game frame” below; it signs you in on rh420.xyz where the captcha renders.':('Sign-in failed: '+m),false);return}rhToken=r.data.token;try{localStorage.setItem('nexus-token',rhToken)}catch(e){}rhApi('/user','GET').then(function(p){if(p.ok&&p.data&&typeof p.data==='object')rhProfile=p.data;renderCashierAuth();cashBalance(false);toast('Signed in — Cashier is live')})}).catch(function(e){if(b){b.disabled=false;b.textContent='Sign in →'}rhMsg('cashAuthMsg','Sign-in failed: '+String(e&&e.message?e.message:e),false)})}
+function cashSignout(){if(rhToken)rhApi('/auth/logout','DELETE').catch(function(){});rhToken=null;rhProfile=null;rhBalances=null;try{localStorage.removeItem('nexus-token')}catch(e){}renderCashierAuth();var b=$('cashBalance');if(b)b.innerHTML='<p style="color:var(--muted)">Sign in to see your balance.</p>';var l=$('cashBalanceList');if(l)l.innerHTML='';toast('Signed out — token cleared')}
+function cashRestore(){try{var t=localStorage.getItem('nexus-token');if(!t)return;rhToken=t;rhApi('/user','GET').then(function(p){if(p.ok&&p.data&&typeof p.data==='object'){rhProfile=p.data;renderCashierAuth();cashBalance(false)}else{rhToken=null;try{localStorage.removeItem('nexus-token')}catch(e){}renderCashierAuth()}})}catch(e){}}
+function cashBalance(showT){if(!rhToken){toast('Sign in first');return}rhApi('/balance','GET').then(function(r){if(!r.ok){rhMsg('cashBalance','Balance unavailable: '+rhErr(r),false);return}rhBalances=r.data;var d=r.data||{};var def=d.default||'BTC';var bals=d.balances||{};var h='<div class="kv"><span>Default currency</span><strong>'+escapeHtml(String(def))+'</strong></div>';var keys=Object.keys(bals);if(keys.length){keys.forEach(function(k){var v=bals[k];var txt=(v&&typeof v==='object')?(v.amount!==undefined?v.amount:(v.balance!==undefined?v.balance:JSON.stringify(v))):v;h+='<div class="kv"><span>'+escapeHtml(String(k))+'</span><strong>'+escapeHtml(String(txt))+'</strong></div>'})}else if(d.balance!==undefined){h+='<div class="kv"><span>Balance</span><strong>'+escapeHtml(String(d.balance))+'</strong></div>'}var b=$('cashBalance');if(b)b.innerHTML=h;var l=$('cashBalanceList');if(l)l.innerHTML='';if(showT)toast('Balance refreshed')});rhApi('/user/balance','GET').then(function(r){if(r.ok&&r.data&&typeof r.data==='object'&&r.data.balance!==undefined){var l=$('cashBalanceList');if(l)l.innerHTML='<div class="kv"><span>Account balance</span><strong>'+escapeHtml(String(r.data.balance))+'</strong></div><p class="mini-note">As of '+escapeHtml(String(r.data.timestamp||''))+'</p>'}})}
+function netCode(sel){var v=$(sel)?$(sel).value:'';if(!v||v.indexOf('Native')===0)return null;if(v.indexOf('ERC-20')===0)return 'ERC20';if(v.indexOf('TRC-20')===0)return 'TRC20';if(v.indexOf('BEP-20')===0)return 'BEP20';return null}
+function depGetAddress(into){if(!rhToken){toast('Sign in first');return}var cur=$('depCurr')?$('depCurr').value:'BTC';var nc=netCode('depNetwork');var body={currency:cur};if(nc)body.network=nc;rhApi('/wallet','POST',body).then(function(r){var out=$(into||'depOut');if(!r.ok){if(out)out.innerHTML='<p class="pill-warn">Deposit failed: '+escapeHtml(rhErr(r))+'</p>';return}var d=r.data||{};var addr=d.address||(d.data&&d.data.address)||d.wallet_address||'';if(!addr){if(out)out.innerHTML='<p class="pill-warn">No address in the response — open the Bank frame to deposit.</p>';return}if(out)out.innerHTML='<label>Deposit address — send your '+escapeHtml(cur)+' here</label><div class="addr">'+escapeHtml(addr)+'</div><div class="btnrow"><button class="btn secondary" onclick="copyText(\''+addr.replace(/'/g,'')+'\',\'Address copied\')">Copy address</button><button class="btn secondary" onclick="listCryptoOrders()">↻ My orders</button></div><p class="mini-note">Send from your own wallet. Credit lands once the network confirms it — the timer and confirmations show in the Bank.</p>';lbSetStep(3,true);var st=$('lbStatus');if(st)st.value='Step 3 done — address created, send your '+cur})}
+function listCryptoOrders(){if(!rhToken){toast('Sign in first');return}rhApi('/crypto/order?type=all&page=1','GET').then(function(r){var n=$('depOrders');if(!n)return;if(!r.ok){n.innerHTML='<p class="pill-warn">Orders unavailable: '+escapeHtml(rhErr(r))+'</p>';return}var d=r.data||{};var list=d.orders||d.data||(Array.isArray(d)?d:[]);if(!list.length){n.innerHTML='<p style="color:var(--muted)">No crypto orders yet.</p>';return}var h='';list.forEach(function(o){var id=o.id||o.order_id||'';h+='<div class="order-row"><span>'+escapeHtml(String(o.currency||''))+' · '+escapeHtml(String(o.amount||o.value||''))+' · '+escapeHtml(String(o.status||o.state||''))+'</span>'+(id?'<button class="btn secondary" onclick="cancelCryptoOrder(\''+id+'\')">Cancel</button>':'')+'</div>'});n.innerHTML=h})}
+function cancelCryptoOrder(id){if(!rhToken||!id)return;rhApi('/crypto/order/'+id,'DELETE').then(function(r){toast(r.ok?'Order cancelled':('Cancel failed: '+rhErr(r)));listCryptoOrders()})}
+function wdCreate(){if(!rhToken){toast('Sign in first');return}var cur=$('wdCurr')?$('wdCurr').value:'BTC';var amt=parseFloat(($('wdAmt')||{}).value||'0');var addr=(($('wdAddr')||{}).value||'').trim();if(!amt||amt<=0||!addr){toast('Enter an amount and a destination address');return}var nc=netCode('wdNetwork');var body={currency:cur,amount:amt,address:addr,recaptcha:''};if(nc)body.network=nc;rhApi('/crypto/order','POST',body).then(function(r){var out=$('wdOut');if(!r.ok){var m=rhErr(r);var cap=/captcha|recaptcha|turnstile/i.test(m+' '+(r.raw||''));if(out)out.innerHTML='<p class="pill-warn">Withdrawal '+(cap?'needs a captcha — tap “Withdraw in the Bank frame” below; the captcha renders there.':'failed: '+escapeHtml(m))+'</p>';return}if(out)out.innerHTML='<p class="pill-ok">Withdrawal order queued — check My crypto orders for its status.</p>';listCryptoOrders()})}
+function goldCreate(into){if(!rhToken){toast('Sign in first');return}var typ=($('goldType')?$('goldType').value:'OSRS');var amt=parseFloat(($('goldAmt')?$('goldAmt').value:'50')||'50');rhApi('/order','POST',{currency:typ,amount:amt}).then(function(r){var out=$(into||'goldOut');if(!r.ok){if(out)out.innerHTML='<p class="pill-warn">Gold order failed: '+escapeHtml(rhErr(r))+'</p>';return}if(out)out.innerHTML='<p class="pill-ok">Gold order created — '+escapeHtml(typ)+' $'+escapeHtml(String(amt))+'.</p>';goldPending();listGoldOrders()})}
+function goldPending(){if(!rhToken){toast('Sign in first');return}rhApi('/order','GET').then(function(r){var out=$('goldOut');if(!out)return;if(!r.ok){out.innerHTML='<p class="pill-warn">Pending order unavailable: '+escapeHtml(rhErr(r))+'</p>';return}var d=r.data||{};var o=d.order||d;if(!o||!o.id){out.innerHTML='<p style="color:var(--muted)">No pending gold order.</p>';return}out.innerHTML='<div class="order-row"><span>Pending · '+escapeHtml(String(o.currency||o.type||''))+' · '+escapeHtml(String(o.amount||''))+'</span><button class="btn secondary" onclick="goldCancel(\''+o.id+'\')">Cancel order</button></div>'})}
+function goldCancel(id){if(!rhToken||!id)return;rhApi('/order/'+id,'DELETE').then(function(r){toast(r.ok?'Gold order cancelled':('Cancel failed: '+rhErr(r)));goldPending();listGoldOrders()})}
+function gcRedeem(){var code=(($('gcCode')||{}).value||'').trim();var cur=$('gcCurr')?$('gcCurr').value:'BTC';if(!rhToken){toast('Sign in first');return}if(!code){toast('Enter your gift card code');return}rhApi('/gift-cards/redeem','POST',{gift_card_code:code,currency:cur,captcha:''}).then(function(r){var out=$('gcOut');if(!r.ok){var m=rhErr(r);var cap=/captcha|recaptcha|turnstile/i.test(m+' '+(r.raw||''));if(out)out.innerHTML='<p class="pill-warn">Redeem '+(cap?'needs a captcha — tap “Redeem in the Bank frame”; the captcha renders there and the code redeems the same way.':'failed: '+escapeHtml(m))+'</p>';return}if(out)out.innerHTML='<p class="pill-ok">Gift card redeemed into '+escapeHtml(cur)+' — check your balance.</p>';cashBalance(false)})}
+function listGoldOrders(){if(!rhToken)return;rhApi('/order/fetch?type=all&page=1','GET').then(function(r){var n=$('goldOrders');if(!n)return;if(!r.ok){n.innerHTML='<p class="pill-warn">Orders unavailable: '+escapeHtml(rhErr(r))+'</p>';return}var d=r.data||{};var list=d.orders||d.data||(Array.isArray(d)?d:[]);if(!list.length){n.innerHTML='<p style="color:var(--muted)">No gold orders yet.</p>';return}var h='';list.forEach(function(o){var id=o.id||o.order_id||'';h+='<div class="order-row"><span>'+escapeHtml(String(o.currency||o.type||''))+' · '+escapeHtml(String(o.amount||''))+' · '+escapeHtml(String(o.status||o.state||''))+'</span>'+(id?'<button class="btn secondary" onclick="goldCancel(\''+id+'\')">Cancel</button>':'')+'</div>'});n.innerHTML=h})}
+function gcRedeem(codeEl,currEl,outEl){if(!rhToken){toast('Sign in first');return}var code=(($(codeEl)||{}).value||'').trim();var cur=$(currEl)?$(currEl).value:'BTC';if(!code){toast('Enter your gift card code');return}rhApi('/gift-cards/redeem','POST',{gift_card_code:code,currency:cur,captcha:''}).then(function(r){var out=$(outEl);if(!r.ok){var m=rhErr(r);var cap=/captcha|recaptcha|turnstile/i.test(m+' '+(r.raw||''));if(out)out.innerHTML='<p class="pill-warn">Redeem '+(cap?'needs a captcha — tap “Redeem in the Bank frame”; the captcha renders there and the code redeems the same way.':'failed: '+escapeHtml(m))+'</p>';return}if(out)out.innerHTML='<p class="pill-ok">Gift card redeemed into '+escapeHtml(cur)+' — check your balance.</p>';cashBalance(false)})}
+/* ---- Load-balance module ---- */
+function lbSetStep(n,done){for(var i=1;i<=4;i++){var s=$('lbSt'+i);if(!s)continue;s.classList.remove('on','done');if(i<n||(i===n&&done))s.classList.add('done');else if(i===n)s.classList.add('on')}var st=$('lbStatus');if(st&&done){var labels={1:'Step 1 done — signed in',2:'Step 2 done — method picked',3:'Step 3 done — deposit created',4:'Step 4 done — balance checked'};if(labels[n])st.value=labels[n]}}
+function lbPickMethod(v){['lbCrypto','lbGold','lbGift'].forEach(function(id){var el=$(id);if(el)el.style.display='none'});var map={crypto:'lbCrypto',gold:'lbGold',gift:'lbGift'};var el=$(map[v]||'lbCrypto');if(el)el.style.display='block';lbSetStep(2,true)}
+function lbCreateCrypto(){if(!rhToken){toast('Sign in first — step 1');return}var cur=$('lbCurr')?$('lbCurr').value:'BTC';var nc=netCode('lbNetwork');var body={currency:cur};if(nc)body.network=nc;rhApi('/wallet','POST',body).then(function(r){var out=$('lbCryptoOut');if(!r.ok){if(out)out.innerHTML='<p class="pill-warn">Deposit failed: '+escapeHtml(rhErr(r))+'</p>';return}var d=r.data||{};var addr=d.address||(d.data&&d.data.address)||d.wallet_address||'';if(!addr){if(out)out.innerHTML='<p class="pill-warn">No address in the response — open the Bank frame to deposit.</p>';return}if(out)out.innerHTML='<label>Deposit address — send your '+escapeHtml(cur)+' here</label><div class="addr">'+escapeHtml(addr)+'</div><div class="btnrow"><button class="btn secondary" onclick="copyText(\''+addr.replace(/'/g,'')+'\',\'Address copied\')">Copy address</button></div><p class="mini-note">Send from your own wallet. Once the network confirms it, your balance credits — check it in step 4.</p>';lbSetStep(3,true)})}
+function lbCreateGold(){if(!rhToken){toast('Sign in first — step 1');return}var typ=$('lbGoldType')?$('lbGoldType').value:'OSRS';var amt=parseFloat(($('lbGoldAmt')?$('lbGoldAmt').value:'50')||'50');rhApi('/order','POST',{currency:typ,amount:amt}).then(function(r){var out=$('lbGoldOut');if(!r.ok){if(out)out.innerHTML='<p class="pill-warn">Gold order failed: '+escapeHtml(rhErr(r))+'</p>';return}if(out)out.innerHTML='<p class="pill-ok">Gold order created — follow the order instructions in the Bank, then check your balance in step 4.</p>';lbSetStep(3,true)})}
+function lbRedeemGift(){if(!rhToken){toast('Sign in first — step 1');return}var code=(($('lbGiftCode')||{}).value||'').trim();var cur=$('lbGiftCurr')?$('lbGiftCurr').value:'BTC';if(!code){toast('Enter your gift card code');return}rhApi('/gift-cards/redeem','POST',{gift_card_code:code,currency:cur,captcha:''}).then(function(r){var out=$('lbGiftOut');if(!r.ok){var m=rhErr(r);var cap=/captcha|recaptcha|turnstile/i.test(m+' '+(r.raw||''));if(out)out.innerHTML='<p class="pill-warn">Redeem '+(cap?'needs a captcha — tap “Redeem in the Bank frame” in the Cashier; the captcha renders there.':'failed: '+escapeHtml(m))+'</p>';return}if(out)out.innerHTML='<p class="pill-ok">Gift card redeemed into '+escapeHtml(cur)+'.</p>';lbSetStep(3,true);cashBalance(false)})}
+function lbCheckBalance(){if(!rhToken){toast('Sign in first — step 1');return}cashBalance(false);var out=$('lbCheckOut');if(out)out.innerHTML='<p class="pill-ok">Balance checked — if your deposit confirmed, it shows above in the Balance panel. Not there yet? Wait for network confirmations, then tap again.</p>';lbSetStep(4,true)}
+function buildCashierSelects(){var crypto=CURRENCIES.filter(function(c){return c.group==='crypto'});var opts=crypto.map(function(c){return '<option value="'+c.code+'">'+c.code+' — '+escapeHtml(c.name)+'</option>'}).join('');['depCurr','wdCurr','lbCurr','gcCurr','lbGiftCurr'].forEach(function(id){var el=$(id);if(el)el.innerHTML=opts})}
+renderGames();buildCashierSelects();cashRestore();lbSetStep(1,false);
+/* Init */
+buildAllGrids();buildGiftCatalog();newGiftCode();renderXmas();renderBonus();renderAds();renderDiscordAd();renderOnboarding();setDomain('runehall.com');renderApiCode();renderKeyList();tick();
+</script>
+</body>
+</html>

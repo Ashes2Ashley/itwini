@@ -1,0 +1,7 @@
+{
+  "name": "@kodak-aio/gp-order-edge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Thin order intake at the edge for the storefront. It takes a catalog item, a quoted price, a customer reference, and an idempotency key, and returns an order ID and expiry. It never credits a wallet and never changes a balance. See docs/architecture/ADR-003-contract-versioning-idempotency.md.",
+  "type": "module"
+}

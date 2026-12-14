@@ -1,0 +1,7 @@
+{
+  "name": "@kodak-aio/catalog-sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Catalog metadata sync only: keeping product and game lists up to date across services. It touches metadata, never wallets, settlement, or payouts. See docs/architecture/ADR-001-authority-boundaries.md.",
+  "type": "module"
+}

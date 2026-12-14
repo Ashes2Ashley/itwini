@@ -1,0 +1,905 @@
+{
+ "created": "2026-12-09",
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 1704,
+   "sha256": "d24d66254052b1c226a1486406c38f849dac897eda1422f2c77404cebad7aacd"
+  },
+  {
+   "path": "docs/deploy-manifest-2026-12-09.json",
+   "bytes": 735,
+   "sha256": "1c91643c368a682d62db5822f584725542ec7f312768c3040c7506ed217167aa"
+  },
+  {
+   "path": "docs/goals/kodak-real-core-build.md",
+   "bytes": 480,
+   "sha256": "9ac29fa0f2140871c8b9923eac57c542c90410a2e576647b9931a7a0b416f2ee"
+  },
+  {
+   "path": "docs/goals/runehall-admin-nova-page.md",
+   "bytes": 494,
+   "sha256": "c7723efb187ba996020c7c273647fd2971ce8600994d2f7feeca2d3ab07186d5"
+  },
+  {
+   "path": "docs/goals/runehall-aio-security-summary.md",
+   "bytes": 459,
+   "sha256": "b9a26a528a24139de2fb85f11c7f5d35ecd2f407589c271de442cb5044fc7ac0"
+  },
+  {
+   "path": "docs/goals/runehall-developer-packet.md",
+   "bytes": 590,
+   "sha256": "dfffe6172610040399443fc5c0c7605cc3063eb58eef372a838e9a10de5ae853"
+  },
+  {
+   "path": "docs/goals/separate-runehall-and-kodak-gp-aio-platforms.md",
+   "bytes": 901,
+   "sha256": "ec18c1df5691a20c710a3cb94ab9a804c32dbb50794eccb1c8b6d298e35bd580"
+  },
+  {
+   "path": "docs/goals/whales-club-games-page-at-whalesclub-kodakgp-com.md",
+   "bytes": 845,
+   "sha256": "a654fe5bc4fe03c3e3b7df9f387d20353f48d61e823095e62b98f7f72b4d5248"
+  },
+  {
+   "path": "docs/security-reports/everything-rh420-lootwave/meta.json",
+   "bytes": 215,
+   "sha256": "f48eaefeeb85aa181fcceb5beb6fb53a5bf75d54278113dda1847f9799450eaa"
+  },
+  {
+   "path": "docs/security-reports/final-proof-test-card/meta.json",
+   "bytes": 195,
+   "sha256": "c40dacc193c16849c651cc24f66522e2279f996b10b626f6b72e7e4acce808a3"
+  },
+  {
+   "path": "docs/security-reports/in-depth-red-perspective-enumeration/meta.json",
+   "bytes": 278,
+   "sha256": "507e7f2aa47588ed4b944e22b98b627e7a4a5df0793d078646c1bf9917c99c3e"
+  },
+  {
+   "path": "docs/security-reports/runehall-all-endpoints-consolidated.json",
+   "bytes": 258590,
+   "sha256": "394b0cc9e330d20721216148bfbc66105eb95a3c73fe4db1e7e5d37bb3beba9f"
+  },
+  {
+   "path": "docs/security-reports/runehall-promptforge-cookbook-crosscorrelated.json",
+   "bytes": 173805,
+   "sha256": "1902f39854ec7e911e3247cab5e5011019169dbfb50502fb5d78fd1c03a41f62"
+  },
+  {
+   "path": "docs/security-reports/runehall-rh420-aio-everything.json",
+   "bytes": 610081,
+   "sha256": "728a755b4660893fa95fd9fbc66666b980702c699acf0061a1cc8e95069811f6"
+  },
+  {
+   "path": "docs/security-reports/runehall-rh420-aio-everything.md",
+   "bytes": 275035,
+   "sha256": "5d300e322e231e936ac57b648a99b2f48f0837630e7ce5601a4b62505302c9c5"
+  },
+  {
+   "path": "docs/security-reports/runehall-rh420-endpoints.json",
+   "bytes": 39441,
+   "sha256": "e9d99575fb6121a6677f868da9325d86c07ffbf22bf0bb93fcc4b20995fb2671"
+  },
+  {
+   "path": "docs/security-reports/xss-fix-developer-brief.md",
+   "bytes": 4223,
+   "sha256": "f93258cc0381a4b1171990ba41bd44b1c1fbdff1dc190f39d367dc58a7afabad"
+  },
+  {
+   "path": "inventories/runehall-agent-prompt.md",
+   "bytes": 22792,
+   "sha256": "f3bb24630cac06dcdc2911384253214fc9464ea497b887ced17bfdc410aa8c9d"
+  },
+  {
+   "path": "inventories/runehall-rh420-everything-no-comments-2026-12-09.txt",
+   "bytes": 181556,
+   "sha256": "f3f8fa2783c41aab6efcad24476aa7755eac644630ae1c1713343eb2b4c10a94"
+  },
+  {
+   "path": "inventories/runehall-rh420-redops-perspective-everything-2026-12-09.txt",
+   "bytes": 425513,
+   "sha256": "d12f035878e4d08b30d5da08f1dc7fef90ecf713f116c85ab199e7b7d6c14a11"
+  },
+  {
+   "path": "packets/developer-warning-and-packet-cover-2026-12-08.md",
+   "bytes": 1272,
+   "sha256": "2be8e7ba760d431c4fbb135f62c2f742a43620f3534b3502f1cd6d8292f25eca"
+  },
+  {
+   "path": "packets/links-and-game-apps-short-version-2026-12-07.md",
+   "bytes": 1416,
+   "sha256": "fce55a9e02a2a4a63f71005037328ba203d970ed2ad9e70ed95e980a68258929"
+  },
+  {
+   "path": "packets/mom-link-safety-note-2026-12-07.txt",
+   "bytes": 909,
+   "sha256": "c9b00fee139cff8e4a861326ca15e96e6ef1cf4082bb4af60a0fc81164f769c7"
+  },
+  {
+   "path": "packets/runehall-developer-packet-2026-12-06.md",
+   "bytes": 6785,
+   "sha256": "aaef87aa97406699132d20d26b6dcdb90bdca9bc98d83e928d9246fcc2ec266f"
+  },
+  {
+   "path": "packets/runehall-isolated-staging-spec-2026-12-06.md",
+   "bytes": 3732,
+   "sha256": "3ca93b46651e1e29c405854733860159db04ea83bab07823a53c8d66b1b8c93b"
+  },
+  {
+   "path": "sites/kodak-gp-core/.github/workflows/ci.yml",
+   "bytes": 2004,
+   "sha256": "5ff7be6946987a1114e8496bd7d3ab86f7600f7f820740c0340b078eb5a4846e"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/discord-gateway/README.md",
+   "bytes": 1704,
+   "sha256": "c4a740b62e12a16861d0659ed959d5d6df11c0bdd827a6d29dd9e6a38a64e3ee"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/discord-gateway/package.json",
+   "bytes": 253,
+   "sha256": "0a5f59b084efa3d7aaf429c45913e3db00f418723fb68a0ff78f1f2af6549e07"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/discord-gateway/src/commands.ts",
+   "bytes": 3359,
+   "sha256": "a6206c05d4055a42b36763ff008cac2497cc9325ef2f2ea5bead255ff1834626"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/discord-gateway/src/discord.test.ts",
+   "bytes": 3311,
+   "sha256": "d7df55105ce426621a5446a813aad5a13e1b07b271285a220dbe73b4bfb03259"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/discord-gateway/src/index.ts",
+   "bytes": 647,
+   "sha256": "ccc552af10aefa39a28e9f1b04134de7a0804bbf00730b8b0a915c9355324776"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/discord-gateway/tsconfig.json",
+   "bytes": 56,
+   "sha256": "257d01a5a9bc335feff94f9cfe76e46184f9ac1dfc7e8296a5a2ac31c0764900"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/gp-storefront/README.md",
+   "bytes": 1087,
+   "sha256": "d6ccda35ae4137b106d58eedd4a34630b688a48f302dff3a313adbf8e0cb29bc"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/gp-storefront/package.json",
+   "bytes": 507,
+   "sha256": "423f3aad2eaad642234d33e38da4973ce9ba99a9920be5d4ccc1e6fba3a6e5ec"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/hq-control-plane/README.md",
+   "bytes": 1253,
+   "sha256": "e3c9e38462a093476186df47eac61739f25127a715ae898767a7aeaa47630349"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/hq-control-plane/package.json",
+   "bytes": 254,
+   "sha256": "58fda891579170888bb1c8e95fc61d3a9c41bf666b1ff21842177dc1c5ab4561"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/hq-control-plane/src/health.ts",
+   "bytes": 3904,
+   "sha256": "d6b4a8ac4d1fa2c96fbef11caec03669d2c3287bbec3621442348c83091694d9"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/hq-control-plane/src/hq.test.ts",
+   "bytes": 5313,
+   "sha256": "4e21d23840b9782654477df4dce95e67976516b0f444ab30c45134a381574713"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/hq-control-plane/src/index.ts",
+   "bytes": 819,
+   "sha256": "7a2b888c69898c278fc67a77d1f6f435aeef76617501669ca7c0d367536a0a25"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/hq-control-plane/src/manifests.ts",
+   "bytes": 4855,
+   "sha256": "48d70896f59123ee8d316de5dd579393b2f922e30e2540234cb8ce76b745a61f"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/hq-control-plane/tsconfig.json",
+   "bytes": 56,
+   "sha256": "257d01a5a9bc335feff94f9cfe76e46184f9ac1dfc7e8296a5a2ac31c0764900"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/play-runtime/README.md",
+   "bytes": 2517,
+   "sha256": "474ccf63c59c2a8a3f8a6c51afcd650ba50a0e95087861d3e94aa8b829be6dd4"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/play-runtime/package.json",
+   "bytes": 316,
+   "sha256": "45887976db9266ba742b5ba43d663947be6957be3c893976015c22bfad0ce1f7"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/play-runtime/src/accounts.test.ts",
+   "bytes": 5395,
+   "sha256": "079a542f9887672d23ee4844e8d72802ba0795db6c8e125b1f72353bc8dc8b05"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/play-runtime/src/accounts.ts",
+   "bytes": 6706,
+   "sha256": "e2a41431eaffe5a1fd81277fe2c781f001c19a496deb873d2ee9544b4e6fb778"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/play-runtime/src/config.ts",
+   "bytes": 2387,
+   "sha256": "67d9752f0c1e2df9289c4b49e4f4cf498503bd18c49bdc18a33b298e2f1cd7d5"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/play-runtime/src/index.ts",
+   "bytes": 1225,
+   "sha256": "5bd8f76fc45827b306f3f1db07ea3190e25862dacb80d8bf57133d974033bde0"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/play-runtime/src/outbox.test.ts",
+   "bytes": 2399,
+   "sha256": "86e179221836389a52525eea8d560041cccfb7f2fc1b3fa96c2c435edd5cb314"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/play-runtime/src/outbox.ts",
+   "bytes": 4952,
+   "sha256": "28a7ea0d9939028f7454ef19d8ca8427ba721e749655f9dbacf8ab6c9532f5d7"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/play-runtime/src/payouts.test.ts",
+   "bytes": 10128,
+   "sha256": "cbd4a58c2403964f94a3b9a351c7581fac1e1b475b3a1516f4ed0ae8f423c7ee"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/play-runtime/src/payouts.ts",
+   "bytes": 12124,
+   "sha256": "88fa6052e0c70bb15a5682b77341878a06da07bd62a8ffd4c8354a05f747d967"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/play-runtime/src/reconciliation.test.ts",
+   "bytes": 3443,
+   "sha256": "c6e4d6b072ce5456e9578dbca0c978652092259a6b2cc9ac4d6b7e7b370a39d6"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/play-runtime/src/reconciliation.ts",
+   "bytes": 4223,
+   "sha256": "4b230de74327654a95ff3081499deb3ea1b6a7af640638a8cc9c4eead7acfe31"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/play-runtime/src/settlement.test.ts",
+   "bytes": 2971,
+   "sha256": "0c396c2efab5ee26abe473e7ec413ffb6c164e562771305dbc68af851669078d"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/play-runtime/src/settlement.ts",
+   "bytes": 3415,
+   "sha256": "bdb47d0deb88ba5630ce6d865a5c648cc8c69cced8598354440f508bbe9caf8d"
+  },
+  {
+   "path": "sites/kodak-gp-core/apps/play-runtime/tsconfig.json",
+   "bytes": 92,
+   "sha256": "45783414d30211f313a2b6d92c7c35ca946cd2435436ec4b28be881cb4e94a6a"
+  },
+  {
+   "path": "sites/kodak-gp-core/audits/prohibited-patterns.md",
+   "bytes": 3569,
+   "sha256": "a1139c0e38dbbdc648427fd8fc5db8d4d921cf04646f93b090ca57eda1996ca6"
+  },
+  {
+   "path": "sites/kodak-gp-core/audits/release-evidence/README.md",
+   "bytes": 2723,
+   "sha256": "abef079bf46ee1a8334a21a9ab0a743c7e55eb7d6f4466164b7bfeb3942b5b87"
+  },
+  {
+   "path": "sites/kodak-gp-core/audits/source-inventory.json",
+   "bytes": 17667,
+   "sha256": "5a613095193929334715005baa2bc77b4d0e9321aeca3fe8e57a6bc2b6280fa8"
+  },
+  {
+   "path": "sites/kodak-gp-core/deploy/cloudflare/access-policy.md",
+   "bytes": 2986,
+   "sha256": "0d2b1125ac258ea28b5f9648da1edebc15c857fece9823f68537aadfaa3d5546"
+  },
+  {
+   "path": "sites/kodak-gp-core/deploy/cloudflare/waf-rules.json",
+   "bytes": 2537,
+   "sha256": "63c38c8a23c9f6d5361745b735abec0acd945b210233cbfd8678f8c84185864b"
+  },
+  {
+   "path": "sites/kodak-gp-core/deploy/ubuntu/README.md",
+   "bytes": 1887,
+   "sha256": "3bec7ddd2062279df964bf923b2836e65b081594434808d6c947831aa6252c51"
+  },
+  {
+   "path": "sites/kodak-gp-core/deploy/wsl2/wzl2-pointer.md",
+   "bytes": 990,
+   "sha256": "ba0aebddab5f4f3f63c27ae750f0f4af3e18675e17c3f849f76d9d0b3e8e9a16"
+  },
+  {
+   "path": "sites/kodak-gp-core/docs/architecture/ADR-001-authority-boundaries.md",
+   "bytes": 2911,
+   "sha256": "6e6ce451815e57786561e8477238f652a7471b5faff290955f4b07591991eed5"
+  },
+  {
+   "path": "sites/kodak-gp-core/docs/architecture/ADR-002-financial-event-vocabulary.md",
+   "bytes": 3463,
+   "sha256": "e0a9ce57d12daeb98872d31be68febf9a1c48e4e51bc29337c3beb15255cf61d"
+  },
+  {
+   "path": "sites/kodak-gp-core/docs/architecture/ADR-003-contract-versioning-idempotency.md",
+   "bytes": 4449,
+   "sha256": "49a645af8bc8088d121f45c7abc28addf13ef382b41c17ed76da1bb5fef46201"
+  },
+  {
+   "path": "sites/kodak-gp-core/docs/architecture/FAIRNESS-NOTES.md",
+   "bytes": 4632,
+   "sha256": "aeae654eac1a4186808689599156d341e7b2916c7812da5e197e193a4af4375a"
+  },
+  {
+   "path": "sites/kodak-gp-core/docs/architecture/FINANCIAL-CORE-NOTES.md",
+   "bytes": 6173,
+   "sha256": "30cf9ca2eebca504740927f80eca78cfb7a6ff4bee7a09d79167af8a084d43fe"
+  },
+  {
+   "path": "sites/kodak-gp-core/docs/architecture/LAYOUT-MAP.md",
+   "bytes": 5158,
+   "sha256": "b167388dfd79e0b021ea0fa5823f56ae50df85bc90cd2a545c551ffc4c4acf59"
+  },
+  {
+   "path": "sites/kodak-gp-core/docs/compliance/README.md",
+   "bytes": 4123,
+   "sha256": "6ea015080952dc7e68de29f34a13c3933c7955b6393b73c43a6b732e8310c51f"
+  },
+  {
+   "path": "sites/kodak-gp-core/docs/contracts/README.md",
+   "bytes": 1820,
+   "sha256": "e651291924cf10e365132d67078bf41e904779b8172e43f2e28770ae62bfb52a"
+  },
+  {
+   "path": "sites/kodak-gp-core/docs/provenance/README.md",
+   "bytes": 2682,
+   "sha256": "8282de6641452f86611cd2f7cd8c653a4f96124ae0929027a01dcfcee842fa6a"
+  },
+  {
+   "path": "sites/kodak-gp-core/docs/repo-rules.md",
+   "bytes": 3717,
+   "sha256": "386a75e50e8ebcb4211e943fe3f35ec46780835315a238dc48f9ca88fa371447"
+  },
+  {
+   "path": "sites/kodak-gp-core/docs/runbooks/README.md",
+   "bytes": 1984,
+   "sha256": "e7a111d6de0aa7752000c3e24d49133e6498d50e38c66e1a065689b0b1dbe3da"
+  },
+  {
+   "path": "sites/kodak-gp-core/docs/runbooks/rollback.md",
+   "bytes": 4213,
+   "sha256": "0c68d29ea7b66927d945dfb14b6589b855a22298d7a1a768d046e22cd97bd3b5"
+  },
+  {
+   "path": "sites/kodak-gp-core/docs/runbooks/wzl2-tunnel-setup.md",
+   "bytes": 6925,
+   "sha256": "572d4b1fbad6ea906ba6178ae0a8b9ce365daf5a82f235d64ec386f28d64c738"
+  },
+  {
+   "path": "sites/kodak-gp-core/package.json",
+   "bytes": 590,
+   "sha256": "a35b121ef554d3e2f234a7dc6708cb8d97910a8a9ee358929caa5e6947b531b4"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/contracts/VERSIONS.md",
+   "bytes": 2875,
+   "sha256": "ce0eb8b4b12395dbcf912d27b8fa936ec87d7569536731c581f227fb73051030"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/contracts/package.json",
+   "bytes": 219,
+   "sha256": "e8f93a742e6d7565eb91d9e78381fe5b28f236d51d2aec7c7862f543de7bbe12"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/contracts/src/create-order-intent.schema.json",
+   "bytes": 1858,
+   "sha256": "011efac53d3ffbcf826e3ef106b09e691ae5a70b96d6a3ea3aee2028574353b0"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/contracts/src/envelope.schema.json",
+   "bytes": 1862,
+   "sha256": "ad835aa2ae57d62e3177ed76904f8f93a5b48408881d02bbe46d9a0271c8251b"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/contracts/src/get-order-status.schema.json",
+   "bytes": 1254,
+   "sha256": "357852fc05a45be30bf28e081d9501d619c0013fce4f25780b5995d326b2a9b2"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/contracts/src/record-payment-observation.schema.json",
+   "bytes": 2579,
+   "sha256": "26fd3d43f4acf35459a5363c466baf1adcb518039e8e09afdb03e237c6dc3005"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/contracts/src/release-fulfill.schema.json",
+   "bytes": 1633,
+   "sha256": "d7e5b34639874e402a9601317cb1f88b5af7b3dd496aa11462c4b91b10babbbc"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/contracts/src/request-payout.schema.json",
+   "bytes": 1804,
+   "sha256": "6145ac2ce7b32358d2f5d465852e7321cc10b8948ae85d510d0054029e02f269"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/contracts/src/validate.test.ts",
+   "bytes": 4564,
+   "sha256": "b13cdb4a9a40a91ac1fe8b3a6384b185c79c60bd87e34f0b3d97790b41ba7b93"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/contracts/src/validate.ts",
+   "bytes": 8493,
+   "sha256": "00b76ae2ae451da8c697094925d04e51c5cc247cddfe36fa6f73574066b09712"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/contracts/tsconfig.json",
+   "bytes": 56,
+   "sha256": "257d01a5a9bc335feff94f9cfe76e46184f9ac1dfc7e8296a5a2ac31c0764900"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/fairness-core/README.md",
+   "bytes": 3622,
+   "sha256": "ab2f19784211c0b4f893fe970bd7cc119275816a4c662178ea18d29ff50cf25d"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/fairness-core/package.json",
+   "bytes": 477,
+   "sha256": "01d61da4deedea9d3218b3abd0fc9b250ade86b596b99fd6c452323797d4da2c"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/fairness-core/src/commitReveal.test.ts",
+   "bytes": 3454,
+   "sha256": "1d8ba25e117b8d24104eabc04c7103be28567554d49745d43a68cba37d8a4fb6"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/fairness-core/src/commitReveal.ts",
+   "bytes": 6624,
+   "sha256": "80b4d827fdb70f8f6d6f39a11eb5e7ec4d6d1de677ab5e380891d7ee65bbf1ad"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/fairness-core/src/index.ts",
+   "bytes": 1153,
+   "sha256": "9d90e0ed35e88956cb986c8ba8e85542e36fe531dc20ac6b44816c0100eab3d3"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/fairness-core/src/outcomes.test.ts",
+   "bytes": 6531,
+   "sha256": "3f08c78c675e125e00e5796d1c152d002f4db1c10280146f0ba0d42b4b18e051"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/fairness-core/src/outcomes.ts",
+   "bytes": 9995,
+   "sha256": "c7590a4ab0a410bb6aedd0e11dd3072ceb45092a2e6d5f6a12884dd8920f8423"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/fairness-core/src/staleRounds.test.ts",
+   "bytes": 3453,
+   "sha256": "3363668c557986ac3ed91ea7b1b87ad2ac5c642b123d0415b1356836f46f2bff"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/fairness-core/src/staleRounds.ts",
+   "bytes": 4647,
+   "sha256": "03278160764269d2b0cf4f2efc5474a7d38641c5e4093a9988de5fb0afde754f"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/fairness-core/src/verification.test.ts",
+   "bytes": 4576,
+   "sha256": "a3cc27d898ddaef4ffab21a245a9cb41cf93f8079454fd4569c5a5c1d43076bd"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/fairness-core/src/verification.ts",
+   "bytes": 7568,
+   "sha256": "dec6d6411d9e077aa2e11e84fd30a83d5058c2152286d783a46cdb74d0aa54c6"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/fairness-core/tsconfig.json",
+   "bytes": 341,
+   "sha256": "7272717a3901427034d7e54008572e59889feb4fb6e96b265c579f4dc7f13954"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/ledger-events/README.md",
+   "bytes": 1543,
+   "sha256": "eb13de0b75407f4e778e8f1e61aabe3e2c997efe60fb4ff7f4f3bc8863e1a0a7"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/ledger-events/package.json",
+   "bytes": 304,
+   "sha256": "a0f250dbd2670116ad7a9b9a503e967aa307ffe9fdc2b5ee3112c0b7d10935a3"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/ledger-events/src/events.test.ts",
+   "bytes": 3847,
+   "sha256": "8692ff867cc53352699d239c12617e01626647572a02b1633e3eb5d4de46a6a5"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/ledger-events/src/events.ts",
+   "bytes": 7209,
+   "sha256": "3643d530f9bbda6421d339f7e0e8ef6c5d8bfa69790ecdabc58a885ab6714196"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/ledger-events/src/index.ts",
+   "bytes": 341,
+   "sha256": "0662f2266fe63b32ea0a9731c68225f37dc7ad70633f84fca74fb9beaa6e0a70"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/ledger-events/tsconfig.json",
+   "bytes": 92,
+   "sha256": "45783414d30211f313a2b6d92c7c35ca946cd2435436ec4b28be881cb4e94a6a"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/money/README.md",
+   "bytes": 1584,
+   "sha256": "7a9c7cb7cf49223fd184c81c5cd7bb63c94a50d7396cdf4312caf9c515d3c67d"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/money/package.json",
+   "bytes": 265,
+   "sha256": "d08ea6aa69fb84742ce5d775d758e559b8452ac04c7d7994b5b990a80d34e302"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/money/src/index.ts",
+   "bytes": 387,
+   "sha256": "c2880512f64b345b4e176892ceda7d53ae0b30f573ed9a5c7d3e818785eedfea"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/money/src/money.test.ts",
+   "bytes": 4482,
+   "sha256": "7841d4556437ebd99aa72d558b046cba4773f043e8497209781f2ac9c7d04e04"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/money/src/money.ts",
+   "bytes": 7448,
+   "sha256": "127f96fd381f4c4ebe56969621899e0de701993d0868e7da6e553259895b0b79"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/money/tsconfig.json",
+   "bytes": 92,
+   "sha256": "45783414d30211f313a2b6d92c7c35ca946cd2435436ec4b28be881cb4e94a6a"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/observability/README.md",
+   "bytes": 1049,
+   "sha256": "4202fc585b306ce01e67e71b414cae50345c202544d47804811440e2a189b066"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/observability/package.json",
+   "bytes": 469,
+   "sha256": "2278f017bae02bbd1a59df2f36a84e998b92ce8b2695ed3fdcbfff7c3777e514"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/observability/src/correlation.ts",
+   "bytes": 716,
+   "sha256": "054afe7e23d2a94add4de67fdae3e0bad4e9c68d8e1e1d50fb25fddd89f37a2e"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/observability/src/index.ts",
+   "bytes": 409,
+   "sha256": "a0b29b0bfa7881a15aa739bd02b1baa75acb0a2066b3abee71bb7db2a9349852"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/observability/src/redact.test.ts",
+   "bytes": 2031,
+   "sha256": "90afe7fad078324d0ceee45658ccd9aea4f2610e25b2c12e44c4aef70533f181"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/observability/src/redact.ts",
+   "bytes": 1583,
+   "sha256": "e41b25e9d55f8aa4a5fa7847e6844797e8d701af86f3199a3061f2b3b58f3e6e"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/observability/tsconfig.json",
+   "bytes": 56,
+   "sha256": "257d01a5a9bc335feff94f9cfe76e46184f9ac1dfc7e8296a5a2ac31c0764900"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/release-manifest/README.md",
+   "bytes": 1747,
+   "sha256": "61cab40a6755ab9fad442268712dd8da7f2dbe6e6d29b79ad71027df70c3157c"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/release-manifest/package.json",
+   "bytes": 221,
+   "sha256": "d3cb348ea4d84716aec05df8c7b5cd61c54006d0bade1c6689424911671663bb"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/release-manifest/src/manifest.test.ts",
+   "bytes": 3712,
+   "sha256": "8ce052c6e99c49a40be01ddce052ce5d2898e74d5c79d7c234c128b636de105e"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/release-manifest/src/manifest.ts",
+   "bytes": 2187,
+   "sha256": "ffe0fe58f8db2a65be74170ace183ef5044013f6ee58a2634a4ca708ff667e6e"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/release-manifest/src/validate.ts",
+   "bytes": 5190,
+   "sha256": "163e8f71ed382e27186a19347c18d2d48cec5805afc7c6a6434c14c3abc2a66d"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/release-manifest/tsconfig.json",
+   "bytes": 56,
+   "sha256": "257d01a5a9bc335feff94f9cfe76e46184f9ac1dfc7e8296a5a2ac31c0764900"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/ui-tokens/README.md",
+   "bytes": 1067,
+   "sha256": "875b99ef30e8779c7f01154197e4dd92d8239f36731dbd736655cc5db7b8f158"
+  },
+  {
+   "path": "sites/kodak-gp-core/packages/ui-tokens/package.json",
+   "bytes": 484,
+   "sha256": "4e495a9da2c60ed05c3d552cff2cc73e2db94cbf2be8731cc99421f241fc81ae"
+  },
+  {
+   "path": "sites/kodak-gp-core/services/catalog-sync/README.md",
+   "bytes": 906,
+   "sha256": "774788681a162de27fb3677d63abcdc3941b33976073937bbdca21b70672bd91"
+  },
+  {
+   "path": "sites/kodak-gp-core/services/catalog-sync/package.json",
+   "bytes": 323,
+   "sha256": "074e91cbe155bf34e4e4e6b84a900dd418d1c3984e785e2025339aa8f3bb0090"
+  },
+  {
+   "path": "sites/kodak-gp-core/services/gp-order-edge/README.md",
+   "bytes": 999,
+   "sha256": "3bdb9e76fbbb6ecca568df0024a504c5305b1576d46fb091132308cc3fafe2ed"
+  },
+  {
+   "path": "sites/kodak-gp-core/services/gp-order-edge/package.json",
+   "bytes": 416,
+   "sha256": "24955285b6ec608aa8b4200e645b678ec3a63cb39f4ea98927f0f0ad492c2cd3"
+  },
+  {
+   "path": "sites/kodak-gp-core/services/payout-workflow/README.md",
+   "bytes": 1041,
+   "sha256": "5988b49918817a84fb0eed4670fb83956fe099d59bc450ca9248cc18e2d94309"
+  },
+  {
+   "path": "sites/kodak-gp-core/services/payout-workflow/package.json",
+   "bytes": 464,
+   "sha256": "0d9282b2391570f29efcaf419d84fb0a616e630cdff1ee2b8c043bc12c835fd9"
+  },
+  {
+   "path": "sites/kodak-gp-core/services/play-settlement/README.md",
+   "bytes": 991,
+   "sha256": "2adb930d39982e48bfc071f3fa66d33837289a52adb2ebef3c81484755f85174"
+  },
+  {
+   "path": "sites/kodak-gp-core/services/play-settlement/package.json",
+   "bytes": 411,
+   "sha256": "c43f5daf0240d11353bc36174d020dc3d122394990f07e64bc74bf0b1cad9dc8"
+  },
+  {
+   "path": "sites/kodak-gp-core/tsconfig.base.json",
+   "bytes": 385,
+   "sha256": "19e80edcfecb9672339250a965eaf947cd1fe7e1c87384cb4f2d5e4922040512"
+  },
+  {
+   "path": "sites/runehall-aio-premium.html",
+   "bytes": 133626,
+   "sha256": "03610d66f00b3698f2739be2c85136ad228f187d2792f0a89e306bb8f82d9af4"
+  },
+  {
+   "path": "sites/runehall-games-preview.html",
+   "bytes": 168702,
+   "sha256": "8d8c5773f1d765aa462ab64f880e26bb950eeffd1c651801ddb0200e3a4a2252"
+  },
+  {
+   "path": "sites/runehall-kodakgp-repo-staged/README.md",
+   "bytes": 1516,
+   "sha256": "7cfa9462b73be5b684290d8cc04d3fa491e47e2b7837ab4a16b0a61221139534"
+  },
+  {
+   "path": "sites/runehall-kodakgp-repo-staged/data/runehall-all-endpoints-consolidated.json",
+   "bytes": 258590,
+   "sha256": "394b0cc9e330d20721216148bfbc66105eb95a3c73fe4db1e7e5d37bb3beba9f"
+  },
+  {
+   "path": "sites/runehall-kodakgp-repo-staged/deploy-runehall/.wrangler/cache/cf.json",
+   "bytes": 2036,
+   "sha256": "4de7b50e490edb2e792e06c11c4c7feefce06e4da370b8aff629d92ec1a7ef98"
+  },
+  {
+   "path": "sites/runehall-kodakgp-repo-staged/deploy-runehall/.wrangler/cache/wrangler-account.json",
+   "bytes": 112,
+   "sha256": "99214d8c6de781e9522cfa414fe3dea5730a83de40675c9e59aa0477c0a9a271"
+  },
+  {
+   "path": "sites/runehall-kodakgp-repo-staged/deploy-runehall/worker.js",
+   "bytes": 20252,
+   "sha256": "5cd20b8f740841f4e87060dd4581c37ede83ec477fdd03033b06d6601d30ba2c"
+  },
+  {
+   "path": "sites/runehall-kodakgp-repo-staged/deploy-runehall/wrangler.toml",
+   "bytes": 148,
+   "sha256": "0575d87bc342118e7840dc9b71d2324ee84a8512d852d3cda2bf79a3b5f210ec"
+  },
+  {
+   "path": "sites/runehall-kodakgp-repo-staged/site/runehall-aio-premium.html",
+   "bytes": 133626,
+   "sha256": "03610d66f00b3698f2739be2c85136ad228f187d2792f0a89e306bb8f82d9af4"
+  },
+  {
+   "path": "sites/runehall-kodakgp-repo-staged/workers/api-runehall.js",
+   "bytes": 1901,
+   "sha256": "09b96b906b862bdca32379a62d7a582186f38b5c484c3b67f3f05088da183edd"
+  },
+  {
+   "path": "sites/runehall-kodakgp-repo-staged/workers/runehall.js",
+   "bytes": 20252,
+   "sha256": "5cd20b8f740841f4e87060dd4581c37ede83ec477fdd03033b06d6601d30ba2c"
+  },
+  {
+   "path": "sites/runehall-public-frontend-extract/Account.7731351a.js",
+   "bytes": 70312,
+   "sha256": "72dfd30a72f6da30746744fabbc8f03768c2c056ba55ff8419bc098fd7d47d5c"
+  },
+  {
+   "path": "sites/runehall-public-frontend-extract/ForgotPassword.c0a5105c.js",
+   "bytes": 4312,
+   "sha256": "389e26605e1c5cb52a684916d6b69f7d1d2abf26e1235605083c537506b3a050"
+  },
+  {
+   "path": "sites/runehall-public-frontend-extract/FundsVault.841a668d.js",
+   "bytes": 14246,
+   "sha256": "fe5f409af58064278adff0008bf9b6720d0b5cb4561e6502c979b38fece2d8c9"
+  },
+  {
+   "path": "sites/runehall-public-frontend-extract/PasswordReset.47a3fad9.js",
+   "bytes": 5190,
+   "sha256": "ae863c0d8c44b4bb9a4acef55a44f319409d0f235aa7ca825cd728aa4f3accd6"
+  },
+  {
+   "path": "sites/runehall-public-frontend-extract/README.txt",
+   "bytes": 1024,
+   "sha256": "c1892171fa444d79e9d1853589cb58a3ddc5bba17d499e43a35f6edd092eb638"
+  },
+  {
+   "path": "sites/runehall-public-frontend-extract/Transactions.fb599c00.js",
+   "bytes": 32203,
+   "sha256": "bb5a67789379120b7b5d6c34738f60b5c34ad07d13600a461466c562320d49ce"
+  },
+  {
+   "path": "sites/runehall-public-frontend-extract/index.19892773.css",
+   "bytes": 356256,
+   "sha256": "d5df1f94139ee796c5033756066b9ac47ecc855923cbd2d938788727353eb976"
+  },
+  {
+   "path": "sites/runehall-public-frontend-extract/index.html",
+   "bytes": 8381,
+   "sha256": "77352d9a08ae877599b6667a08ffe0b9da421ee135af3816db03e7d5c40c381c"
+  },
+  {
+   "path": "sites/runehall.kodakgp.com/README.md",
+   "bytes": 9965,
+   "sha256": "b71491645c02ebe7464b5ee6aa3ec9237ccdb0172bb9079eb27c649e66e5c74f"
+  },
+  {
+   "path": "sites/runehall.kodakgp.com/index.html",
+   "bytes": 232647,
+   "sha256": "0b364a2c64d29b9257c032221a9628e8b949acd3fbd3152c5e7c7c2750fb86ed"
+  },
+  {
+   "path": "sites/runehall.kodakgp.com/test-max-build.js",
+   "bytes": 20001,
+   "sha256": "0935f50664338b59e33e018012c952fd0d97f0a82452345207d3c52dc2f2825f"
+  },
+  {
+   "path": "sites/whales-club/deploy/worker.js",
+   "bytes": 84,
+   "sha256": "d73187ec3012c31219f1e1e273314e70dde7761334fc6efdd27d8a06e8d614e6"
+  },
+  {
+   "path": "sites/whales-club/deploy/wrangler.toml",
+   "bytes": 164,
+   "sha256": "c1c5e996cfa48652e148fa93b8364346a8bfea3bdc0ea21fefc436576630e020"
+  },
+  {
+   "path": "sites/whales-club/requirements.md",
+   "bytes": 1690,
+   "sha256": "78e476ab1381cb29e03f402b300f494760e5c903355e97ab7491b06038b54eb7"
+  },
+  {
+   "path": "workers/deploy-runehall-max.py",
+   "bytes": 3186,
+   "sha256": "ad8ec8bae207a39015df6c9c5db399df2f90027f611e0e04e5173ffd1d21280e"
+  },
+  {
+   "path": "workers/runehall-defense-checker.py",
+   "bytes": 4182,
+   "sha256": "e0f9bed459f199a01f51efba1218bc86d06949a15162ca712a6789b31aea7c6b"
+  },
+  {
+   "path": "workers/trackers/cloutscape/.wrangler/cache/cf.json",
+   "bytes": 2044,
+   "sha256": "ea654e55f4b6259e1af76b063f8b289a3fd42fc79443026776a2f1a0c238b303"
+  },
+  {
+   "path": "workers/trackers/cloutscape/.wrangler/cache/wrangler-account.json",
+   "bytes": 112,
+   "sha256": "99214d8c6de781e9522cfa414fe3dea5730a83de40675c9e59aa0477c0a9a271"
+  },
+  {
+   "path": "workers/trackers/cloutscape/worker-d1.js",
+   "bytes": 14049,
+   "sha256": "a5e335acc65e30a5534889c486febff23ef4b039c63110b600e956069fadfa29"
+  },
+  {
+   "path": "workers/trackers/cloutscape/worker.js",
+   "bytes": 12199,
+   "sha256": "602f950ba39cc0fddf15369ab703fc4c5400558aa32b3f070376850bf040f832"
+  },
+  {
+   "path": "workers/trackers/cloutscape/wrangler.toml",
+   "bytes": 416,
+   "sha256": "4810091eb4b1632c99492941c7cd27fa008dc86980db7b75bb4022c0de39617c"
+  },
+  {
+   "path": "workers/trackers/deploy-trackers-d1.py",
+   "bytes": 1769,
+   "sha256": "66d8ca4183f78992833b943b85d86c1cd25907bac4bb4dc9313ab68efd6a11b6"
+  },
+  {
+   "path": "workers/trackers/kodakgp/.wrangler/cache/cf.json",
+   "bytes": 2033,
+   "sha256": "e1cdbc1776f30f0b3f8fca49bbb15596f3b15f190fa2282bee89ba89f3069fea"
+  },
+  {
+   "path": "workers/trackers/kodakgp/.wrangler/cache/wrangler-account.json",
+   "bytes": 112,
+   "sha256": "99214d8c6de781e9522cfa414fe3dea5730a83de40675c9e59aa0477c0a9a271"
+  },
+  {
+   "path": "workers/trackers/kodakgp/worker-d1.js",
+   "bytes": 14046,
+   "sha256": "cd858d5888a10b146f57557db55786c68b1c607a4925e1059f6ae59e1af54b6d"
+  },
+  {
+   "path": "workers/trackers/kodakgp/worker.js",
+   "bytes": 12196,
+   "sha256": "1783f8f4628a2152b9876a9db9c994d496fcfb9aea6590a21dcc549d22f29145"
+  },
+  {
+   "path": "workers/trackers/kodakgp/wrangler.toml",
+   "bytes": 449,
+   "sha256": "73893015abc23f21c6fc61e1652acb3549352d0e3bf2db39390356b95b47a552"
+  },
+  {
+   "path": "workers/trackers/patch-trackers-d1.py",
+   "bytes": 5856,
+   "sha256": "960a1d33fc3cc8aaf85495f31ea3dda28e9197a1eb1f958bc16ae210dd8d5a00"
+  },
+  {
+   "path": "workers/worker-api-runehall-hardened-2026-12-03.js",
+   "bytes": 6199,
+   "sha256": "8d20d1104bbb31b5282c2bc329c7dc51936b6c768cee14843368a203edce9943"
+  },
+  {
+   "path": "workers/worker-api-runehall.js",
+   "bytes": 3819,
+   "sha256": "2eede4aae0123d3dc9fde35d4425fc5bc5beebc76bfcee80203eb978c4fc4c00"
+  },
+  {
+   "path": "workers/worker-runehall-v3-gate.js",
+   "bytes": 35700,
+   "sha256": "a86727d3ad1137bcc0c059e940004f835bc2432a1cb8cbe09294643dd48867e5"
+  },
+  {
+   "path": "workers/worker-runehall.js",
+   "bytes": 4257,
+   "sha256": "837c577bbbea20e26cb81778f5c0024d5706d033cd95c9b0b393d98cf73f686a"
+  },
+  {
+   "path": "workers/worker-whales-gate.js",
+   "bytes": 2965,
+   "sha256": "35f59ede5f13ab738a21bb7cfa1dbeb7e06f27183009d502d1b6a2ae10036880"
+  }
+ ]
+}
